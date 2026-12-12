@@ -1,4 +1,4 @@
-# Since A9.4: Swallow box and trache interfaces (10-12 December 2026)
+# Since A9.4: Swallow box, trache interfaces and security hardening (10-12 December 2026)
 
 ### 🥄 Swallow has its own box
 
@@ -17,6 +17,15 @@
 * **Swedish Nose** prints on the B line and scores nothing beyond the tracheostomy itself.
 * **Other** gives a box for what is attached (e.g. stoma mask 6L 28%), printed on the B line. No extra score.
 * Typing an HF trache into the oxygen device box, or choosing High Flow on the ADDS calculator for a patient already on Trache / Lary, now stays on the trache instead of switching them to HFNP.
+
+### 🔒 Security hardening (12 December 2026, pilot first)
+
+* **Pasted and typed text can no longer run as code.** A pasted note containing hidden web markup (for example `<img onerror=...>`) was built into the page, and the code attached to it ran - able to read the form, change the note or the category, or send data out. All text from a note or a clinician is now shown as plain text. Proven against the live version in Chrome before the fix and after it.
+* **Content-Security-Policy added.** The browser now runs only the tool's own script files, refuses any connection out of the page, and blocks forms, plugins and frames. The tool sends nothing anywhere, and now the browser enforces it.
+* **The tool will not run inside another website's frame**, so another page cannot lay hidden controls over it.
+* **The hidden Excel/JSON import (double-click the logo) is removed.** It could put a full name and full URN into the note, against the tool's identifier limits.
+* The REDCap tab opens without a link back to the tool's tab.
+* The test tools' libraries are no longer published with the page (about 1,800 files), and their known vulnerabilities are updated.
 
 # ALERT Tool Changelog: A9.4 (6 December 2026)
 

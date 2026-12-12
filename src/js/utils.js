@@ -144,6 +144,16 @@ export function toDmrSafeText(text) {
     return out.replace(/[ \t]{2,}/g, ' ');
 }
 
+// Text from a pasted note, or typed by anyone, going into markup. Without this a note carrying
+// <img onerror=...> ran as code in the tool the moment it was imported - able to read the
+// form, rewrite the note, or change the category. Everything that is not the tool's own
+// fixed wording goes through here before it reaches innerHTML.
+export function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 export function showToast(msg, timeout = 2500) {
     const t = $('toast');
     if (t) {

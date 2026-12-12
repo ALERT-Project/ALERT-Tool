@@ -3565,3 +3565,80 @@ test('High Flow on the ADDS calculator keeps a trache patient on the trache', as
     assert.equal(document.getElementById('trachHfFio2').value, '40');
     close();
 });
+
+// --- Security -----------------------------------------------------------------------------
+// A pasted note is text written by someone else. Before 12 Dec 2026 it reached innerHTML
+// unescaped, and an <img onerror=...> in a risk line ran as code the moment it was imported.
+const PAYLOAD = '<img src=x data-pwned="1">';
+const pwnedElements = (document) => document.querySelectorAll('[data-pwned]').length;
+
+test('markup in an imported note is shown as text, never built into the page', async () => {
+    const { window, document, close } = await loadTool();
+    click(window, '#btnOpenImport');
+    document.getElementById('importText').value = [
+        'ALERT CNS post ICU review - Physical review',
+        'Patient: ABC | URN: ...123',
+        'ICU Discharge Date: 18/08/2026',
+        '',
+        'IDENTIFIED ICU READMISSION RISK FACTORS:',
+        `- Wound check ${PAYLOAD}`,
+        `- Renal concern (${PAYLOAD})`,
+        '',
+        'PATIENT FACTORS:',
+        `- Lives alone ${PAYLOAD}`,
+        '',
+        'LINES, DRAINS, DEVICES & WOUNDS:',
+        '- PIVC - "><img src=x data-pwned="1">',
+        '',
+        'PLAN:',
+        '- continue'
+    ].join('\n');
+    click(window, '#runImport');
+    await tick(window, 1200);
+    assert.equal(pwnedElements(document), 0);
+    // Still there, as the words that were written.
+    assert.ok(document.getElementById('scraped_issues_list').textContent.includes('Wound check <img'),
+        'the text survives, as text');
+    // The device detail keeps its quote and stays inside its own box.
+    const pivc = [...document.querySelectorAll('.device-entry[data-type="PIVC"] .device-textarea')][0];
+    if (pivc) assert.match(pivc.value, /"><img/);
+    close();
+});
+
+test('markup typed into a note box is shown as text in the risk lists', async () => {
+    const { window, document, close } = await loadTool();
+    click(window, '#seg_renal .seg-btn[data-value="true"]');
+    type(window, 'renal_note', PAYLOAD);
+    await tick(window, 800);
+    assert.equal(pwnedElements(document), 0);
+    assert.ok(document.getElementById('amberFlagList').textContent.includes('<img'));
+    close();
+});
+
+test('the page allows no inline script, and says so in a Content-Security-Policy', () => {
+    const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(html), 'every <script> has a src');
+    assert.ok(!/\son[a-z]+\s*=\s*["']/i.test(html), 'no inline event handlers');
+    const csp = (html.match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/) || [])[1] || '';
+    const scriptSrc = csp.split(';').map(d => d.trim()).find(d => d.startsWith('script-src'));
+    assert.equal(scriptSrc, "script-src 'self'");
+    assert.ok(!/unsafe-eval/.test(csp));
+    assert.match(csp, /connect-src 'none'/);
+    // It must come before anything it governs.
+    const head = html.slice(html.indexOf('<head>'));
+    assert.ok(head.indexOf('Content-Security-Policy') < head.indexOf('<script'), 'CSP precedes the first script');
+    assert.ok(head.indexOf('Content-Security-Policy') < head.indexOf('<link'), 'CSP precedes the first link');
+});
+
+test('the hidden Excel/JSON import is gone', async () => {
+    const { window, document, close } = await loadTool();
+    assert.equal(document.getElementById('excelImportModal'), null);
+    assert.equal(document.getElementById('excelPasteBox'), null);
+    assert.equal(typeof window.importExcelData, 'undefined');
+    close();
+});
+
+test('the REDCap tab is opened without a handle back on the tool', () => {
+    const js = readFileSync(new URL('../plugins/redcap.js', import.meta.url), 'utf8');
+    assert.match(js, /window\.open\([^)]*'noopener'\)/);
+});

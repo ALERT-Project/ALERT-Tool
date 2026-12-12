@@ -132,5 +132,7 @@ function openRedcapAccelerator() {
     // --- 5. LAUNCH ---
     var baseUrl = "https://datalibrary-rc.health.wa.gov.au/surveys/?s=K3WAPC4KKXWNTF3F";
     var finalUrl = baseUrl + "&" + params.join("&");
-    window.open(finalUrl, '_blank');
+    // noopener: the REDCap tab gets no handle back on this one, so nothing it loads can steer
+    // the tool's tab somewhere else.
+    window.open(finalUrl, '_blank', 'noopener');
 }

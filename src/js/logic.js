@@ -5,7 +5,7 @@
    MIT License - https://opensource.org/licenses/MIT
    ========================================= */
 
-import { $, num, wardLabel } from './utils.js';
+import { $, num, wardLabel, escapeHtml } from './utils.js';
 import { normalRanges } from './config.js';
 import {
     getState, isQuickReviewMode, initialQuickReviewRisks, quickReviewBaselineCaptured,
@@ -120,15 +120,15 @@ export function computeAll() {
         // Counted flags sit inside their own category box; only the discounted ones are
         // listed separately, so nothing that shaped the category is out of sight.
         const redListEl = $('redFlagList');
-        if (redListEl) redListEl.innerHTML = uniqueRed.map(t => `<li>${t}</li>`).join('');
+        if (redListEl) redListEl.innerHTML = uniqueRed.map(t => `<li>${escapeHtml(t)}</li>`).join('');
         const amberListEl = $('amberFlagList');
-        if (amberListEl) amberListEl.innerHTML = uniqueAmber.map(t => `<li>${t}</li>`).join('');
+        if (amberListEl) amberListEl.innerHTML = uniqueAmber.map(t => `<li>${escapeHtml(t)}</li>`).join('');
 
         const listEl = $('flagList');
         if (listEl) {
             listEl.innerHTML = suppressedRisks.length
                 ? `<div class="suppressed-title">Not counted toward category</div>` +
-                  suppressedRisks.map(t => `<div>${t}</div>`).join('')
+                  suppressedRisks.map(t => `<div>${escapeHtml(t)}</div>`).join('')
                 : '';
         }
 
@@ -312,7 +312,7 @@ function renderQuickReviewDecision(s, result) {
         if (question) {
             discharge.hidden = false;
             discharge.className = 'qr-discharge-prompt';
-            discharge.innerHTML = `<span class="qr-discharge-text">${question}</span>`;
+            discharge.innerHTML = `<span class="qr-discharge-text">${escapeHtml(question)}</span>`;
             return;
         }
         discharge.hidden = true; discharge.innerHTML = '';
@@ -336,7 +336,7 @@ function renderQuickReviewDecision(s, result) {
 
     discharge.hidden = false;
     discharge.className = `qr-discharge-prompt${already ? ' answered' : ''}`;
-    discharge.innerHTML = `<span class="qr-discharge-text">${question}</span>` +
+    discharge.innerHTML = `<span class="qr-discharge-text">${escapeHtml(question)}</span>` +
         (already || chosen === 'red' ? '' : '<span class="qr-discharge-hint">Set it in the plan below</span>');
 }
 
@@ -394,7 +394,7 @@ function renderDerivedDisplays(s, result) {
     const suggestion = $('infection_downtrend_suggestion');
     if (suggestion) {
         if (result.downtrendSuggestion) {
-            suggestion.innerHTML = `<span>${result.downtrendSuggestion} - mark markers as downtrending?</span>
+            suggestion.innerHTML = `<span>${escapeHtml(result.downtrendSuggestion)} - mark markers as downtrending?</span>
                 <button type="button" id="btnAcceptDowntrend" class="btn small">Yes, downtrending</button>`;
             suggestion.hidden = false;
         } else {

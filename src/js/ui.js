@@ -5,7 +5,7 @@
    MIT License - https://opensource.org/licenses/MIT
    ========================================= */
 
-import { $, debounce, showToast, disableAutofill, iconSetForPath, timeHHMM } from './utils.js';
+import { $, debounce, showToast, disableAutofill, iconSetForPath, timeHHMM, escapeHtml } from './utils.js';
 import { setNotice, clearNotice, NOTICE_PRIORITY } from './notices.js';
 import { normalRanges, comorbMap, toggleInputs, staticInputs, ACCORDION_KEY, STORAGE_KEY, UNDO_KEY, SELF_DERIVED_RISK, GATE_RISK_ID, NOTE_BLOOD_LABELS} from './config.js';
 import {
@@ -330,15 +330,15 @@ export function createDeviceEntry(type, val = '', insertionDate = '') {
     // One row per device: type, insertion date, details, dwell warning, remove. The dwell
     // text sits inline rather than on its own line so a long line list stays scannable.
     let html = `<div class="device-row" style="border-color:${borderColor};">`;
-    html += `<div class="device-type">${type}</div>`;
+    html += `<div class="device-type">${escapeHtml(type)}</div>`;
 
     if (hasDateField) {
-        html += `<input class="device-date" type="date" value="${insertionDate}" placeholder="Date"/>`;
+        html += `<input class="device-date" type="date" value="${escapeHtml(insertionDate)}" placeholder="Date"/>`;
     }
 
-    html += `<input class="device-textarea" type="text" placeholder="details..." value="${val}"/>`;
+    html += `<input class="device-textarea" type="text" placeholder="details..." value="${escapeHtml(val)}"/>`;
     if (infoText && infoColor) {
-        html += `<div class="device-info-text" style="color:${infoColor};">${infoText}</div>`;
+        html += `<div class="device-info-text" style="color:${infoColor};">${escapeHtml(infoText)}</div>`;
     }
     html += `<div class="remove-entry" title="Remove">✕</div>`;
     html += `</div>`;
@@ -933,7 +933,7 @@ export function showNewRiskAlert(newRed = [], newAmber = []) {
         priority: NOTICE_PRIORITY.NEW_RISK,
         tone: redCount ? 'red' : 'amber',
         html: `<div class="notice-title">⚠️ New risk flagged</div>
-               <ul class="notice-list">${newRiskLog.map(r => `<li class="${r.severity}">${r.text}</li>`).join('')}</ul>`,
+               <ul class="notice-list">${newRiskLog.map(r => `<li class="${escapeHtml(r.severity)}">${escapeHtml(r.text)}</li>`).join('')}</ul>`,
         actions: [{ id: 'dismiss-new-risk', label: 'Dismiss', onClick: clearNewRiskAlert }]
     });
 }
@@ -1330,7 +1330,7 @@ export function showQuickReviewPrompt(categoryText, hoursOnWard, previousRisks =
     const risksBox = $('qrPromptRisks');
     if (risksBox) {
         if (previousRisks.length) {
-            risksBox.innerHTML = `<strong>Previously flagged</strong><ul>${previousRisks.map(r => `<li>${r}</li>`).join('')}</ul>`;
+            risksBox.innerHTML = `<strong>Previously flagged</strong><ul>${previousRisks.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ul>`;
             risksBox.style.display = 'block';
         } else {
             risksBox.style.display = 'none';

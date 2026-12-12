@@ -6,7 +6,7 @@
    ========================================= */
 
 import { STORAGE_KEY, UNDO_KEY, ACCORDION_KEY, staticInputs, segmentedInputs, toggleInputs, selectInputs, deviceTypes } from './config.js';
-import { $, showToast, timeHHMM } from './utils.js';
+import { $, showToast, timeHHMM, escapeHtml } from './utils.js';
 import { handleSegmentClick, updateWardOptions, updateReviewTypeVisibility, updateReviewerRoleVisibility, updateIcuRoundingPrompt, updateWardOtherVisibility, createDeviceEntry, updateDevicesSectionVisibility, toggleOxyFields, toggleInfusionsBox, toggleBowelDate } from './ui.js';
 
 window.prevBloods = {};
@@ -305,12 +305,12 @@ function renderOneList(listName) {
     // still reversible, which is why the row stays struck through and the button says undo.
     // Correcting a wrong entry is what edit is for, and the pencil is what says so.
     list.innerHTML = issues.map(issue => `
-        <div class="scraped-issue-row${issue.resolved ? ' resolved' : ''}" data-id="${issue.id}">
-            <span class="scraped-issue-text" data-id="${issue.id}" title="Click to edit">${issue.text}</span>
+        <div class="scraped-issue-row${issue.resolved ? ' resolved' : ''}" data-id="${escapeHtml(issue.id)}">
+            <span class="scraped-issue-text" data-id="${escapeHtml(issue.id)}" title="Click to edit">${escapeHtml(issue.text)}</span>
             ${issue.mitigated ? '<span class="scraped-issue-note-tag" title="Considered and discounted last review">mitigated</span>' : ''}
-            <button type="button" class="scraped-issue-edit-btn" data-id="${issue.id}"
+            <button type="button" class="scraped-issue-edit-btn" data-id="${escapeHtml(issue.id)}"
                 title="Edit" aria-label="Edit">&#9998;</button>
-            <button type="button" class="scraped-issue-resolve" data-id="${issue.id}"
+            <button type="button" class="scraped-issue-resolve" data-id="${escapeHtml(issue.id)}"
                 title="${issue.resolved ? 'Put it back on the list' : "Doesn't apply today - keeps it here but leaves it out of the note and the handover line"}">${issue.resolved ? 'undo' : 'delete'}</button>
         </div>
     `).join('');
@@ -369,7 +369,7 @@ function renderChecksStrip() {
     if (!checks.length) { strip.hidden = true; strip.innerHTML = ''; return; }
     strip.hidden = false;
     strip.innerHTML = `<span class="checks-strip-label">Check</span>` +
-        checks.map(c => `<span class="checks-strip-item">${c.text}</span>`).join('');
+        checks.map(c => `<span class="checks-strip-item">${escapeHtml(c.text)}</span>`).join('');
 }
 
 // Observation risks from the last note, held apart from the lists. A tachycardia last night is

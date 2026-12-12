@@ -5,7 +5,7 @@
    MIT License - https://opensource.org/licenses/MIT
    ========================================= */
 
-import { $, debounce, showToast, disableAutofill, timeHHMM } from './utils.js';
+import { $, debounce, showToast, disableAutofill, timeHHMM, escapeHtml } from './utils.js';
 import { setNotice, clearNotice, NOTICE_PRIORITY } from './notices.js';
 import { ACCORDION_KEY, staticInputs, segmentedInputs, toggleInputs, SELF_DERIVED_RISK, NUMBER_DERIVED_RISK, FIELD_BACKED_FACTOR, VITAL_SIGN_RISK} from './config.js';
 import {
@@ -78,7 +78,7 @@ function initialize() {
             priority: NOTICE_PRIORITY.HANDOVER,
             tone: 'info',
             html: `<div class="notice-title">📋 Previous review recommended discharge pending next bloods</div>
-                   ${detail ? `<div class="notice-foot">Bloods being followed: ${detail}</div>` : ''}`,
+                   ${detail ? `<div class="notice-foot">Bloods being followed: ${escapeHtml(detail)}</div>` : ''}`,
             actions: [{ id: 'dismiss-handover', label: 'Dismiss', onClick: () => clearNotice('handover') }]
         });
     };

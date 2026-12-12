@@ -111,6 +111,9 @@
     });
     return out.replace(/[ \t]{2,}/g, " ");
   }
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
   function showToast(msg, timeout = 2500) {
     const t = $("toast");
     if (t) {
@@ -1252,12 +1255,12 @@
         }
       }
       const redListEl = $("redFlagList");
-      if (redListEl) redListEl.innerHTML = uniqueRed.map((t) => `<li>${t}</li>`).join("");
+      if (redListEl) redListEl.innerHTML = uniqueRed.map((t) => `<li>${escapeHtml(t)}</li>`).join("");
       const amberListEl = $("amberFlagList");
-      if (amberListEl) amberListEl.innerHTML = uniqueAmber.map((t) => `<li>${t}</li>`).join("");
+      if (amberListEl) amberListEl.innerHTML = uniqueAmber.map((t) => `<li>${escapeHtml(t)}</li>`).join("");
       const listEl = $("flagList");
       if (listEl) {
-        listEl.innerHTML = suppressedRisks.length ? `<div class="suppressed-title">Not counted toward category</div>` + suppressedRisks.map((t) => `<div>${t}</div>`).join("") : "";
+        listEl.innerHTML = suppressedRisks.length ? `<div class="suppressed-title">Not counted toward category</div>` + suppressedRisks.map((t) => `<div>${escapeHtml(t)}</div>`).join("") : "";
       }
       document.querySelectorAll(".flag-red, .flag-amber").forEach((e) => e.classList.remove("flag-red", "flag-amber"));
       flagged.red.forEach((id) => {
@@ -1389,7 +1392,7 @@
       if (question) {
         discharge.hidden = false;
         discharge.className = "qr-discharge-prompt";
-        discharge.innerHTML = `<span class="qr-discharge-text">${question}</span>`;
+        discharge.innerHTML = `<span class="qr-discharge-text">${escapeHtml(question)}</span>`;
         return;
       }
       discharge.hidden = true;
@@ -1410,7 +1413,7 @@
     }
     discharge.hidden = false;
     discharge.className = `qr-discharge-prompt${already ? " answered" : ""}`;
-    discharge.innerHTML = `<span class="qr-discharge-text">${question}</span>` + (already || chosen === "red" ? "" : '<span class="qr-discharge-hint">Set it in the plan below</span>');
+    discharge.innerHTML = `<span class="qr-discharge-text">${escapeHtml(question)}</span>` + (already || chosen === "red" ? "" : '<span class="qr-discharge-hint">Set it in the plan below</span>');
   }
   function renderDerivedDisplays(s, result) {
     updateRhythmNewVisibility();
@@ -1457,7 +1460,7 @@
     const suggestion = $("infection_downtrend_suggestion");
     if (suggestion) {
       if (result.downtrendSuggestion) {
-        suggestion.innerHTML = `<span>${result.downtrendSuggestion} - mark markers as downtrending?</span>
+        suggestion.innerHTML = `<span>${escapeHtml(result.downtrendSuggestion)} - mark markers as downtrending?</span>
                 <button type="button" id="btnAcceptDowntrend" class="btn small">Yes, downtrending</button>`;
         suggestion.hidden = false;
       } else {
@@ -1792,13 +1795,13 @@
       }
     }
     let html = `<div class="device-row" style="border-color:${borderColor};">`;
-    html += `<div class="device-type">${type}</div>`;
+    html += `<div class="device-type">${escapeHtml(type)}</div>`;
     if (hasDateField) {
-      html += `<input class="device-date" type="date" value="${insertionDate}" placeholder="Date"/>`;
+      html += `<input class="device-date" type="date" value="${escapeHtml(insertionDate)}" placeholder="Date"/>`;
     }
-    html += `<input class="device-textarea" type="text" placeholder="details..." value="${val}"/>`;
+    html += `<input class="device-textarea" type="text" placeholder="details..." value="${escapeHtml(val)}"/>`;
     if (infoText && infoColor) {
-      html += `<div class="device-info-text" style="color:${infoColor};">${infoText}</div>`;
+      html += `<div class="device-info-text" style="color:${infoColor};">${escapeHtml(infoText)}</div>`;
     }
     html += `<div class="remove-entry" title="Remove">\u2715</div>`;
     html += `</div>`;
@@ -2298,7 +2301,7 @@
       priority: NOTICE_PRIORITY.NEW_RISK,
       tone: redCount ? "red" : "amber",
       html: `<div class="notice-title">\u26A0\uFE0F New risk flagged</div>
-               <ul class="notice-list">${newRiskLog.map((r) => `<li class="${r.severity}">${r.text}</li>`).join("")}</ul>`,
+               <ul class="notice-list">${newRiskLog.map((r) => `<li class="${escapeHtml(r.severity)}">${escapeHtml(r.text)}</li>`).join("")}</ul>`,
       actions: [{ id: "dismiss-new-risk", label: "Dismiss", onClick: clearNewRiskAlert }]
     });
   }
@@ -2536,7 +2539,7 @@
     const risksBox = $("qrPromptRisks");
     if (risksBox) {
       if (previousRisks.length) {
-        risksBox.innerHTML = `<strong>Previously flagged</strong><ul>${previousRisks.map((r) => `<li>${r}</li>`).join("")}</ul>`;
+        risksBox.innerHTML = `<strong>Previously flagged</strong><ul>${previousRisks.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>`;
         risksBox.style.display = "block";
       } else {
         risksBox.style.display = "none";
@@ -2831,12 +2834,12 @@
       return;
     }
     list.innerHTML = issues.map((issue) => `
-        <div class="scraped-issue-row${issue.resolved ? " resolved" : ""}" data-id="${issue.id}">
-            <span class="scraped-issue-text" data-id="${issue.id}" title="Click to edit">${issue.text}</span>
+        <div class="scraped-issue-row${issue.resolved ? " resolved" : ""}" data-id="${escapeHtml(issue.id)}">
+            <span class="scraped-issue-text" data-id="${escapeHtml(issue.id)}" title="Click to edit">${escapeHtml(issue.text)}</span>
             ${issue.mitigated ? '<span class="scraped-issue-note-tag" title="Considered and discounted last review">mitigated</span>' : ""}
-            <button type="button" class="scraped-issue-edit-btn" data-id="${issue.id}"
+            <button type="button" class="scraped-issue-edit-btn" data-id="${escapeHtml(issue.id)}"
                 title="Edit" aria-label="Edit">&#9998;</button>
-            <button type="button" class="scraped-issue-resolve" data-id="${issue.id}"
+            <button type="button" class="scraped-issue-resolve" data-id="${escapeHtml(issue.id)}"
                 title="${issue.resolved ? "Put it back on the list" : "Doesn't apply today - keeps it here but leaves it out of the note and the handover line"}">${issue.resolved ? "undo" : "delete"}</button>
         </div>
     `).join("");
@@ -2894,7 +2897,7 @@
       return;
     }
     strip.hidden = false;
-    strip.innerHTML = `<span class="checks-strip-label">Check</span>` + checks.map((c) => `<span class="checks-strip-item">${c.text}</span>`).join("");
+    strip.innerHTML = `<span class="checks-strip-label">Check</span>` + checks.map((c) => `<span class="checks-strip-item">${escapeHtml(c.text)}</span>`).join("");
   }
   var previousObservations = [];
   function setPreviousObservations(lines) {
@@ -3627,7 +3630,7 @@
         priority: NOTICE_PRIORITY.HANDOVER,
         tone: "info",
         html: `<div class="notice-title">\u{1F4CB} Previous review recommended discharge pending next bloods</div>
-                   ${detail ? `<div class="notice-foot">Bloods being followed: ${detail}</div>` : ""}`,
+                   ${detail ? `<div class="notice-foot">Bloods being followed: ${escapeHtml(detail)}</div>` : ""}`,
         actions: [{ id: "dismiss-handover", label: "Dismiss", onClick: () => clearNotice("handover") }]
       });
     };
