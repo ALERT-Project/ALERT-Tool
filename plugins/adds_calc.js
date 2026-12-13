@@ -135,10 +135,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     width: 12px !important;
                     height: 12px !important;
                 }
+                /* SBP / DBP side by side at the left, the way a BP is written. Stacked and full
+                   width, the two boxes sat in the middle of the calculator once it was given the
+                   page's width, a long way from the label and from where the eye starts. */
                 .bp-input-unified-container {
-                    flex: 1;
+                    flex: none;
+                    width: fit-content;
                     display: flex;
-                    flex-direction: column;
+                    flex-direction: row;
+                    align-items: center;
                     background: var(--bg);
                     border-radius: 6px;
                     overflow: hidden;
@@ -149,12 +154,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     border-color: var(--accent);
                 }
                 .bp-input-unified-field {
-                    width: 100% !important;
+                    width: 72px !important;
                     box-sizing: border-box !important;
                     margin: 0 !important;
                     border: none !important;
                     background: transparent !important;
-                    text-align: center !important;
+                    text-align: left !important;
                     height: 26px !important;
                     outline: none !important;
                     box-shadow: none !important;
@@ -163,8 +168,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     color: var(--ink) !important;
                 }
                 .bp-input-unified-divider {
-                    border-top: 1px solid var(--line);
-                    width: 100%;
+                    color: var(--muted);
+                    padding: 0 2px;
                 }
                 .adds-calc-header {
                     display: flex;
@@ -207,6 +212,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 <button type="button" id="btnHideCalcTop" class="adds-calc-close" title="Close calculator">✕ Close</button>
             </div>
             
+            <!-- The parameters, in A-E order. One column wherever the calculator is narrow; in the
+                 full-width Risk Assessment row style.css lays them two to a row (.calc-grid), so
+                 no field stretches across the page away from its own score. -->
+            <div class="calc-grid">
             <!-- Airway is not part of ADDS and scores nothing. It is here so the A line of the
                  DMR note can be filled from the same place as the obs below it. -->
             <div class="calc-box">
@@ -290,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <label class="adds-calc-label">Blood Pressure</label>
                         <div class="bp-input-unified-container">
                             <input type="number" id="calc_sbp" placeholder="SBP" class="bp-input-unified-field">
-                            <div class="bp-input-unified-divider"></div>
+                            <div class="bp-input-unified-divider" aria-hidden="true">/</div>
                             <input type="number" id="calc_dbp" placeholder="DBP" class="bp-input-unified-field">
                         </div>
                     </div>
@@ -353,6 +362,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div id="score_avpu" class="adds-calc-score-value"></div>
                     </div>
                 </div>
+            </div>
             </div>
             
             <div style="margin-top:8px; margin-bottom:28px; padding-top:8px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;">

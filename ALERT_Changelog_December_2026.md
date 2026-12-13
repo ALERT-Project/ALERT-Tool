@@ -26,7 +26,8 @@ reload to pick up A9.5 itself.
 
 ### 📏 Shorter risk boxes
 
-* **Risk Assessment is about a quarter shorter, and every row is a matching pair.** ADDS now has a row of its own across the top, with the score, Calc, 0-4 and Enter MODS on one line (they wrap on a narrow screen). Below it, in pairs: Respiratory and Swallow; Neurological and Renal; Electrolyte and Infection; HAC and After-hours; Immobility and Frailty; and Comorbidities (still bottom left) with Vasoactive. The empty space between each question and its buttons is gone too.
+* **Risk Assessment is about a quarter shorter, and every row is a matching pair.** ADDS now has a row of its own across the top, with the score, Calc, 0-4 and Enter MODS on one line (they wrap on a narrow screen). Below it, in pairs: Respiratory and Swallow; Neurological and Renal; Electrolyte and Infection; HAC and After-hours; Immobility and Frailty; and Vasoactive with Comorbidities. The empty space between each question and its buttons is gone too.
+* **The ADDS calculator is two columns wide** when it opens in that full-width row, so it fits on one screen and each field sits beside its own score. Blood pressure is now two small boxes at the left, written the usual way: SBP / DBP. On a phone, and in Quick Review, it stays one column.
 
 ### 🥄 Swallow has its own box
 

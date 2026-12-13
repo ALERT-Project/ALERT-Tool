@@ -2126,6 +2126,13 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
 .risk-gates-grid .adds-body { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; }
 .risk-gates-grid .adds-body > .adds-input-row { flex: 0 1 360px; min-width: 220px; }
 .risk-gates-grid .adds-body > .adds-chip-row { flex: 1 1 320px; }
+/* The calculator opens inside that full-width row. Two parameters to a row there, or every
+   field ran the width of the page with its score at the far end; one column again once the
+   screen is too narrow for two. */
+.risk-gates-grid #addsCalculatorContainer .calc-grid { display: grid; grid-template-columns: 1fr; column-gap: 8px; }
+@media (min-width: 760px) {
+  .risk-gates-grid #addsCalculatorContainer .calc-grid { grid-template-columns: 1fr 1fr; }
+}
 .risk-gates-grid .adds-body > #mScoreAlert,
 .risk-gates-grid .adds-body > #adds_override_box { flex-basis: 100%; }
 

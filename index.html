@@ -22,7 +22,7 @@
          along with version.json; the status pill compares the two to tell an open tab that a
          newer version has been published. Edit alert-version by hand at a release. -->
     <meta name="alert-version" content="A9.5">
-    <meta name="alert-build" content="a29d82a3af39">
+    <meta name="alert-build" content="833367b5ff8a">
     <title>ALERT Nursing Risk Assessment Tool</title>
 
     <!-- The live tool and the pilot page are the same origin and are served the same bytes
@@ -41,7 +41,7 @@
          bar, which would put the clock on top of the sidebar. -->
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-    <link rel="stylesheet" href="src/css/style.css?v=61e69dc320">
+    <link rel="stylesheet" href="src/css/style.css?v=d8ccec25ca">
     <script src="plugins/early.js?v=b95864b994"></script>
 </head>
 
@@ -1019,63 +1019,6 @@
                     </div>
                 </div>
 
-                <!-- Comorbidities Trigger & Drawer -->
-                <div class="input-box" id="comorbs_wrapper">
-                    <div class="gate-trigger-area">
-                        <div class="section-title">📋 Comorbidities?</div>
-                        <div class="segmented-group" id="seg_comorbs_gate">
-                            <button type="button" class="seg-btn" data-value="true">Yes</button>
-                            <button type="button" class="seg-btn" data-value="false">No</button>
-                        </div>
-                    </div>
-
-                    <!-- Comorbidities Gate Content (Nested inside the card) -->
-                    <div id="comorbs_gate_content" class="risk-nested-panel" style="display:none;">
-                        <div class="comorbidity-group-label">Respiratory</div>
-                        <div class="comorbidity-grid" style="grid-template-columns:1fr; margin-bottom:8px;">
-                            <div class="toggle-label" id="toggle_comorb_copd" data-value="false">COPD <span
-                                    class="state"></span></div>
-                            <div class="toggle-label" id="toggle_comorb_asthma" data-value="false">Asthma <span
-                                    class="state"></span></div>
-                        </div>
-
-                        <div class="comorbidity-group-label">Cardiac</div>
-                        <div class="comorbidity-grid" style="grid-template-columns:1fr; margin-bottom:8px;">
-                            <div class="toggle-label" id="toggle_comorb_hf" data-value="false">Active Heart Failure <span
-                                    class="state"></span></div>
-                        </div>
-
-                        <div class="comorbidity-group-label">Renal</div>
-                        <div class="comorbidity-grid" style="grid-template-columns:1fr; margin-bottom:8px;">
-                            <div class="toggle-label" id="toggle_comorb_esrd" data-value="false">ESRD <span
-                                    class="state"></span></div>
-                            <div class="toggle-label" id="toggle_comorb_dialysis" data-value="false">Dialysis <span
-                                    class="state"></span></div>
-                        </div>
-
-                        <div class="comorbidity-group-label">Other</div>
-                        <div class="comorbidity-grid" style="grid-template-columns:1fr; margin-bottom:8px;">
-                            <div class="toggle-label" id="toggle_comorb_diabetes" data-value="false">Diabetes (Uncontrolled)
-                                <span class="state"></span>
-                            </div>
-                            <div class="toggle-label" id="toggle_comorb_cirrhosis" data-value="false">Cirrhosis <span
-                                    class="state"></span></div>
-                            <div class="toggle-label" id="toggle_comorb_malignancy" data-value="false">Active Malignancy
-                                <span class="state"></span>
-                            </div>
-                            <div class="toggle-label" id="toggle_comorb_immuno" data-value="false">Immunosuppression <span
-                                    class="state"></span></div>
-                            <div class="toggle-label" id="toggle_comorb_other" data-value="false">Other <span
-                                    class="state"></span></div>
-                        </div>
-
-                        <div id="comorb_other_note_wrapper" class="concern-note" style="display:none; margin-top: 10px;">
-                            <label for="comorb_other_note">Specify other comorbidity</label>
-                            <textarea id="comorb_other_note"></textarea>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Vasoactive Support Trigger & Drawer -->
                 <div class="input-box" id="pressor_wrapper">
                     <div class="gate-trigger-area">
@@ -1155,6 +1098,63 @@
                             <div id="pressors_details_wrapper" class="detail-wrapper" style="display:none; margin-top:6px;">
                                 <textarea id="pressors_note"></textarea>
                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comorbidities Trigger & Drawer -->
+                <div class="input-box" id="comorbs_wrapper">
+                    <div class="gate-trigger-area">
+                        <div class="section-title">📋 Comorbidities?</div>
+                        <div class="segmented-group" id="seg_comorbs_gate">
+                            <button type="button" class="seg-btn" data-value="true">Yes</button>
+                            <button type="button" class="seg-btn" data-value="false">No</button>
+                        </div>
+                    </div>
+
+                    <!-- Comorbidities Gate Content (Nested inside the card) -->
+                    <div id="comorbs_gate_content" class="risk-nested-panel" style="display:none;">
+                        <div class="comorbidity-group-label">Respiratory</div>
+                        <div class="comorbidity-grid" style="grid-template-columns:1fr; margin-bottom:8px;">
+                            <div class="toggle-label" id="toggle_comorb_copd" data-value="false">COPD <span
+                                    class="state"></span></div>
+                            <div class="toggle-label" id="toggle_comorb_asthma" data-value="false">Asthma <span
+                                    class="state"></span></div>
+                        </div>
+
+                        <div class="comorbidity-group-label">Cardiac</div>
+                        <div class="comorbidity-grid" style="grid-template-columns:1fr; margin-bottom:8px;">
+                            <div class="toggle-label" id="toggle_comorb_hf" data-value="false">Active Heart Failure <span
+                                    class="state"></span></div>
+                        </div>
+
+                        <div class="comorbidity-group-label">Renal</div>
+                        <div class="comorbidity-grid" style="grid-template-columns:1fr; margin-bottom:8px;">
+                            <div class="toggle-label" id="toggle_comorb_esrd" data-value="false">ESRD <span
+                                    class="state"></span></div>
+                            <div class="toggle-label" id="toggle_comorb_dialysis" data-value="false">Dialysis <span
+                                    class="state"></span></div>
+                        </div>
+
+                        <div class="comorbidity-group-label">Other</div>
+                        <div class="comorbidity-grid" style="grid-template-columns:1fr; margin-bottom:8px;">
+                            <div class="toggle-label" id="toggle_comorb_diabetes" data-value="false">Diabetes (Uncontrolled)
+                                <span class="state"></span>
+                            </div>
+                            <div class="toggle-label" id="toggle_comorb_cirrhosis" data-value="false">Cirrhosis <span
+                                    class="state"></span></div>
+                            <div class="toggle-label" id="toggle_comorb_malignancy" data-value="false">Active Malignancy
+                                <span class="state"></span>
+                            </div>
+                            <div class="toggle-label" id="toggle_comorb_immuno" data-value="false">Immunosuppression <span
+                                    class="state"></span></div>
+                            <div class="toggle-label" id="toggle_comorb_other" data-value="false">Other <span
+                                    class="state"></span></div>
+                        </div>
+
+                        <div id="comorb_other_note_wrapper" class="concern-note" style="display:none; margin-top: 10px;">
+                            <label for="comorb_other_note">Specify other comorbidity</label>
+                            <textarea id="comorb_other_note"></textarea>
                         </div>
                     </div>
                 </div>
@@ -2386,7 +2386,7 @@
 
     <script src="dist/bundle.js?v=ba43db3938"></script>
     <script src="plugins/redcap.js?v=9d05054b0a"></script>
-    <script src="plugins/adds_calc.js?v=36951468a5"></script>
+    <script src="plugins/adds_calc.js?v=81a7401f02"></script>
     <script src="plugins/importer.js?v=8588aa7628"></script>
 </body>
 
