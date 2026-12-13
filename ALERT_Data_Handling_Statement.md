@@ -125,9 +125,23 @@ used when moving to the next patient.
 
 ## 5. Data transmitted
 
-**None.** The application makes no network requests of any kind. Verified by source
-inspection: no `fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket`, `EventSource` or
-third-party HTTP client appears anywhere in the source.
+**None.** The application sends no data anywhere. Its one network request is a version
+check (below); otherwise no `fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket`,
+`EventSource` or third-party HTTP client appears anywhere in the source.
+
+### Version check (from A9.5, December 2026)
+
+So that a tab left open across a release learns a newer version exists, the page reads one
+small file, `version.json`, from **its own address**, on load, every 10 minutes and when the
+tab regains focus (`src/js/status.js`). It is a plain GET carrying only a timestamp to defeat
+caching; no cookies (`credentials: 'omit'`), no patient data, no form content, no identifiers
+of the user or the workstation. The reply holds only the published version and build id. If
+the request fails, the tool works exactly as before and its status indicator says it could
+not check.
+
+The page's Content-Security-Policy enforces this in the browser: `connect-src 'self'` permits
+connections to the tool's own address only, and scripts may only come from the tool's own
+files. Any attempt to send data to another address is refused by the browser itself.
 
 All assets are local, including the typeface — there are no CDN references, external
 stylesheets, remote fonts or external scripts. The tool renders identically offline.
@@ -150,8 +164,11 @@ no free text, no clinical narrative.
 Re-runnable at any time from the repository root:
 
 ```
-# Confirm no outbound requests exist
+# Confirm the only outbound request is the version check in src/js/status.js
 grep -rn 'fetch(\|XMLHttpRequest\|sendBeacon\|WebSocket\|EventSource\|axios' src/ plugins/ index.html
+
+# Confirm the browser-enforced policy still restricts connections to the tool's own address
+grep -o "connect-src '[^']*'" index.html
 
 # Confirm no external endpoints beyond the REDCap export
 grep -rno 'https\?://[^"'"'"' )]*' src/ plugins/ index.html

@@ -218,6 +218,32 @@ header h1 .logo-em {
   gap: 8px; 
 }
 
+/* Status pill: which copy of the tool this is and whether it is current. Quiet when all is
+   well - it sits beside the one control everyone uses and must not compete with it. Amber only
+   when something needs doing. See src/js/status.js. */
+.status-wrap { position: relative; }
+.status-pill {
+  font: inherit; font-size: var(--fs-xs); font-weight: var(--fw-semibold, 600);
+  padding: 4px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.status-pill.status-ok { color: #047857; border-color: #a7f3d0; background: #ecfdf5; }
+.status-pill.status-warn { color: #92400e; border-color: #fcd34d; background: #fffbeb; }
+.status-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.status-panel {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; width: 300px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); font-size: var(--fs-sm); color: var(--ink);
+}
+.status-checks { list-style: none; margin: 0 0 8px; padding: 0; }
+.status-checks li { display: flex; gap: 8px; align-items: flex-start; padding: 3px 0; }
+.status-checks .status-mark { width: 1em; flex: none; text-align: center; font-weight: 700; }
+.status-checks li.ok .status-mark { color: #047857; }
+.status-checks li.warn .status-mark { color: #b45309; }
+.status-checks li.pending .status-mark { color: var(--muted); }
+.status-panel .btn { margin: 2px 0 8px; }
+.status-foot { margin: 0; font-size: var(--fs-xs); color: var(--muted); line-height: 1.4; }
+
 .top-meta { font-size: var(--fs-sm); color: var(--muted); white-space: nowrap; }
 .last-saved { font-size: var(--fs-sm); color: var(--muted); }
 

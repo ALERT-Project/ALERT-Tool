@@ -3623,7 +3623,9 @@ test('the page allows no inline script, and says so in a Content-Security-Policy
     const scriptSrc = csp.split(';').map(d => d.trim()).find(d => d.startsWith('script-src'));
     assert.equal(scriptSrc, "script-src 'self'");
     assert.ok(!/unsafe-eval/.test(csp));
-    assert.match(csp, /connect-src 'none'/);
+    // Its own address only: the version check. Never another host.
+    const connect = csp.split(';').map(d => d.trim()).find(d => d.startsWith('connect-src'));
+    assert.equal(connect, "connect-src 'self'");
     // It must come before anything it governs.
     const head = html.slice(html.indexOf('<head>'));
     assert.ok(head.indexOf('Content-Security-Policy') < head.indexOf('<script'), 'CSP precedes the first script');
@@ -3641,4 +3643,149 @@ test('the hidden Excel/JSON import is gone', async () => {
 test('the REDCap tab is opened without a handle back on the tool', () => {
     const js = readFileSync(new URL('../plugins/redcap.js', import.meta.url), 'utf8');
     assert.match(js, /window\.open\([^)]*'noopener'\)/);
+});
+
+// --- Guard: nothing reaches markup unescaped -----------------------------------------------
+// Every ${...} interpolated into innerHTML, a notice's html, or a variable of markup must be
+// escapeHtml(...) - or be listed here as the tool's own wording, with the reason it is safe.
+// A new one fails this test until someone has looked at it. That is the point: the 12 Dec 2026
+// hole was one unescaped ${issue.text}, and nothing would have noticed it being reintroduced.
+const HTML_SAFE = {
+    'src/js/logic.js': {
+        'cat.id': 'category id from the rules: red/amber/green',
+        'cat.text': 'category label from the rules: CAT 1/2/3',
+        'hoursTxt': 'a rounded number and the word "hours"',
+        'unreviewed': 'a count',
+        "unreviewed === 1 ? 'line' : 'lines'": 'fixed wording',
+        "missing.join(', ')": 'field names from checkCompleteness, fixed wording',
+        'cssClass': 'one of red/amber/green',
+        'h': 'one of 24h/48h/72h',
+        "referralOnly ? '+ Referred for ALERT Medical Rounding - ALERT CN to be contacted' : '+ Added to ALERT Medical Rounding List'": 'fixed wording'
+    },
+    'src/js/main.js': {
+        'detail ? `<div class="notice-foot">Bloods being followed: ${escapeHtml(detail)}</div>` : \'\'': 'wrapper; the imported detail inside is escaped'
+    },
+    'src/js/notices.js': {
+        'active.html': 'composed by each setNotice caller, and every caller is checked by this test',
+        'active.actions.length ? `<div class="notice-actions">${active.actions .map(a => `<button type="button" class="btn small" data-notice-action="${a.id}">${a.label}</button>`) .join(\'\')}</div>` : \'\'': 'wrapper; its parts are checked separately',
+        'active.actions .map(a => `<button type="button" class="btn small" data-notice-action="${a.id}">${a.label}</button>`) .join(\'\')': 'wrapper; its parts are checked separately',
+        'a.id': 'action ids written in code',
+        'a.label': 'action labels written in code',
+        'waiting > 0 ? `<div class="notice-more" title="${ordered.slice(1).map(n => n.id).join(\', \')}">+${waiting} more</div>` : \'\'': 'wrapper; its parts are checked separately',
+        "ordered.slice(1).map(n => n.id).join(', ')": 'notice ids written in code',
+        'waiting': 'a count'
+    },
+    'src/js/state.js': {
+        "issue.resolved ? ' resolved' : ''": 'fixed class name',
+        'issue.mitigated ? \'<span class="scraped-issue-note-tag" title="Considered and discounted last review">mitigated</span>\' : \'\'': 'fixed wording',
+        "issue.resolved ? 'Put it back on the list' : \"Doesn't apply today - keeps it here but leaves it out of the note and the handover line\"": 'fixed wording',
+        "issue.resolved ? 'undo' : 'delete'": 'fixed wording'
+    },
+    'src/js/ui.js': {
+        'previousRisks.map(r => `<li>${escapeHtml(r)}</li>`).join(\'\')': 'wrapper; each risk inside is escaped',
+        'newRiskLog.map(r => `<li class="${escapeHtml(r.severity)}">${escapeHtml(r.text)}</li>`).join(\'\')': 'wrapper; its parts are escaped',
+        'borderColor': 'a colour from the dwell-time ladder',
+        'infoColor': 'a colour from the dwell-time ladder',
+        'redCount': 'a count',
+        'amberCount': 'a count'
+    }
+};
+
+test('guard: every value put into markup is escaped, or is the tool\'s own wording', async () => {
+    const { htmlInterpolations } = await import('./html-sinks.js');
+    const norm = (s) => s.replace(/\s+/g, ' ').trim();
+    const found = htmlInterpolations();
+    assert.ok(found.length > 20, 'the scanner is finding the markup writes at all');
+    const unlisted = [...new Set(found
+        .filter(({ expr }) => !/^escapeHtml\(/.test(expr))
+        .filter(({ file, expr }) => !Object.keys(HTML_SAFE[file] || {}).some(k => norm(k) === norm(expr)))
+        .map(({ file, line, expr }) => `${file}:${line}  \${${norm(expr)}}`))];
+    assert.deepEqual(unlisted, [], 'Escape these with escapeHtml(), or - only if it is the tool\'s own fixed wording - ' +
+        'add it to HTML_SAFE with the reason:\n' + unlisted.join('\n'));
+});
+
+test('guard: markup typed into every text box on the page is never built into the page', async () => {
+    const { window, document, close } = await loadTool();
+    // Open every gate and drawer, so the boxes behind them are live as well.
+    document.querySelectorAll('.seg-btn[data-value="true"], .seg-btn[data-value="concerns"]').forEach(b => b.click());
+    await tick(window);
+    const boxes = [...document.querySelectorAll('input[type="text"], input:not([type]), textarea')]
+        .filter(el => el.id && !['importText'].includes(el.id));
+    assert.ok(boxes.length > 30, `found ${boxes.length} text boxes`);
+    boxes.forEach(el => type(window, el.id, `x <img src=x data-pwned="${el.id}"> "><b data-pwned="${el.id}">`));
+    await tick(window, 800);
+    generateNote(window);
+    await tick(window, 600);
+    const pwned = [...document.querySelectorAll('[data-pwned]')].map(e => e.getAttribute('data-pwned'));
+    assert.deepEqual(pwned, [], 'built into the page from: ' + pwned.join(', '));
+    close();
+});
+
+test('every script and stylesheet link carries the fingerprint of the file it points at', async () => {
+    // Fails when a file is changed without `npm run build`: the page would then ask for the
+    // old fingerprint, and version.json would not tell open tabs anything had changed.
+    const { createHash } = await import('node:crypto');
+    const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    const links = [...html.matchAll(/(?:src|href)="((?:dist|plugins|src\/css)\/[^"?]+)\?v=([0-9a-f]+)"/g)];
+    assert.ok(links.length >= 6, 'stylesheet, early.js, bundle and three plugins');
+    for (const [, path, v] of links) {
+        const actual = createHash('sha256').update(readFileSync(new URL(`../${path}`, import.meta.url))).digest('hex').slice(0, 10);
+        assert.equal(v, actual, `${path} has changed since the last npm run build`);
+    }
+    const build = (html.match(/<meta name="alert-build" content="([^"]+)">/) || [])[1];
+    const published = JSON.parse(readFileSync(new URL('../version.json', import.meta.url), 'utf8'));
+    assert.equal(published.build, build, 'version.json matches the page');
+    assert.ok(!/(?:src|href)="(?:dist|plugins|src\/css)\/[^"?]+"/.test(html), 'no unstamped links');
+});
+
+test('status pill: names the version, and says plainly when this is not the official copy', async () => {
+    const { window, document, close } = await loadTool();   // http://localhost/ - not official
+    const pill = document.getElementById('statusPill');
+    assert.match(pill.textContent, /^A9\.5/);
+    assert.ok(pill.classList.contains('status-warn'));
+    click(window, pill);
+    const panel = document.getElementById('statusPanel');
+    assert.equal(panel.hidden, false);
+    assert.match(panel.textContent, /Not the official address/);
+    assert.match(panel.textContent, /not a guarantee against every threat/);
+    assert.ok(!/secure/i.test(pill.textContent), 'never claims to be secure');
+    close();
+});
+
+test('status pill: on the official address, a newer build raises the update notice', async () => {
+    const { window, document, close } = await loadTool({ url: 'https://alert-project.github.io/alert-tool-testing/' });
+    const mine = document.querySelector('meta[name="alert-build"]').content;
+    const requests = [];
+    window.fetch = async (url, opts) => {
+        requests.push({ url: String(url), opts });
+        return { ok: true, json: async () => ({ version: 'A9.6', build: 'newer-build' }) };
+    };
+    window.dispatchEvent(new window.Event('focus'));
+    click(window, '#statusPill');   // opening the panel checks too
+    await tick(window, 200);
+    assert.ok(requests.length >= 1);
+    // Its own address, nothing appended but a cache-buster, and no cookies.
+    assert.match(requests[0].url, /^version\.json\?nc=\d+$/);
+    assert.equal(requests[0].opts.credentials, 'omit');
+    assert.notEqual(mine, 'newer-build');
+    assert.match(document.getElementById('statusPill').textContent, /update available/);
+    assert.match(document.getElementById('noticeRegion').textContent, /new version of the ALERT tool/);
+    assert.ok(document.getElementById('statusReloadBtn'));
+    close();
+});
+
+test('status pill: on the official address with the same build, it shows a quiet tick', async () => {
+    const { window, document, close } = await loadTool({ url: 'https://alert-project.github.io/ALERT-Tool/' });
+    const mine = document.querySelector('meta[name="alert-build"]').content;
+    window.fetch = async () => ({ ok: true, json: async () => ({ version: 'A9.5', build: mine }) });
+    click(window, '#statusPill');
+    await tick(window, 200);
+    // jsdom enforces no content policy, so that check is the one left amber here; everything
+    // the test can control is green.
+    const panel = document.getElementById('statusPanel').textContent;
+    assert.match(panel, /Official address/);
+    assert.match(panel, /Not inside another website/);
+    assert.match(panel, /Up to date/);
+    assert.ok(!/update available/.test(document.getElementById('statusPill').textContent));
+    close();
 });

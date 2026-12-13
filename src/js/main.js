@@ -15,6 +15,7 @@ import {
     renderScrapedIssuesList, setPreviousObservations
 } from './state.js';
 import { computeAll } from './logic.js';
+import { initStatus } from './status.js';
 import { generateSummary, generateHandoverLine } from './summary.js';
 import {
     checkBloodRanges, updateWardOptions, updateReviewTypeVisibility, updateReviewerRoleVisibility, updateWardOtherVisibility,
@@ -1504,6 +1505,7 @@ function initialize() {
 
     compute();
     checkBloodRanges();
+    initStatus();
 }
 
 if (document.readyState === 'loading') {

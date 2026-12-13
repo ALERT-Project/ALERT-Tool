@@ -1,4 +1,24 @@
-# Since A9.4: Swallow box, trache interfaces and security hardening (10-12 December 2026)
+# ALERT Tool Changelog: A9.5 (13 December 2026)
+
+Everything since A9.4: the Swallow box and trache interfaces (live from 10-12 December), the
+security hardening (live from 13 December), and this release's version and update checks.
+
+**From this version on, nobody needs to hard-refresh after a release.** An open tab notices
+a newer version within about 10 minutes and offers to reload. Everyone does need **one** last
+reload to pick up A9.5 itself.
+
+### ✓ Version and update checks (new in A9.5)
+
+* **A small pill in the top right** shows the version, e.g. `A9.5 ✓`, or `A9.5 pilot ✓` on the pilot page. Tap it to see what it checks:
+  * **Official address**: the tool was opened from its real link, not an old copy, a saved file or a lookalike.
+  * **Not inside another website.**
+  * **Content protection on**: the browser is enforcing the tool's security policy.
+  * **Up to date**: no newer version has been published.
+* It turns **amber** and says which check failed if any of them does. It is not a guarantee against every threat, and it says so.
+* **"A new version of the ALERT tool is available"**: when a release goes out, an open tab says so within about 10 minutes (sooner when you switch back to it). Reload when you're between patients. The notice sits below anything about the patient.
+* To do this, the tool reads one small file (`version.json`) from its own address. It sends nothing, and the browser blocks any connection to anywhere else. The Data Handling Statement is updated to say so.
+* Each release now gives its files new addresses, so a browser can't mix old and new files in the minutes after a release.
+
 
 ### 🥄 Swallow has its own box
 
@@ -18,7 +38,7 @@
 * **Other** gives a box for what is attached (e.g. stoma mask 6L 28%), printed on the B line. No extra score.
 * Typing an HF trache into the oxygen device box, or choosing High Flow on the ADDS calculator for a patient already on Trache / Lary, now stays on the trache instead of switching them to HFNP.
 
-### 🔒 Security hardening (12 December 2026, pilot first)
+### 🔒 Security hardening (live 13 December 2026)
 
 * **Pasted and typed text can no longer run as code.** A pasted note containing hidden web markup (for example `<img onerror=...>`) was built into the page, and the code attached to it ran - able to read the form, change the note or the category, or send data out. All text from a note or a clinician is now shown as plain text. Proven against the live version in Chrome before the fix and after it.
 * **Content-Security-Policy added.** The browser now runs only the tool's own script files, refuses any connection out of the page, and blocks forms, plugins and frames. The tool sends nothing anywhere, and now the browser enforces it.

@@ -33,6 +33,9 @@ export const NOTICE_PRIORITY = {
     HANDOVER: 20,
     DISCHARGE: 30,
     SCRAPED_REVIEW: 40,
+    // Below everything about the patient: a new version can wait until they have been seen.
+    // The status pill in the header says so as well, so it is never lost behind "+N more".
+    UPDATE_AVAILABLE: 80,
     COMPLETENESS: 90
 };
 

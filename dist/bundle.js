@@ -135,6 +135,9 @@
     HANDOVER: 20,
     DISCHARGE: 30,
     SCRAPED_REVIEW: 40,
+    // Below everything about the patient: a new version can wait until they have been seen.
+    // The status pill in the header says so as well, so it is never lost behind "+N more".
+    UPDATE_AVAILABLE: 80,
     COMPLETENESS: 90
   };
   function setNotice(id, { priority = 50, tone = "info", html = "", actions = [] }) {
@@ -577,12 +580,12 @@
       direction: cur > prev ? "\u2191" : "\u2193"
     };
   }
-  function applyTrendArrows(state, prevBloods) {
+  function applyTrendArrows(state2, prevBloods) {
     if (!prevBloods) return;
     Object.keys(TREND_RULES).forEach((key) => {
       const group = document.getElementById(`bl_${key}_trend`);
       if (!group || group.dataset.manual === "true") return;
-      const trend = computeTrend(key, state[`bl_${key}`], prevBloods[key]);
+      const trend = computeTrend(key, state2[`bl_${key}`], prevBloods[key]);
       group.querySelectorAll(".trend-btn").forEach((b) => b.classList.remove("active"));
       if (!trend) return;
       group.querySelector(`.trend-btn[data-value="${trend.direction}"]`)?.classList.add("active");
@@ -2890,14 +2893,14 @@
   function renderChecksStrip() {
     const strip = $("bloods_checks_strip");
     if (!strip) return;
-    const checks = getActiveChecks();
-    if (!checks.length) {
+    const checks2 = getActiveChecks();
+    if (!checks2.length) {
       strip.hidden = true;
       strip.innerHTML = "";
       return;
     }
     strip.hidden = false;
-    strip.innerHTML = `<span class="checks-strip-label">Check</span>` + checks.map((c) => `<span class="checks-strip-item">${escapeHtml(c.text)}</span>`).join("");
+    strip.innerHTML = `<span class="checks-strip-label">Check</span>` + checks2.map((c) => `<span class="checks-strip-item">${escapeHtml(c.text)}</span>`).join("");
   }
   var previousObservations = [];
   function setPreviousObservations(lines) {
@@ -2933,8 +2936,8 @@
     }
   }
   function saveState(instantly = false) {
-    const state = getState();
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const state2 = getState();
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state2));
     sessionStorage.setItem("alertToolLastSaved_v7_7", (/* @__PURE__ */ new Date()).toISOString());
     updateLastSaved();
   }
@@ -2951,20 +2954,20 @@
     if (el) el.textContent = iso ? "Last saved: " + timeHHMM(new Date(iso)) : "Last saved: --:--";
   }
   function getState() {
-    const state = {};
+    const state2 = {};
     staticInputs.forEach((id) => {
       const el = $(id);
-      if (el) state[id] = el.value;
+      if (el) state2[id] = el.value;
     });
     segmentedInputs.forEach((id) => {
       const group = $(`seg_${id}`);
       const active = group?.querySelector(".seg-btn.active");
       if (!active) {
-        state[id] = null;
+        state2[id] = null;
       } else if (active.dataset.value === "true" || active.dataset.value === "false") {
-        state[id] = active.dataset.value === "true";
+        state2[id] = active.dataset.value === "true";
       } else {
-        state[id] = active.dataset.value;
+        state2[id] = active.dataset.value;
       }
     });
     toggleInputs.forEach((id) => {
@@ -2977,34 +2980,34 @@
       const el = $(`toggle_${id}`);
       if (!el && id === "chk_aperients") {
         const chk = $("chk_aperients");
-        if (chk) state[id] = chk.checked;
+        if (chk) state2[id] = chk.checked;
         return;
       }
       if (!el && id === "chk_unknown_blo_date") {
         const chk = $("chk_unknown_blo_date");
-        if (chk) state[id] = chk.checked;
+        if (chk) state2[id] = chk.checked;
         return;
       }
-      state[id] = el ? el.dataset.value === "true" : false;
+      state2[id] = el ? el.dataset.value === "true" : false;
     });
     selectInputs.forEach((id) => {
       const group = $(id);
-      state[id] = group?.querySelector(".select-btn.active")?.dataset.value || "";
+      state2[id] = group?.querySelector(".select-btn.active")?.dataset.value || "";
     });
-    state["reviewType"] = document.querySelector('input[name="reviewType"]:checked')?.value || "post";
+    state2["reviewType"] = document.querySelector('input[name="reviewType"]:checked')?.value || "post";
     const reviewTeam = document.querySelector('input[name="reviewTeam"]:checked')?.value || "ALERT";
     const clinicianGrade = document.querySelector('input[name="clinicianGrade"]:checked')?.value || "CNS";
-    state["clinicianRole"] = `${reviewTeam} ${clinicianGrade}`;
-    state["reviewModeType"] = document.querySelector('input[name="reviewModeType"]:checked')?.value || "";
-    state.activeIssues = activeIssues;
+    state2["clinicianRole"] = `${reviewTeam} ${clinicianGrade}`;
+    state2["reviewModeType"] = document.querySelector('input[name="reviewModeType"]:checked')?.value || "";
+    state2.activeIssues = activeIssues;
     ["chk_medical_rounding", "chk_discharge_alert", "chk_continue_alert", "chk_use_mods", "chk_bloods_nil_sig", "chk_discharge_pending_bloods"].forEach((id) => {
       const el = $(id);
-      if (el) state[id] = el.checked;
+      if (el) state2[id] = el.checked;
     });
-    state["bowel_mode"] = document.querySelector("#panel_ae .quick-select.active")?.id || null;
-    state.devices = {};
+    state2["bowel_mode"] = document.querySelector("#panel_ae .quick-select.active")?.id || null;
+    state2.devices = {};
     deviceTypes.forEach((type) => {
-      state.devices[type] = Array.from(document.querySelectorAll(`.device-entry[data-type="${type}"]`)).map((entry) => {
+      state2.devices[type] = Array.from(document.querySelectorAll(`.device-entry[data-type="${type}"]`)).map((entry) => {
         const detailsInput = entry.querySelector(".device-textarea");
         const dateInput = entry.querySelector(".device-date");
         return {
@@ -3014,34 +3017,34 @@
       });
     });
     document.querySelectorAll(".trend-buttons").forEach((group) => {
-      state[group.id] = group.querySelector(".trend-btn.active")?.dataset.value || "";
-      if (group.dataset.manual === "true") state[`${group.id}__manual`] = true;
+      state2[group.id] = group.querySelector(".trend-btn.active")?.dataset.value || "";
+      if (group.dataset.manual === "true") state2[`${group.id}__manual`] = true;
     });
-    return state;
+    return state2;
   }
-  function restoreState(state) {
-    if (!state) return;
-    if (state.resp_poor_swallow === true && !state.swallow) state.swallow = "concerns";
-    if (state.swallow === "cleared") state.swallow = null;
-    if (state.initials && !state.ptName) state.ptName = state.initials;
-    if (state.ptName && !state.initials) state.initials = state.ptName;
+  function restoreState(state2) {
+    if (!state2) return;
+    if (state2.resp_poor_swallow === true && !state2.swallow) state2.swallow = "concerns";
+    if (state2.swallow === "cleared") state2.swallow = null;
+    if (state2.initials && !state2.ptName) state2.ptName = state2.initials;
+    if (state2.ptName && !state2.initials) state2.initials = state2.ptName;
     staticInputs.forEach((id) => {
       const el = $(id);
-      if (el && state[id] !== void 0) el.value = state[id];
+      if (el && state2[id] !== void 0) el.value = state2[id];
     });
-    if (state["vte_prophylaxis_note"]) {
+    if (state2["vte_prophylaxis_note"]) {
       const el = $("anticoag_note");
-      if (el && !el.value.includes(state["vte_prophylaxis_note"])) {
-        el.value = [el.value, state["vte_prophylaxis_note"]].filter(Boolean).join("; ");
+      if (el && !el.value.includes(state2["vte_prophylaxis_note"])) {
+        el.value = [el.value, state2["vte_prophylaxis_note"]].filter(Boolean).join("; ");
       }
     }
     segmentedInputs.forEach((id) => {
       const group = $(`seg_${id}`);
       if (!group) return;
       group.querySelectorAll(".seg-btn").forEach((btn) => btn.classList.remove("active"));
-      let valStr = String(state[id]);
-      if (state[id] === true) valStr = "true";
-      if (state[id] === false) valStr = "false";
+      let valStr = String(state2[id]);
+      if (state2[id] === true) valStr = "true";
+      if (state2[id] === false) valStr = "false";
       const target = group.querySelector(`.seg-btn[data-value="${valStr}"]`);
       if (target) target.classList.add("active");
       handleSegmentClick(id, valStr);
@@ -3049,27 +3052,27 @@
     toggleInputs.forEach((id) => {
       if (id === "chk_aperients") {
         const chk = $("chk_aperients");
-        if (chk) chk.checked = state[id];
+        if (chk) chk.checked = state2[id];
         return;
       }
       if (id === "chk_unknown_blo_date") {
         const chk = $("chk_unknown_blo_date");
-        if (chk) chk.checked = state[id];
+        if (chk) chk.checked = state2[id];
         return;
       }
       const el = $(`toggle_${id}`);
       if (el) {
-        el.dataset.value = state[id] ? "true" : "false";
-        el.classList.toggle("active", !!state[id]);
-        if (id === "comorb_other") $("comorb_other_note_wrapper").style.display = state[id] ? "block" : "none";
-        if (id === "pressor_recent_other") $("pressor_recent_other_note_wrapper").style.display = state[id] ? "block" : "none";
-        if (id === "pressor_current_other") $("pressor_current_other_note_wrapper").style.display = state[id] ? "block" : "none";
-        if (id === "anticoag_active") $("anticoag_note_wrapper").style.display = state[id] ? "block" : "none";
-        if (id === "renal_dialysis") $("dialysis_type_wrapper").style.display = state[id] ? "block" : "none";
+        el.dataset.value = state2[id] ? "true" : "false";
+        el.classList.toggle("active", !!state2[id]);
+        if (id === "comorb_other") $("comorb_other_note_wrapper").style.display = state2[id] ? "block" : "none";
+        if (id === "pressor_recent_other") $("pressor_recent_other_note_wrapper").style.display = state2[id] ? "block" : "none";
+        if (id === "pressor_current_other") $("pressor_current_other_note_wrapper").style.display = state2[id] ? "block" : "none";
+        if (id === "anticoag_active") $("anticoag_note_wrapper").style.display = state2[id] ? "block" : "none";
+        if (id === "renal_dialysis") $("dialysis_type_wrapper").style.display = state2[id] ? "block" : "none";
       }
     });
-    if (state["comorbs_gate"] === void 0) {
-      const anyComorb = toggleInputs.filter((k) => k.startsWith("comorb_") && state[k]).length > 0;
+    if (state2["comorbs_gate"] === void 0) {
+      const anyComorb = toggleInputs.filter((k) => k.startsWith("comorb_") && state2[k]).length > 0;
       if (anyComorb) {
         const group = $("seg_comorbs_gate");
         group?.querySelectorAll(".seg-btn").forEach((btn) => btn.classList.remove("active"));
@@ -3082,68 +3085,68 @@
       const group = $(id);
       if (group) {
         group.querySelectorAll(".select-btn").forEach((b) => b.classList.remove("active"));
-        if (state[id]) {
-          group.querySelector(`.select-btn[data-value="${state[id]}"]`)?.classList.add("active");
+        if (state2[id]) {
+          group.querySelector(`.select-btn[data-value="${state2[id]}"]`)?.classList.add("active");
           if (id === "neuroType") $("neuro_gate_content").style.display = "block";
         }
       }
     });
-    if (state["reviewType"]) {
-      const r = document.querySelector(`input[name="reviewType"][value="${state["reviewType"]}"]`);
+    if (state2["reviewType"]) {
+      const r = document.querySelector(`input[name="reviewType"][value="${state2["reviewType"]}"]`);
       if (r) r.checked = true;
       updateWardOptions();
       updateReviewTypeVisibility();
     }
-    if (state["clinicianRole"]) {
-      const [team, grade] = state["clinicianRole"].split(" ");
+    if (state2["clinicianRole"]) {
+      const [team, grade] = state2["clinicianRole"].split(" ");
       const t = document.querySelector(`input[name="reviewTeam"][value="${team}"]`);
       if (t) t.checked = true;
       const g = document.querySelector(`input[name="clinicianGrade"][value="${grade}"]`);
       if (g) g.checked = true;
       updateReviewerRoleVisibility();
     }
-    if (state["reviewModeType"]) {
-      const r = document.querySelector(`input[name="reviewModeType"][value="${state["reviewModeType"]}"]`);
+    if (state2["reviewModeType"]) {
+      const r = document.querySelector(`input[name="reviewModeType"][value="${state2["reviewModeType"]}"]`);
       if (r) r.checked = true;
     }
-    if (Array.isArray(state.activeIssues)) {
-      activeIssues = state.activeIssues;
+    if (Array.isArray(state2.activeIssues)) {
+      activeIssues = state2.activeIssues;
       _activeIssueCounter = activeIssues.reduce((max, i) => Math.max(max, i.createdAt || 0), 0);
       renderScrapedIssuesList();
     }
     ["chk_medical_rounding", "chk_discharge_alert", "chk_continue_alert", "chk_use_mods", "chk_bloods_nil_sig", "chk_discharge_pending_bloods"].forEach((id) => {
       const el = $(id);
-      if (el && state[id] !== void 0) el.checked = state[id];
+      if (el && state2[id] !== void 0) el.checked = state2[id];
     });
     const roundingSeg = $("seg_medical_rounding_prestepdown");
     if (roundingSeg) {
-      const on = !!state["chk_medical_rounding"];
+      const on = !!state2["chk_medical_rounding"];
       const pre = $("chk_medical_rounding_pre");
       if (pre) pre.checked = on;
       roundingSeg.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.value === String(on)));
     }
     updateIcuRoundingPrompt();
-    if (state["chk_use_mods"]) $("mods_inputs").style.display = "block";
-    if (state["chk_discharge_pending_bloods"]) {
+    if (state2["chk_use_mods"]) $("mods_inputs").style.display = "block";
+    if (state2["chk_discharge_pending_bloods"]) {
       const wrapper = $("discharge_pending_bloods_note_wrapper");
       if (wrapper) wrapper.style.display = "block";
     }
-    if (state["bowel_mode"]) {
-      $(state["bowel_mode"])?.classList.add("active");
-      toggleBowelDate(state["bowel_mode"]);
+    if (state2["bowel_mode"]) {
+      $(state2["bowel_mode"])?.classList.add("active");
+      toggleBowelDate(state2["bowel_mode"]);
     }
-    if (state.ptWard) {
+    if (state2.ptWard) {
       updateWardOptions();
       const sel = $("ptWard");
-      if (sel) sel.value = state.ptWard;
+      if (sel) sel.value = state2.ptWard;
     }
     updateWardOtherVisibility();
     const devCont = $("devices-container");
     if (devCont) {
       devCont.innerHTML = "";
-      if (state.devices) {
+      if (state2.devices) {
         deviceTypes.forEach((type) => {
-          state.devices[type]?.forEach((item) => {
+          state2.devices[type]?.forEach((item) => {
             if (typeof item === "string") {
               createDeviceEntry(type, item, "");
             } else {
@@ -3155,11 +3158,181 @@
     }
     updateDevicesSectionVisibility();
     document.querySelectorAll(".trend-buttons").forEach((group) => {
-      if (state[`${group.id}__manual`]) group.dataset.manual = "true";
-      if (state[group.id]) group.querySelector(`.trend-btn[data-value="${state[group.id]}"]`)?.classList.add("active");
+      if (state2[`${group.id}__manual`]) group.dataset.manual = "true";
+      if (state2[group.id]) group.querySelector(`.trend-btn[data-value="${state2[group.id]}"]`)?.classList.add("active");
     });
     toggleOxyFields();
     toggleInfusionsBox();
+  }
+
+  // src/js/status.js
+  var OFFICIAL = [
+    { origin: "https://alert-project.github.io", path: "/alert-tool/" },
+    { origin: "https://alert-project.github.io", path: "/alert-tool-testing/" },
+    { origin: "https://alert-tool.pages.dev", path: "/" }
+  ];
+  var CHECK_EVERY_MS = 10 * 60 * 1e3;
+  var MIN_GAP_MS = 60 * 1e3;
+  var meta = (name) => document.querySelector(`meta[name="${name}"]`)?.content || "";
+  function isOfficialAddress(loc = window.location) {
+    const path = (loc.pathname || "").toLowerCase();
+    return OFFICIAL.some((o) => loc.origin === o.origin && path.startsWith(o.path));
+  }
+  function policyEnforced() {
+    const tag = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+    if (!tag || !/script-src 'self'(;|$)/.test(tag.content)) return false;
+    try {
+      new Function("return 1");
+      return false;
+    } catch (e) {
+      return true;
+    }
+  }
+  var state = {
+    official: true,
+    framed: false,
+    policy: true,
+    update: "checking",
+    // 'checking' | 'current' | 'available' | 'unknown'
+    lastCheck: 0
+  };
+  function checks() {
+    return [
+      {
+        ok: state.official,
+        yes: "Official address",
+        no: "Not the official address - this may be an old or copied version. Open the tool from its usual link."
+      },
+      {
+        ok: !state.framed,
+        yes: "Not inside another website",
+        no: "Running inside another website. Open the tool directly from its usual link."
+      },
+      {
+        ok: state.policy,
+        yes: "Content protection on",
+        no: "Content protection is not active in this browser."
+      },
+      {
+        ok: state.update === "current",
+        pending: state.update === "checking",
+        yes: "Up to date",
+        no: state.update === "available" ? "A newer version has been published. Reload when you are between patients." : state.update === "checking" ? "Checking for updates..." : "Could not check for updates (offline, or not the official address)."
+      }
+    ];
+  }
+  function render() {
+    const pill = $("statusPill");
+    const panel = $("statusPanel");
+    if (!pill || !panel) return;
+    const list = checks();
+    const problem = list.some((c) => !c.ok && !c.pending);
+    const version = meta("alert-version") || "ALERT";
+    const pilot = /alert-tool-testing/i.test(window.location.pathname) ? " pilot" : "";
+    let label;
+    if (state.update === "available") label = `${version}${pilot} - update available`;
+    else if (problem) label = `${version}${pilot} - check`;
+    else if (list.every((c) => c.ok)) label = `${version}${pilot} \u2713`;
+    else label = `${version}${pilot}`;
+    pill.textContent = label;
+    pill.classList.toggle("status-ok", !problem && list.every((c) => c.ok));
+    pill.classList.toggle("status-warn", problem);
+    panel.replaceChildren();
+    const ul = document.createElement("ul");
+    ul.className = "status-checks";
+    list.forEach((c) => {
+      const li = document.createElement("li");
+      li.className = c.ok ? "ok" : c.pending ? "pending" : "warn";
+      const mark = document.createElement("span");
+      mark.className = "status-mark";
+      mark.textContent = c.ok ? "\u2713" : c.pending ? "\u2026" : "\u26A0";
+      const text = document.createElement("span");
+      text.textContent = c.ok ? c.yes : c.no;
+      li.append(mark, text);
+      ul.appendChild(li);
+    });
+    panel.appendChild(ul);
+    if (state.update === "available") {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn small";
+      btn.id = "statusReloadBtn";
+      btn.textContent = "Reload now";
+      btn.addEventListener("click", reloadNow);
+      panel.appendChild(btn);
+    }
+    const foot = document.createElement("p");
+    foot.className = "status-foot";
+    foot.textContent = `These checks confirm this is the official, current copy of the tool. They are not a guarantee against every threat. Build ${meta("alert-build") || "unknown"}.`;
+    panel.appendChild(foot);
+  }
+  function reloadNow() {
+    try {
+      saveState(true);
+    } catch (e) {
+    }
+    window.location.reload();
+  }
+  async function checkForUpdate({ force = false } = {}) {
+    const now = Date.now();
+    if (!force && now - state.lastCheck < MIN_GAP_MS) return state.update;
+    const mine = meta("alert-build");
+    if (!state.official || !mine || typeof window.fetch !== "function") {
+      state.update = "unknown";
+      render();
+      return state.update;
+    }
+    state.lastCheck = now;
+    try {
+      const res = await window.fetch(`version.json?nc=${now}`, { cache: "no-store", credentials: "omit" });
+      if (!res.ok) throw new Error(String(res.status));
+      const published = await res.json();
+      state.update = published && published.build && published.build !== mine ? "available" : "current";
+    } catch (e) {
+      state.update = "unknown";
+    }
+    if (state.update === "available") {
+      setNotice("update-available", {
+        priority: NOTICE_PRIORITY.UPDATE_AVAILABLE,
+        tone: "info",
+        html: '<div class="notice-title">A new version of the ALERT tool is available</div><div class="notice-foot">Reload when you are between patients.</div>',
+        actions: [
+          { id: "reload-update", label: "Reload now", onClick: reloadNow },
+          { id: "dismiss-update", label: "Later", onClick: () => clearNotice("update-available") }
+        ]
+      });
+    }
+    render();
+    return state.update;
+  }
+  function initStatus() {
+    state.official = isOfficialAddress();
+    state.framed = window.top !== window.self;
+    state.policy = policyEnforced();
+    state.update = "checking";
+    const pill = $("statusPill");
+    const panel = $("statusPanel");
+    if (pill && panel) {
+      pill.addEventListener("click", () => {
+        const open = panel.hidden;
+        panel.hidden = !open;
+        pill.setAttribute("aria-expanded", String(open));
+        if (open) checkForUpdate();
+      });
+      document.addEventListener("click", (e) => {
+        if (!panel.hidden && !panel.contains(e.target) && e.target !== pill) {
+          panel.hidden = true;
+          pill.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+    render();
+    checkForUpdate({ force: true });
+    setInterval(() => checkForUpdate({ force: true }), CHECK_EVERY_MS);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") checkForUpdate();
+    });
+    window.addEventListener("focus", () => checkForUpdate());
   }
 
   // src/js/summary.js
@@ -3394,9 +3567,9 @@
     if (s.new_bloods_ordered === "not_required") addLine("New bloods not required");
     if (s.elec_replace_note) addLine(`Electrolyte Plan: ${s.elec_replace_note}`);
     pushBlank();
-    const checks = lists.checks || [];
-    if (checks.length) {
-      addLine(`Checks: ${checks.join("; ")}`);
+    const checks2 = lists.checks || [];
+    if (checks2.length) {
+      addLine(`Checks: ${checks2.join("; ")}`);
       pushBlank();
     }
     const hasAnyDevices = Object.values(s.devices || {}).some((arr) => arr.length);
@@ -4904,6 +5077,7 @@
     });
     compute();
     checkBloodRanges();
+    initStatus();
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initialize);

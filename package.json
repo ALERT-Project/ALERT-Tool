@@ -3,7 +3,7 @@
   "version": "1.0.4",
   "main": "dist/bundle.js",
   "scripts": {
-    "build": "esbuild src/js/main.js --bundle --sourcemap --outfile=dist/bundle.js",
+    "build": "esbuild src/js/main.js --bundle --sourcemap --outfile=dist/bundle.js && node scripts/stamp.mjs",
     "watch": "esbuild src/js/main.js --bundle --sourcemap --outfile=dist/bundle.js --watch",
     "test": "node --test test/"
   },

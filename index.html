@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <!--
-  ALERT Nursing Risk Assessment Tool A9.4  (6 December 2026)
+  ALERT Nursing Risk Assessment Tool A9.5  (13 December 2026)
   Copyright © 2025-2026 Casey Bond
   
   Licensed under MIT License
@@ -11,12 +11,18 @@
     <meta charset="utf-8" />
     <!-- What the browser may load or run here. Scripts only from the tool's own files - no
          inline script and no inline handlers - so markup smuggled in through a pasted note
-         cannot run. connect-src 'none' because the tool sends nothing anywhere: if something
-         ever tried, the browser refuses. Inline styles stay allowed; they cannot run code.
+         cannot run. connect-src 'self': the one connection the page makes is to read
+         version.json from its own address, to say when a newer version is out. It sends
+         nothing; anywhere else, the browser refuses. Inline styles stay allowed; they cannot run code.
          The REDCap button opens a new tab, which this does not restrict. Keep it first in
          <head>, before anything it governs. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- Which version this page is. alert-build is written by scripts/stamp.mjs on every build,
+         along with version.json; the status pill compares the two to tell an open tab that a
+         newer version has been published. Edit alert-version by hand at a release. -->
+    <meta name="alert-version" content="A9.5">
+    <meta name="alert-build" content="df7f61ee5cee">
     <title>ALERT Nursing Risk Assessment Tool</title>
 
     <!-- The live tool and the pilot page are the same origin and are served the same bytes
@@ -35,8 +41,8 @@
          bar, which would put the clock on top of the sidebar. -->
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-    <link rel="stylesheet" href="src/css/style.css">
-    <script src="plugins/early.js"></script>
+    <link rel="stylesheet" href="src/css/style.css?v=7724c6c91b">
+    <script src="plugins/early.js?v=b95864b994"></script>
 </head>
 
 <body>
@@ -101,6 +107,13 @@
         </div>
         <div class="header-controls" style="display: flex; gap: 0.75rem; align-items: center;">
             <button class="btn small btn-neutral" id="clearDataBtnTop">↻ Clear Data / Next Patient</button>
+            <!-- Which copy of the tool this is, and whether it is current. Not a security
+                 guarantee, and worded so nobody reads it as one - see src/js/status.js. -->
+            <div class="status-wrap">
+                <button type="button" class="status-pill" id="statusPill" aria-expanded="false"
+                    aria-controls="statusPanel" title="Version and checks">A9.5</button>
+                <div class="status-panel" id="statusPanel" hidden></div>
+            </div>
         </div>
     </header>
 
@@ -2251,7 +2264,7 @@
             style="text-align:center; padding:32px 20px 20px 20px; font-size:var(--fs-hint); color:var(--muted); line-height:1.6; word-wrap:break-word; overflow-wrap:break-word;">
             <!-- Kept in step with the banner comment at the top of this file by a test; the
                  two drifted apart once already and nobody noticed until a release. -->
-            <div>ALERT Tool A9.4 (6 December 2026) © 2025-2026 Casey Bond</div>
+            <div>ALERT Tool A9.5 (13 December 2026) © 2025-2026 Casey Bond</div>
             <div></div>
             <div><a href="https://opensource.org/licenses/MIT" target="_blank"
                     style="color:var(--accent); text-decoration:none;">MIT License</a></div>
@@ -2353,10 +2366,10 @@
         </div>
     </div>
 
-    <script src="dist/bundle.js"></script>
-    <script src="plugins/redcap.js"></script>
-    <script src="plugins/adds_calc.js"></script>
-    <script src="plugins/importer.js"></script>
+    <script src="dist/bundle.js?v=8eedb561d7"></script>
+    <script src="plugins/redcap.js?v=9d05054b0a"></script>
+    <script src="plugins/adds_calc.js?v=36951468a5"></script>
+    <script src="plugins/importer.js?v=8588aa7628"></script>
 </body>
 
 </html>

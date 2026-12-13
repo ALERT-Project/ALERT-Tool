@@ -1,9 +1,16 @@
 import { JSDOM } from 'jsdom';
+import { after } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+// Every page opened, closed at the end whatever happened. A test that fails an assertion never
+// reaches its own close(), and the page's update check (a 10-minute timer) then held the whole
+// run open indefinitely - one failing test looked like a hang.
+const openWindows = new Set();
+after(() => { openWindows.forEach(w => { try { w.close(); } catch (e) { /* already closed */ } }); });
 
 // Loads the real index.html with the real built bundle, so these tests exercise the same
 // markup and the same code the ward gets - not a reconstruction of it. jsdom has no layout
@@ -20,6 +27,7 @@ export async function loadTool({ url = 'http://localhost/' } = {}) {
     });
 
     const { window } = dom;
+    openWindows.add(window);
     // Wait for jsdom's own load before injecting, so document.readyState is 'complete'. The
     // bundle self-initialises on readyState, and the plugins wait for DOMContentLoaded - if
     // both that event and ours fire, initialize() runs twice and every listener is doubled,
