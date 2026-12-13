@@ -5151,24 +5151,32 @@
     compute();
     checkBloodRanges();
     initStatus();
-    roundChipStrips();
+    setTimeout(roundChipStrips, 0);
   }
   function roundChipStrips() {
     if (typeof window.ResizeObserver !== "function") return;
     const CORNERS = ["chip-r-bl", "chip-r-br", "chip-r-tl", "chip-r-tr"];
     const mark = (strip) => {
-      const chips = [...strip.querySelectorAll(":scope > .btn.quick-select")].filter((b) => b.offsetParent);
+      const chips = [...strip.querySelectorAll(":scope > .quick-select, :scope > .quick-calc")].filter((b) => b.offsetParent);
       chips.forEach((b) => b.classList.remove(...CORNERS));
       if (!chips.length) return;
       const tops = [...new Set(chips.map((b) => b.offsetTop))].sort((a, b) => a - b);
-      const onTop = !!strip.nextElementSibling?.matches?.("input");
-      const rowTop = onTop ? tops[0] : tops[tops.length - 1];
-      const row = chips.filter((b) => b.offsetTop === rowTop);
-      row[0].classList.add(onTop ? "chip-r-tl" : "chip-r-bl");
-      row[row.length - 1].classList.add(onTop ? "chip-r-tr" : "chip-r-br");
+      const firstRow = chips.filter((b) => b.offsetTop === tops[0]);
+      const lastRow = chips.filter((b) => b.offsetTop === tops[tops.length - 1]);
+      const prev = strip.previousElementSibling;
+      const hangsBelow = !!prev && (prev.matches("input, textarea") || !!prev.querySelector?.("input, textarea"));
+      const sitsAbove = !!strip.nextElementSibling?.matches?.("input");
+      if (!sitsAbove) {
+        lastRow[0].classList.add("chip-r-bl");
+        lastRow[lastRow.length - 1].classList.add("chip-r-br");
+      }
+      if (!hangsBelow) {
+        firstRow[0].classList.add("chip-r-tl");
+        firstRow[firstRow.length - 1].classList.add("chip-r-tr");
+      }
     };
     const ro = new window.ResizeObserver((entries) => entries.forEach((e) => mark(e.target)));
-    document.querySelectorAll("#panel_ae .quick-select-container, #section-patient .quick-select-container").forEach((strip) => ro.observe(strip));
+    document.querySelectorAll("#panel_ae .quick-select-container, #section-patient .quick-select-container, #addsCalculatorContainer .quick-chip-group").forEach((strip) => ro.observe(strip));
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initialize);

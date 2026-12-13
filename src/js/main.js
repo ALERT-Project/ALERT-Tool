@@ -1573,7 +1573,9 @@ function initialize() {
     compute();
     checkBloodRanges();
     initStatus();
-    roundChipStrips();
+    // After this tick: the ADDS calculator's markup is put in by its plugin on the same
+    // DOMContentLoaded, after this function has run.
+    setTimeout(roundChipStrips, 0);
 }
 
 // The outer corners of each attached chip set are rounded to match the box it hangs from:
@@ -1585,18 +1587,22 @@ function roundChipStrips() {
     if (typeof window.ResizeObserver !== 'function') return;
     const CORNERS = ['chip-r-bl', 'chip-r-br', 'chip-r-tl', 'chip-r-tr'];
     const mark = (strip) => {
-        const chips = [...strip.querySelectorAll(':scope > .btn.quick-select')].filter(b => b.offsetParent);
+        const chips = [...strip.querySelectorAll(':scope > .quick-select, :scope > .quick-calc')].filter(b => b.offsetParent);
         chips.forEach(b => b.classList.remove(...CORNERS));
         if (!chips.length) return;
         const tops = [...new Set(chips.map(b => b.offsetTop))].sort((a, b) => a - b);
-        const onTop = !!strip.nextElementSibling?.matches?.('input');
-        const rowTop = onTop ? tops[0] : tops[tops.length - 1];
-        const row = chips.filter(b => b.offsetTop === rowTop);
-        row[0].classList.add(onTop ? 'chip-r-tl' : 'chip-r-bl');
-        row[row.length - 1].classList.add(onTop ? 'chip-r-tr' : 'chip-r-br');
+        const firstRow = chips.filter(b => b.offsetTop === tops[0]);
+        const lastRow = chips.filter(b => b.offsetTop === tops[tops.length - 1]);
+        const prev = strip.previousElementSibling;
+        const hangsBelow = !!prev && (prev.matches('input, textarea') || !!prev.querySelector?.('input, textarea'));
+        const sitsAbove = !!strip.nextElementSibling?.matches?.('input');
+        // Rounded wherever the set has an open edge: the bottom if it hangs from a box, the top
+        // if it sits on one, all four corners if it stands alone (the calculator's Airway).
+        if (!sitsAbove) { lastRow[0].classList.add('chip-r-bl'); lastRow[lastRow.length - 1].classList.add('chip-r-br'); }
+        if (!hangsBelow) { firstRow[0].classList.add('chip-r-tl'); firstRow[firstRow.length - 1].classList.add('chip-r-tr'); }
     };
     const ro = new window.ResizeObserver(entries => entries.forEach(e => mark(e.target)));
-    document.querySelectorAll('#panel_ae .quick-select-container, #section-patient .quick-select-container')
+    document.querySelectorAll('#panel_ae .quick-select-container, #section-patient .quick-select-container, #addsCalculatorContainer .quick-chip-group')
         .forEach(strip => ro.observe(strip));
 }
 
