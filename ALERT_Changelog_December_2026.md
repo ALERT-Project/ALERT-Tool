@@ -27,7 +27,7 @@ reload to pick up A9.5 itself.
 ### 📏 Shorter risk boxes
 
 * **Risk Assessment is about a quarter shorter, and every row is a matching pair.** ADDS now has a row of its own across the top, with the score, Calc, 0-4 and Enter MODS on one line (they wrap on a narrow screen). Below it, in pairs: Respiratory and Swallow; Neurological and Renal; Electrolyte and Infection; HAC and After-hours; Immobility and Frailty; and Vasoactive with Comorbidities. The empty space between each question and its buttons is gone too.
-* **The ADDS calculator has a new look.** A teal header that shows the running total, white cards, bigger boxes and buttons that are easy to hit, and each score in a coloured badge (grey 0, amber 1, orange 2, red 3, solid red for MET). It's two columns wide in the full-width row and in Quick Review's pop-up, so it fits on one screen with each field beside its own score; one column on a phone. Blood pressure is two small boxes at the left, written the usual way: SBP / DBP.
+* **The ADDS calculator has a new look.** A teal header that shows the running total, white cards, bigger boxes and buttons that are easy to hit, and each score in a coloured badge (grey 0, amber 1, orange 2, red 3, solid red for MET). It's two columns wide in the full-width row and in Quick Review's pop-up: A-B down the left (Airway, RR, SpO2, Oxygen), C-D-E down the right (BP, HR, Temp, Consciousness), each card only as tall as it needs, so it fits on one screen. One column on a phone. Blood pressure is two small boxes at the left, written the usual way: SBP / DBP.
 
 ### 🥄 Swallow has its own box
 

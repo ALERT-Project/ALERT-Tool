@@ -2138,9 +2138,17 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
 #addsCalculatorContainer .calc-grid { display: grid; grid-template-columns: 1fr; column-gap: 8px; }
 /* Two columns wherever it has the room: the full-width risk row, and Quick Review's floating
    panel. Not the narrow Quick Review rail, and not a phone. */
+/* Two stacked columns rather than a grid: in a grid each row stretched to its taller box, so
+   SpO2 was padded out to Oxygen's height and Airway to RR's - half of each card empty. Each
+   card is now only as tall as its contents. A-B down the left (Airway, RR, SpO2, Oxygen) and
+   C-D-E down the right (BP, HR, Temp, Consciousness): the break after the fourth card. */
 @media (min-width: 760px) {
   .risk-gates-grid #addsCalculatorContainer .calc-grid,
-  .qr-expanded #addsCalculatorContainer .calc-grid { grid-template-columns: 1fr 1fr; }
+  .qr-expanded #addsCalculatorContainer .calc-grid { display: block; columns: 2; column-gap: 8px; }
+  .risk-gates-grid #addsCalculatorContainer .calc-grid > .calc-box,
+  .qr-expanded #addsCalculatorContainer .calc-grid > .calc-box { break-inside: avoid; }
+  .risk-gates-grid #addsCalculatorContainer .calc-grid > .calc-box:nth-child(4),
+  .qr-expanded #addsCalculatorContainer .calc-grid > .calc-box:nth-child(4) { break-after: column; }
 }
 /* --- ADDS calculator: its own look, wherever it opens ----------------------------------------
    Its own look, so it reads as a tool laid over the form rather than more of the form: a white
