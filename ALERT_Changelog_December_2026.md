@@ -64,12 +64,10 @@ reload to pick up A9.5 itself.
 
 ### 🥄 Swallow has its own box
 
-* **New Swallow box in Risk Assessment**, next to Respiratory: **Not yet assessed / Concerns**. It used to be "Poor Swallow?" inside the respiratory drawer, which was only seen once a respiratory concern had been raised. Aspiration readmissions this year were in patients who looked fine from a respiratory point of view. There is no Cleared option: a cleared swallow is the default and needs nothing in the note.
-* **Only Concerns scores** (amber, the same weight the old toggle had). It is written as a risk, with the actions pressed and any details in brackets, e.g. `Swallow concern - aspiration risk (SP referred, upright for intake)`.
-* **Not yet assessed never scores and is never written as such**, because it can't be told apart from an oversight. Actions pressed under it go under **Patient Factors**, e.g. `Swallow: NBM, upright for intake`. If nothing is pressed, or the box is left blank, nothing about swallow goes in the note.
-* **Swallow is no longer written under A-E.**
-* **Optional actions** appear for Not yet assessed or Concerns: SP referred (Concerns only), NBM, modified diet/fluids, upright for intake, supervised meals, oral intake only when alert, plus a free-text details box.
-* **The Risk Assessment boxes are now two wide** instead of three, so each box and its drawer has more room.
+* **New "Swallow Concern?" box in Risk Assessment**, beside Respiratory, answered Yes / No like the other boxes. It used to be "Poor Swallow?" inside the respiratory drawer, which was only seen once a respiratory concern had been raised. Aspiration readmissions this year were in patients who looked fine from a respiratory point of view.
+* **Yes scores amber** (the same weight the old toggle had) and opens optional actions: SP referred, NBM, modified diet/fluids, upright for intake, supervised meals, oral intake only when alert, plus a details box. It's written as a risk with the actions in brackets, e.g. `Swallow concern - aspiration risk (SP referred, upright for intake)`.
+* **No, or left blank, writes nothing** about swallow.
+* **Pressing NBM under Diet asks "Any swallowing concerns?"** if Swallow hasn't been answered: Yes sets Swallow to Yes and takes you to it; No sets it to No.
 * A swallow concern in the last note comes back on the Swallow box, carried forward like the other concerns. The last reviewer's actions are not carried.
 
 ### 🫁 Tracheostomy fix

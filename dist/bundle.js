@@ -1594,7 +1594,7 @@
         } else if (id === "pics") {
           isShown = value === "positive" || value === "negative";
         } else if (id === "swallow") {
-          isShown = value === "not_assessed" || value === "concerns";
+          isShown = value === "concerns";
         } else {
           isShown = value === "true";
         }
@@ -1622,24 +1622,13 @@
       if (dyspInput) dyspInput.value = "";
       document.querySelectorAll('.quick-select[data-target="dyspneaConcern"]').forEach((b) => b.classList.remove("active"));
     }
-    if (id === "swallow" && value !== "not_assessed" && value !== "concerns") {
+    if (id === "swallow" && value !== "concerns") {
       document.querySelectorAll("#swallow_gate_content .toggle-label").forEach((el) => {
         el.dataset.value = "false";
         el.classList.remove("active");
       });
       const note = $("swallow_note");
       if (note) note.value = "";
-    }
-    if (id === "swallow") {
-      const sp = $("toggle_swallow_sp");
-      if (sp) {
-        const show = value === "concerns";
-        sp.style.display = show ? "" : "none";
-        if (!show) {
-          sp.dataset.value = "false";
-          sp.classList.remove("active");
-        }
-      }
     }
   }
   function updateIcuRoundingPrompt() {
@@ -3026,6 +3015,7 @@
     if (!state2) return;
     if (state2.resp_poor_swallow === true && !state2.swallow) state2.swallow = "concerns";
     if (state2.swallow === "cleared") state2.swallow = null;
+    if (state2.swallow === "not_assessed") state2.swallow = null;
     if (state2.initials && !state2.ptName) state2.ptName = state2.initials;
     if (state2.ptName && !state2.initials) state2.initials = state2.ptName;
     staticInputs.forEach((id) => {
@@ -3643,13 +3633,6 @@
       const out = [];
       if (s.ae_mobility) out.push(`Mobility: ${s.ae_mobility}`);
       if (s.ae_diet) out.push(`Diet: ${s.ae_diet}`);
-      if (s.swallow === "not_assessed") {
-        const parts = SWALLOW_ACTIONS.filter(([id]) => s[id] && id !== "swallow_sp").map(([, label]) => label);
-        const note = (s.swallow_note || "").trim();
-        let body = parts.join(", ");
-        if (note) body = body ? `${body}. ${note}` : note;
-        if (body) out.push(`Swallow: ${body}`);
-      }
       if (s.nutrition_adequate === false) out.push(`Nutrition: Inadequate${s.nutrition_context_note ? ` - ${s.nutrition_context_note}` : ""}`);
       else if (s.nutrition_adequate === true) out.push("Nutrition: Adequate");
       if (s.pics) out.push(`Post ICU Syndrome: ${s.pics === "positive" ? "Positive" : "Negative"}${s.pics_note ? ` - ${s.pics_note}` : ""}`);
@@ -4183,6 +4166,19 @@
       });
     }
     syncInputs("adds", "atoe_adds");
+    const closeSwallowPrompt = () => {
+      const m = $("swallowPromptModal");
+      if (m) m.style.display = "none";
+    };
+    $("btn_swallow_prompt_yes")?.addEventListener("click", () => {
+      closeSwallowPrompt();
+      document.querySelector('#seg_swallow .seg-btn[data-value="concerns"]')?.click();
+      $("swallow_wrapper")?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+    });
+    $("btn_swallow_prompt_no")?.addEventListener("click", () => {
+      closeSwallowPrompt();
+      document.querySelector('#seg_swallow .seg-btn[data-value="no"]')?.click();
+    });
     $("btnGoToAdds")?.addEventListener("click", () => {
       const box = $("adds_wrapper");
       box?.scrollIntoView?.({ behavior: "smooth", block: "center" });
@@ -4561,6 +4557,10 @@
             if (targetId === "dyspneaConcern") {
               document.querySelectorAll('.quick-select[data-target="dyspneaConcern"]').forEach((b) => b.classList.remove("active"));
               btn.classList.add("active");
+            }
+            if (targetId === "ae_diet" && val === "NBM" && !document.querySelector("#seg_swallow .seg-btn.active")) {
+              const modal = $("swallowPromptModal");
+              if (modal) modal.style.display = "flex";
             }
             if (btn.id === "btn_fluid_restrict") {
               const frWrapper = $("fluid_restriction_wrapper");

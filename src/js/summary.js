@@ -390,17 +390,8 @@ export function generateSummary(s, cat, wardTimeTxt, red, amber, suppressed, act
         const out = [];
         if (s.ae_mobility) out.push(`Mobility: ${s.ae_mobility}`);
         if (s.ae_diet) out.push(`Diet: ${s.ae_diet}`);
-        // A swallow not yet assessed describes the patient, not a risk, so it sits here. Only
-        // what was actually done prints - the actions pressed and any details - never "not yet
-        // assessed" on its own, which in the DMR reads as an oversight. A swallow concern is a
-        // risk and prints with its actions on the risk line instead - see rules.js.
-        if (s.swallow === 'not_assessed') {
-            const parts = SWALLOW_ACTIONS.filter(([id]) => s[id] && id !== 'swallow_sp').map(([, label]) => label);
-            const note = (s.swallow_note || '').trim();
-            let body = parts.join(', ');
-            if (note) body = body ? `${body}. ${note}` : note;
-            if (body) out.push(`Swallow: ${body}`);
-        }
+        // Swallow prints only as a concern, with its actions, on the risk line (rules.js). "Not yet
+        // assessed", which printed its actions here, was retired on 13 Dec 2026.
         if (s.nutrition_adequate === false) out.push(`Nutrition: Inadequate${s.nutrition_context_note ? ` - ${s.nutrition_context_note}` : ''}`);
         else if (s.nutrition_adequate === true) out.push('Nutrition: Adequate');
         if (s.pics) out.push(`Post ICU Syndrome: ${s.pics === 'positive' ? 'Positive' : 'Negative'}${s.pics_note ? ` - ${s.pics_note}` : ''}`);

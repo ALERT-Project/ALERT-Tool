@@ -152,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // on its own: that line is also produced for a long stay in a fully mobile patient, and
         // setting the immobility gate from it would assert something the previous note didn't.
         { test: /immobil/, gate: 'seg_immobility', note: 'immobility_note' },
-        // Swallow answers Not yet assessed / Concerns rather than Yes/No, so it names
+        // Swallow's Yes is stored as "concerns" (it once had other answers), so it names
         // the button a carried concern presses. Only Concerns ever reaches the risk list.
         { test: /swallow/, gate: 'seg_swallow', value: 'concerns' }
     ];

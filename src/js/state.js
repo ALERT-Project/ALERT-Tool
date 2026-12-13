@@ -218,8 +218,12 @@ export function getScoringListRisks() {
         .map(i => ({ text: i.text, severity: i.scoresAs, gateId: i.gateId }));
 }
 
+// The mildly low electrolyte flag is an on-screen prompt only. The value is already on the
+// note's Bloods line, and what was done about it goes on the Electrolyte Plan line beneath,
+// so repeating it under Checks read as an instruction for something usually already actioned.
+const ELECTROLYTE_PROMPT_KEY = 'chk_replace';
 export function getChecksForNote() {
-    return getActiveChecks().map(i => i.text);
+    return getActiveChecks().filter(i => i.key !== ELECTROLYTE_PROMPT_KEY).map(i => i.text);
 }
 
 // What the list shows: everything live, plus anything the clinician ticked off themselves.
@@ -524,6 +528,8 @@ export function restoreState(state) {
     if (state.resp_poor_swallow === true && !state.swallow) state.swallow = 'concerns';
     // Cleared was retired 12 Dec 2026; a session saved with it comes back unanswered.
     if (state.swallow === 'cleared') state.swallow = null;
+    // Not yet assessed was retired the same way on 13 Dec 2026 (Swallow Concern? is now Yes / No).
+    if (state.swallow === 'not_assessed') state.swallow = null;
 
     // Handle name/initials fallback
     if (state.initials && !state.ptName) state.ptName = state.initials;

@@ -3371,10 +3371,10 @@ test('swallow sits beside respiratory and prints only what was pressed', async (
     const ae = note.split('A-E ASSESSMENT:')[1]?.split('\n\n')[0] || '';
     assert.ok(!/Swallow/.test(ae), ae);
 
-    // There is no Cleared: a cleared swallow is the default and needs nothing in the note.
-    assert.equal(document.querySelector('#seg_swallow .seg-btn[data-value="cleared"]'), null);
-    assert.deepEqual([...document.querySelectorAll('#seg_swallow .seg-btn')].map(b => b.dataset.value),
-        ['not_assessed', 'concerns']);
+    // "Swallow Concern?" Yes / No, like the other boxes. Yes is stored as "concerns".
+    assert.match(document.getElementById('swallow_wrapper').textContent, /Swallow Concern\?/);
+    assert.deepEqual([...document.querySelectorAll('#seg_swallow .seg-btn')].map(b => [b.dataset.value, b.textContent.trim()]),
+        [['concerns', 'Yes'], ['no', 'No']]);
     close();
 });
 
@@ -3411,35 +3411,55 @@ test('a swallow concern comes back on its own box, carried forward like the othe
     close();
 });
 
-test('"not yet assessed" never prints; actions pressed under it still do', async () => {
+test('Swallow No prints nothing, closes the actions and clears any that were pressed', async () => {
     const { window, document, close } = await loadTool();
-    click(window, '#seg_swallow .seg-btn[data-value="not_assessed"]');
-    await tick(window);
-    generateNote(window);
-    await tick(window);
-    assert.ok(!/Swallow|not yet assessed/i.test(document.getElementById('summary').value));
-
-    // SP referral is offered only under Concerns.
-    assert.equal(document.getElementById('toggle_swallow_sp').style.display, 'none');
-    click(window, '#toggle_swallow_nbm');
-    click(window, '#toggle_swallow_upright');
-    await tick(window);
-    generateNote(window);
-    await tick(window);
-    const note = document.getElementById('summary').value;
-    // Not a risk, so it sits with the patient factors and scores nothing.
-    const factors = note.split('PATIENT FACTORS:')[1] || '';
-    assert.match(factors, /- Swallow: NBM, upright for intake\n/);
-    assert.equal((note.match(/Swallow/g) || []).length, 1, note);
-    assert.ok(!/not yet assessed/i.test(note));
-    assert.equal(document.getElementById('catText').textContent, 'CAT 3');
-
-    // Pressed under Concerns, then moved back to Not yet assessed: the referral goes with it.
     click(window, '#seg_swallow .seg-btn[data-value="concerns"]');
-    assert.equal(document.getElementById('toggle_swallow_sp').style.display, '');
-    click(window, '#toggle_swallow_sp');
-    click(window, '#seg_swallow .seg-btn[data-value="not_assessed"]');
-    assert.equal(document.getElementById('toggle_swallow_sp').dataset.value, 'false');
+    click(window, '#toggle_swallow_nbm');
+    click(window, '#seg_swallow .seg-btn[data-value="no"]');
+    await tick(window);
+    assert.equal(document.getElementById('swallow_gate_content').style.display, 'none');
+    assert.equal(document.getElementById('toggle_swallow_nbm').dataset.value, 'false');
+    generateNote(window);
+    await tick(window);
+    assert.ok(!/Swallow/i.test(document.getElementById('summary').value));
+    assert.equal(document.getElementById('catText').textContent, 'CAT 3');
+    close();
+});
+
+test('NBM under Diet asks about swallow when it is unanswered; Yes answers it and goes there', async () => {
+    const { window, document, close } = await loadTool();
+    const modal = document.getElementById('swallowPromptModal');
+    click(window, '.quick-select[data-target="ae_diet"][data-value="NBM"]');
+    await tick(window);
+    assert.equal(modal.style.display, 'flex');
+    click(window, '#btn_swallow_prompt_yes');
+    await tick(window);
+    assert.notEqual(modal.style.display, 'flex');
+    assert.ok(document.querySelector('#seg_swallow .seg-btn[data-value="concerns"]').classList.contains('active'));
+    assert.equal(document.getElementById('swallow_gate_content').style.display, 'block');
+
+    // Answered now, so NBM pressed again does not ask again.
+    click(window, '.quick-select[data-target="ae_diet"][data-value="NBM"]');
+    await tick(window);
+    assert.notEqual(modal.style.display, 'flex');
+    close();
+});
+
+test('NBM prompt: No answers Swallow No; already answered, it is not asked', async () => {
+    const { window, document, close } = await loadTool();
+    const modal = document.getElementById('swallowPromptModal');
+    click(window, '.quick-select[data-target="ae_diet"][data-value="NBM"]');
+    await tick(window);
+    click(window, '#btn_swallow_prompt_no');
+    await tick(window);
+    assert.ok(document.querySelector('#seg_swallow .seg-btn[data-value="no"]').classList.contains('active'));
+
+    const t2 = await loadTool();
+    click(t2.window, '#seg_swallow .seg-btn[data-value="no"]');
+    click(t2.window, '.quick-select[data-target="ae_diet"][data-value="NBM"]');
+    await tick(t2.window);
+    assert.notEqual(t2.document.getElementById('swallowPromptModal').style.display, 'flex');
+    t2.close();
     close();
 });
 

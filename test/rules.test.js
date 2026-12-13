@@ -491,7 +491,8 @@ test('swallow scores only on Concerns, and the old respiratory toggle no longer 
     assert.equal(concerns.cat.id, 'amber');
     assert.ok(concerns.amber.includes('Swallow concern - aspiration risk'));
 
-    // Not yet assessed is the norm after extubation; scoring it would fire for most patients.
+    // No, blank, and the retired "not yet assessed" all say nothing.
+    assert.equal(evaluate({ swallow: 'no' }).cat.id, 'green');
     assert.equal(evaluate({ swallow: 'not_assessed' }).cat.id, 'green');
     assert.equal(evaluate({ swallow: null }).cat.id, 'green');
 

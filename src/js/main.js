@@ -544,6 +544,17 @@ function initialize() {
     }
 
     syncInputs('adds', 'atoe_adds');
+    // The NBM prompt's answers are Swallow's own buttons, pressed for the clinician.
+    const closeSwallowPrompt = () => { const m = $('swallowPromptModal'); if (m) m.style.display = 'none'; };
+    $('btn_swallow_prompt_yes')?.addEventListener('click', () => {
+        closeSwallowPrompt();
+        document.querySelector('#seg_swallow .seg-btn[data-value="concerns"]')?.click();
+        $('swallow_wrapper')?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+    });
+    $('btn_swallow_prompt_no')?.addEventListener('click', () => {
+        closeSwallowPrompt();
+        document.querySelector('#seg_swallow .seg-btn[data-value="no"]')?.click();
+    });
     // A-E shows the ADDS for reference; this takes the clinician to where it is entered.
     $('btnGoToAdds')?.addEventListener('click', () => {
         const box = $('adds_wrapper');
@@ -875,6 +886,8 @@ function initialize() {
     });
 
     $('pressor_ceased_time')?.addEventListener('input', compute);
+    // Writing an electrolyte plan clears the mildly-low prompt, so the strip has to recompute.
+    $('elec_replace_note')?.addEventListener('input', compute);
     $('pressor_recent_other_note')?.addEventListener('input', compute);
     $('pressor_current_other_note')?.addEventListener('input', compute);
 
@@ -967,6 +980,12 @@ function initialize() {
                     if (targetId === 'dyspneaConcern') {
                         document.querySelectorAll('.quick-select[data-target="dyspneaConcern"]').forEach(b => b.classList.remove('active'));
                         btn.classList.add('active');
+                    }
+                    // NBM under Diet with Swallow still unanswered: ask. Nil by mouth is often a
+                    // swallow question, and the Swallow box is a long way up the page.
+                    if (targetId === 'ae_diet' && val === 'NBM' && !document.querySelector('#seg_swallow .seg-btn.active')) {
+                        const modal = $('swallowPromptModal');
+                        if (modal) modal.style.display = 'flex';
                     }
                     if (btn.id === 'btn_fluid_restrict') {
                         const frWrapper = $('fluid_restriction_wrapper');

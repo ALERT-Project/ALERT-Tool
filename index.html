@@ -22,7 +22,7 @@
          along with version.json; the status pill compares the two to tell an open tab that a
          newer version has been published. Edit alert-version by hand at a release. -->
     <meta name="alert-version" content="A9.5">
-    <meta name="alert-build" content="57c46f733ece">
+    <meta name="alert-build" content="372ee456099f">
     <title>ALERT Nursing Risk Assessment Tool</title>
 
     <!-- The live tool and the pilot page are the same origin and are served the same bytes
@@ -41,7 +41,7 @@
          bar, which would put the clock on top of the sidebar. -->
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-    <link rel="stylesheet" href="src/css/style.css?v=2a7b65271f">
+    <link rel="stylesheet" href="src/css/style.css?v=b1188671ab">
     <script src="plugins/early.js?v=b95864b994"></script>
 </head>
 
@@ -698,18 +698,18 @@
 
                 <!-- Swallow. Its own box rather than a toggle inside the respiratory drawer: the
                      patients who aspirated after stepdown looked fine from a respiratory point of
-                     view, so nobody opened that drawer. Only Concerns scores, and prints with its actions on
-                     the risk line. Not yet assessed is normal after extubation; its actions print
-                     under Patient Factors, never the words themselves. There is no Cleared: a
-                     cleared swallow is the default and needs nothing in the note. The chips are
-                     optional and print as chosen - the tool adds no wording of its own. -->
+                     view, so nobody opened that drawer. Yes / No like the other boxes (13 Dec 2026;
+                     it was Not yet assessed / Concerns). Yes scores amber and prints with its
+                     actions on the risk line; No and blank print nothing. Yes keeps the stored value
+                     "concerns", so imported notes and saved sessions carry over. Pressing NBM under
+                     Diet asks the question if it is still blank - see swallowPromptModal. -->
                 <div class="input-box" id="swallow_wrapper">
                     <div class="gate-trigger-area">
-                        <div class="question-label bold-heading">🥄 Swallow? <span id="prev_risk_swallow"
+                        <div class="question-label bold-heading">🥄 Swallow Concern? <span id="prev_risk_swallow"
                                 class="prev-datum"></span></div>
                         <div class="segmented-group" id="seg_swallow">
-                            <button type="button" class="seg-btn" data-value="not_assessed">Not yet assessed</button>
-                            <button type="button" class="seg-btn" data-value="concerns">Concerns</button>
+                            <button type="button" class="seg-btn" data-value="concerns">Yes</button>
+                            <button type="button" class="seg-btn" data-value="no">No</button>
                         </div>
                     </div>
 
@@ -1965,6 +1965,12 @@
                             <label class="question-label" style="font-size:var(--fs-sm); margin-bottom:4px;">Electrolyte
                                 Plan</label>
                             <input id="elec_replace_note" type="text" />
+                            <div class="quick-select-container" id="elec_replace_chips" style="gap:2px; margin-top:4px;">
+                                <button type="button" class="btn small quick-select" data-target="elec_replace_note"
+                                    data-value="Already replaced" style="font-size:var(--fs-hint);">Already replaced</button>
+                                <button type="button" class="btn small quick-select" data-target="elec_replace_note"
+                                    data-value="Replaced, repeat level ordered" style="font-size:var(--fs-hint);">Replaced, repeat level ordered</button>
+                            </div>
                         </div>
                     </div>
                     <div class="col-6"
@@ -2296,6 +2302,21 @@
          requirement is already enforced before the prompt can appear, so what is left to
          confirm is the review history, which applies equally to a CAT 1 at 72 hours. The
          question is built in JS because it changes with the current review mode. -->
+    <!-- Asked when NBM is pressed under Diet and Swallow has not been answered: nil by mouth is
+         often a swallow question, and the two boxes are far apart on the page. Yes answers
+         Swallow Concern? Yes and takes the clinician up to it; No answers it No. -->
+    <div id="swallowPromptModal" class="modal-overlay">
+        <div class="modal-content modal-confirm">
+            <div class="modal-confirm-icon">🥄</div>
+            <h3 class="modal-confirm-title">Any swallowing concerns?</h3>
+            <p class="modal-confirm-body">NBM is selected under Diet.</p>
+            <div class="modal-confirm-actions">
+                <button id="btn_swallow_prompt_yes" class="btn small btn-confirm-yes">Yes</button>
+                <button id="btn_swallow_prompt_no" class="btn small">No</button>
+            </div>
+        </div>
+    </div>
+
     <div id="dischargeConfirmModal" class="modal-overlay">
         <div class="modal-content modal-confirm">
             <div class="modal-confirm-icon">⚠️</div>
@@ -2375,10 +2396,10 @@
         </div>
     </div>
 
-    <script src="dist/bundle.js?v=4f7ef554eb"></script>
+    <script src="dist/bundle.js?v=cb8d793005"></script>
     <script src="plugins/redcap.js?v=9d05054b0a"></script>
     <script src="plugins/adds_calc.js?v=173607a73a"></script>
-    <script src="plugins/importer.js?v=8588aa7628"></script>
+    <script src="plugins/importer.js?v=ea8289c39d"></script>
 </body>
 
 </html>

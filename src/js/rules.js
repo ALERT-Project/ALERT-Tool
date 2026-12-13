@@ -143,7 +143,7 @@ export function evaluateRisks(s, ctx = {}) {
     const modsText = (s.chk_use_mods && s.mods_details) ? s.mods_details.toLowerCase() : '';
     const isModified = param => modsText !== '' && MOD_PATTERNS[param].test(modsText);
     const addVital = (list, txt, id, type, param) => {
-        if (isModified(param)) addCheck(`${txt} - MODS in use (${s.mods_details.trim()}); confirm within modification`, `mod_${id}`);
+        if (isModified(param)) addCheck(`${txt} - MODS in use (${s.mods_details.trim()})`, `mod_${id}`);
         else add(list, txt, id, type);
     };
 
@@ -286,7 +286,7 @@ export function evaluateRisks(s, ctx = {}) {
             if (spo2 < 92) addVital(amber, `SpO2 ${spo2}% below target 94%`, 'b_spo2', 'amber', 'spo2');
             else if (spo2 < 94) addCheck(`SpO2 ${spo2}% - below target 94%`, 'chk_spo2');
         } else if (spo2 > 92) {
-            addCheck(`SpO2 ${spo2}% - above target 88-92%, review oxygen`, 'chk_spo2');
+            addCheck(`SpO2 ${spo2}% - above target 88-92%`, 'chk_spo2');
         }
     }
 
@@ -430,10 +430,10 @@ export function evaluateRisks(s, ctx = {}) {
         else add(amber, label, 'oxMod', 'amber');
     }
 
-    // Swallow has its own box now - see #swallow_wrapper in index.html. Only Concerns scores;
-    // Not yet assessed is the normal state after extubation and would fire for most patients,
-    // and prints under PATIENT FACTORS instead. The actions pressed and any details travel in
-    // brackets on this line, so the concern and what is being done about it read together.
+    // Swallow has its own box - see #swallow_wrapper in index.html. "Swallow Concern?" Yes is
+    // stored as "concerns" and is the only answer that scores; No and blank say nothing. The
+    // actions pressed and any details travel in brackets on this line, so the concern and what
+    // is being done about it read together.
     if (s.swallow === 'concerns') {
         const swallowParts = SWALLOW_ACTIONS.filter(([id]) => s[id]).map(([, label]) => label);
         const swallowNote = (s.swallow_note || '').trim();
@@ -464,10 +464,12 @@ export function evaluateRisks(s, ctx = {}) {
     // becomes a replacement prompt instead. High ends are dropped: outside renal failure they
     // rarely change management, and the renal gate owns that picture.
     //
-    // The prompt does not assume nothing has been done. By the time ALERT sees a low K or Mg the
-    // team has often already replaced it, and telling them to replace it again was wrong - what
-    // they need then is the repeat level. So it asks for both, conditionally.
-    const REPLACE_PROMPT = 'replace if not already given, then repeat level';
+    // The gentle end is named, not instructed. By the time ALERT sees a low K or Mg the team
+    // has usually already replaced it, and "replace if not already given, then repeat level"
+    // read as nurses directing treatment for something already actioned. The value is in the
+    // Bloods line already, so the flag only asks the nurse to say what was done, in the
+    // Electrolyte Plan box - and it goes once anything is written there. It never reaches the
+    // note itself (see ELECTROLYTE_PROMPT_KEY in state.js).
     const k = num(s.bl_k);
     const na = num(s.bl_na);
     const mg = num(s.bl_mg);
@@ -493,7 +495,7 @@ export function evaluateRisks(s, ctx = {}) {
         if (k !== null && k >= 3.0 && k < normalRanges.k.low) toReplace.push(`K+ ${k}`);
         if (mg !== null && mg >= normalRanges.mg.low && mg < 0.8) toReplace.push(`Mg ${mg}`);
         if (phos !== null && phos >= 0.32 && phos < 0.5) toReplace.push(`PO4 ${phos}`);
-        if (toReplace.length) addCheck(`${toReplace.join(', ')} - ${REPLACE_PROMPT}`, 'chk_replace');
+        if (toReplace.length && !(s.elec_replace_note || '').trim()) addCheck(`${toReplace.join(', ')} - mildly low`, 'chk_replace');
         // Sodium is worth naming and not worth prompting on. Between the risk thresholds and
         // the reference range there was nothing at all, yet a sodium in that band is often a
         // diagnosis in its own right rather than a number to top up - and correcting it is the
