@@ -2132,10 +2132,12 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
 .risk-gates-grid .adds-body { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; }
 .risk-gates-grid .adds-body > .adds-input-row { flex: 0 1 360px; min-width: 220px; }
 .risk-gates-grid .adds-body > .adds-chip-row { flex: 1 1 320px; }
-/* One column, kept to about the width it had when ADDS shared its row (433px then, 500 now): at full width every
+/* One column, kept to about the width it had when ADDS shared its row (433px then): at full width every
    field ran across the page, and two columns (tried 13 Dec 2026) did not suit. Left-aligned
    under the score, wherever it opens. */
-#addsCalculatorContainer { max-width: 500px; }
+/* 590px: the width at which all eight oxygen chips (RA to HFNP 40%) fit on one line, with a
+   little slack for font rendering. */
+#addsCalculatorContainer { max-width: 590px; }
 /* Quick Review's pop-up is already about that width: there it fills the pop-up, rather than
    leaving a strip of empty panel to its right. */
 .qr-expanded #addsCalculatorContainer { max-width: none; }
@@ -2165,8 +2167,9 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
   margin-left: auto; margin-right: 8px; font-weight: var(--fw-semibold); text-transform: none;
 }
 #addsCalculatorContainer #calc_total_header {
-  display: inline-block; min-width: 2em; padding: 1px 8px; margin-left: 4px; text-align: center;
+  display: inline-block; min-width: 2.2em; padding: 1px 10px; margin-left: 6px; text-align: center;
   background: #fff; color: var(--accent); border-radius: 999px; font-weight: var(--fw-bold);
+  font-size: var(--fs-xl); line-height: 1.25;
 }
 #addsCalculatorContainer .adds-calc-header .adds-calc-close {
   background: transparent; color: #fff; border-color: rgba(255,255,255,0.55); padding: 3px 10px;
@@ -2186,7 +2189,8 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
 #addsCalculatorContainer .adds-calc-row { display: block; }
 #addsCalculatorContainer .adds-calc-label {
   color: #334155 !important; font-size: var(--fs-hint) !important; letter-spacing: 0.5px !important;
-  margin-bottom: 3px !important; padding-right: 40px;
+  /* The extra space underneath keeps the input clear of the score badge beside the label. */
+  margin-bottom: 7px !important; padding-right: 48px;
 }
 
 /* Inputs and chips: comfortably clickable, not shouting. */
@@ -2233,12 +2237,12 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
 /* Score: a small badge top right, coloured by value. The "SCORE" caption is dropped - the
    badge's place and colour say what it is. */
 #addsCalculatorContainer .adds-calc-score-wrapper {
-  position: absolute; top: 5px; right: 8px; width: auto; height: auto !important;
+  position: absolute; top: 4px; right: 8px; width: auto; height: auto !important;
 }
 #addsCalculatorContainer .adds-calc-score-label { display: none; }
 #addsCalculatorContainer .adds-calc-score-value {
-  width: 28px; height: 24px; min-height: 0; border-radius: 6px;
-  font-size: var(--fs-sm); background: transparent; color: #94a3b8;
+  width: 36px; height: 26px; min-height: 0; border-radius: 7px;
+  font-size: var(--fs-lg); background: transparent; color: #94a3b8;
 }
 #addsCalculatorContainer .adds-calc-score-value[data-score="0"] { background: #f1f5f9; }
 #addsCalculatorContainer .adds-calc-score-value[data-score="1"] { background: #fef3c7; color: #92400e; }
@@ -2247,6 +2251,9 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
 #addsCalculatorContainer .adds-calc-score-value[data-score="M"] { background: #dc2626; color: #fff; }
 
 #addsCalculatorContainer .adds-calc-close-bottom { background: var(--bg); padding: 7px; }
+/* The total is the answer the calculator exists to give: larger than anything else in it. */
+#addsCalculatorContainer .calc-total-row > div:first-child { font-size: var(--fs-sm) !important; color: #334155 !important; }
+#addsCalculatorContainer #calc_total_display { font-size: 2.25rem !important; color: var(--accent) !important; line-height: 1; }
 
 .risk-gates-grid .adds-body > #mScoreAlert,
 .risk-gates-grid .adds-body > #adds_override_box { flex-basis: 100%; }

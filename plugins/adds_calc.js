@@ -365,7 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             </div>
             
-            <div style="margin-top:6px; margin-bottom:8px; padding-top:6px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;">
+            <div class="calc-total-row" style="margin-top:6px; margin-bottom:8px; padding-top:6px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;">
                 <div style="font-size: var(--fs-xs); font-weight: var(--fw-semibold); text-transform:uppercase; color:var(--muted); letter-spacing:0.5px;">Total Score</div>
                 <div id="calc_total_display" style="font-size: var(--fs-2xl); font-weight: var(--fw-bold); color:var(--ink);">0</div>
             </div>
