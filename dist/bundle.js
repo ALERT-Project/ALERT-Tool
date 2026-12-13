@@ -2485,7 +2485,8 @@
     if (depthQuick) depthQuick.checked = true;
     renderScrapedIssuesList();
     setTimeout(() => {
-      const target = $("quickGrid");
+      const notice = $("noticeRegion");
+      const target = notice && !notice.hidden ? notice : $("quickGrid");
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 200);
     showToast("Quick Review mode", 2e3);

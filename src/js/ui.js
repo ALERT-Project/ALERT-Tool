@@ -1227,8 +1227,12 @@ export function enableQuickReviewMode() {
 
     renderScrapedIssuesList();
 
+    // To the notice when one is showing, the tiles otherwise. Scrolling to the tiles put the
+    // notice just above them, under the sticky Quick Review banner - "New risk flagged" or
+    // "Not yet recorded" hidden on arrival.
     setTimeout(() => {
-        const target = $('quickGrid');
+        const notice = $('noticeRegion');
+        const target = (notice && !notice.hidden) ? notice : $('quickGrid');
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 200);
 

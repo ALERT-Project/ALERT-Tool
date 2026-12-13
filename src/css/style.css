@@ -534,6 +534,8 @@ body.quick-review-active #quickGrid {
    One banner at a time, shared by every source that used to have a strip of its own. Loud
    enough to read, never loud enough to take the page away from you. */
 .notice[hidden] { display: none; }
+/* Clear the sticky Quick Review banner (about 52px) when the page scrolls to a notice. */
+body.quick-review-active #noticeRegion { scroll-margin-top: 70px; }
 .notice {
   display: flex;
   align-items: flex-start;
@@ -593,7 +595,13 @@ body.quick-review-active #quickGrid {
 
 /* Bloods square: the three status buttons stacked over an inline Details drawer. */
 body.quick-review-active #bloods_quick_controls { padding: 0; }
-body.quick-review-active #bloods_quick_controls .segmented-group { flex-wrap: wrap; }
+/* Two by two: four in a row squeezed "Nil significant" and "Not required" onto two lines and
+   pushed past the card's edge. */
+body.quick-review-active #bloods_quick_controls .segmented-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+body.quick-review-active #bloods_quick_controls #btnBloodsDetailsToggle { width: 100%; margin-top: 8px; }
 #quickGrid #section-bloods, #quickGrid #section-devices {
   background: var(--card);
   border: 1px solid var(--line);
@@ -846,14 +854,21 @@ body.quick-review-active #quick_notes_wrapper { display: block; }
 #scraped_risks_wrapper { display: block; }
 body.quick-review-active #scraped_risks_wrapper { display: flex; }
 
+/* Each tile is as tall as what it holds. Readmission Risks used to stretch to fill the column,
+   joined to Quick Notes as one panel - which, with nothing carried in, was mostly a tall empty
+   card. Now it ends where its list does, says so when the list is empty, and Quick Notes is a
+   card of its own beneath it. */
 #quickGrid #scraped_risks_wrapper {
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 220px;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-  border-bottom: none;
+  flex: 0 0 auto;
+}
+#quickGrid #scraped_issues_list:empty::before {
+  content: "Nothing carried from the last note.";
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  padding: 2px 0 8px;
 }
 /* The inline padding is load-bearing. Setting overflow-y:auto makes overflow-x compute to
    auto too, so this box clips sideways - and inputs carry a 3px box-shadow focus ring that
@@ -867,13 +882,19 @@ body.quick-review-active #scraped_risks_wrapper { display: flex; }
   margin: 0 -4px;
 }
 #quickGrid #scraped_risks_wrapper .issue-add-row { flex: 0 0 auto; }
-#quickGrid #quick_notes_wrapper {
-  flex: 0 0 auto;
-  margin-top: -14px !important;   /* close the column gap: one panel, not two cards */
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+#quickGrid #quick_notes_wrapper { flex: 0 0 auto; }
+/* The notes box sits straight in its card, not in a box of its own inside it. */
+#quick_notes_wrapper > .input-box { background: none; border: 0; box-shadow: none; padding: 0; }
+
+/* One heading style for every tile. ADDS was teal and smaller, Quick Notes small and grey,
+   the rest black at card-title size: five tiles, four looks. */
+#quickGrid #adds_wrapper > .gate-trigger-area > .question-label,
+#quickGrid .card-title,
+#quickGrid .accordion {
+  color: var(--ink) !important;
+  font-size: var(--fs-lg) !important;
+  font-weight: var(--fw-semibold) !important;
 }
-#quickGrid #quick_notes_wrapper .card-title { color: var(--muted); font-size: var(--fs-sm); }
 body.quick-review-active #quickNotes { min-height: 110px; }
 
 
@@ -920,14 +941,7 @@ body.quick-review-active #alert_actions_section { margin-top: 12px; padding-top:
 @media (max-width: 900px) {
   body.quick-review-active #quickGrid { grid-template-columns: 1fr; }
   /* Back to a plain stack: nothing needs to absorb slack in a single column. */
-  #quickGrid #scraped_risks_wrapper {
-    flex: 0 0 auto;
-    min-height: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 16px;
-  }
   #quickGrid #scraped_issues_list { overflow-y: visible; }
-  #quickGrid #quick_notes_wrapper { margin-top: 0 !important; border-radius: 16px; }
 }
 
 /* Scraped Risks staging list */

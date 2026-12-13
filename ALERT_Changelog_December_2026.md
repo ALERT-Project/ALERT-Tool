@@ -30,6 +30,13 @@ reload to pick up A9.5 itself.
 * **Ward and Bed labels match the others** in the row (so do Stepdown Date and Time), and in Quick Review Ward is highlighted along with Initials, URN and Bed.
 * **Every box in the row lines up.** At 75 and over, "Frailty risk identified" now appears in the Age card under the box instead of in its label, where it wrapped and pushed Age out of line.
 
+### ⚡ Quick Review
+
+* **One heading style for every tile** (ADDS, Bloods, Lines, Patient Factors, Readmission Risks, Quick Notes).
+* **Readmission Risks is only as tall as its list**, and says "Nothing carried from the last note" when empty, instead of stretching into a tall blank card. **Quick Notes** is its own card beneath it, without a box inside a box.
+* **Bloods' four buttons are two by two**, so "Nil significant" and "Not required" fit.
+* **Switching into Quick Review no longer hides the notice** (e.g. "Not yet recorded") under the purple banner.
+
 ### 📋 A-E Assessment
 
 * **One level of boxes.** Each letter is still a card, but the fields inside it are no longer boxes of their own, and the lines between the letters are gone. The section is about a sixth shorter.
