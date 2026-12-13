@@ -28,6 +28,7 @@ reload to pick up A9.5 itself.
 
 * **Ward has room now.** The SpO2 target box is narrower (it reads just **≥94%** or **88-92%**), and Ward and Bed get the space, so the ward name shows instead of "Sel...".
 * **Ward and Bed labels match the others** in the row (so do Stepdown Date and Time), and in Quick Review Ward is highlighted along with Initials, URN and Bed.
+* **Reviewer is centred in its column** at the top of Patient Details, rather than sitting in the corner beside the full-width toggles (left-aligned on a phone).
 * **Every box in the row lines up.** At 75 and over, "Frailty risk identified" now appears in the Age card under the box instead of in its label, where it wrapped and pushed Age out of line.
 
 ### ⚡ Quick Review

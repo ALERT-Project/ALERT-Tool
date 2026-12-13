@@ -342,6 +342,16 @@ header h1 .logo-em {
   font-weight: var(--fw-semibold);
   text-transform: uppercase;
   letter-spacing: 1px;
+  text-align: center;
+}
+/* Label and box centred together in their column. Left-aligned, the short box sat in the
+   corner of a column whose neighbours fill theirs, and read as detached from the row. */
+.rs-field-reviewer { display: flex; flex-direction: column; align-items: center; }
+#section-patient .rs-field-reviewer > label { text-align: center; }
+/* Stacked one field per line on a narrow screen, it lines up with the fields below it instead. */
+@media (max-width: 600px) {
+  .rs-field-reviewer { align-items: flex-start; }
+  #section-patient .rs-field-reviewer > label { text-align: left; }
 }
 
 /* The initials half of the DMR prompt. Centred like everything else in this dialog, and sized
