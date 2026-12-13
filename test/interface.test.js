@@ -1569,6 +1569,7 @@ test('a review method already chosen on the strip is not asked about again', asy
     // The prompt asks for the reviewer's initials too, so with both answered up front there
     // is nothing left to interrupt for.
     const { window, document, close } = await loadTool();
+    type(window, 'icuLos', '2');   // LOS answered, so its own question stays out of this test
     type(window, 'ptName', 'ABC');
     type(window, 'reviewerInitials', 'CB');
     click(window, 'input[name="reviewModeType"][value="physical"]');
@@ -1903,6 +1904,7 @@ test('the DMR prompt shows a row for each question still open, and titles itself
         initials: document.getElementById('review_prompt_initials').style.display !== 'none',
         bloods: document.getElementById('review_prompt_bloods').style.display !== 'none',
         method: document.getElementById('review_prompt_method').style.display !== 'none',
+        los: document.getElementById('review_prompt_los').style.display !== 'none',
         writeNote: document.getElementById('review_prompt_continue_actions').style.display !== 'none'
     });
 
@@ -1913,7 +1915,7 @@ test('the DMR prompt shows a row for each question still open, and titles itself
         click(window, '#btn_generate_summary');
         const s = shape(document);
         assert.equal(s.title, 'Helpful hints');
-        assert.ok(s.initials && s.bloods && s.method, 'all three rows');
+        assert.ok(s.initials && s.bloods && s.los && s.method, 'all four rows');
         assert.ok(!s.writeNote, 'the method buttons write the note');
         close();
     }
@@ -1922,6 +1924,7 @@ test('the DMR prompt shows a row for each question still open, and titles itself
         const { window, document, close } = await loadTool();
         type(window, 'ptName', 'ABC');
         type(window, 'reviewerInitials', 'CB');
+        type(window, 'icuLos', '2');
         click(window, '#seg_bloods_status .seg-btn[data-value="nil_sig"]');
         await tick(window);
         click(window, '#btn_generate_summary');
@@ -1935,6 +1938,7 @@ test('the DMR prompt shows a row for each question still open, and titles itself
         const { window, document, close } = await loadTool();
         type(window, 'ptName', 'ABC');
         click(window, 'input[name="reviewModeType"][value="chart"]');
+        type(window, 'icuLos', '2');
         click(window, '#seg_bloods_status .seg-btn[data-value="nil_sig"]');
         await tick(window);
         click(window, '#btn_generate_summary');
@@ -2831,6 +2835,7 @@ test('a mitigated line is not handed over as a risk', async () => {
 
 test('a pre-stepdown review cannot be a chart review, and the handover line says where the patient is', async () => {
     const { window, document, close } = await loadTool();
+    type(window, 'icuLos', '2');   // LOS answered, so its own question stays out of this test
     click(window, 'input[name="reviewType"][value="pre"]');
     await tick(window);
     assert.equal(document.getElementById('reviewModeTypeWrapper').style.display, 'none', 'no method to choose');
@@ -2875,6 +2880,7 @@ test('an ICU pre-stepdown review is never asked how the patient was reviewed', a
 
 test('empty bloods are asked about once, and the answer is the Bloods card\'s own', async () => {
     const { window, document, close } = await loadTool();
+    type(window, 'icuLos', '2');   // LOS answered, so its own question stays out of this test
     type(window, 'ptName', 'ABC');
     type(window, 'reviewerInitials', 'CB');
     click(window, 'input[name="reviewModeType"][value="physical"]');
@@ -2924,6 +2930,7 @@ test('"Enter bloods" goes to the card instead of writing the note', async () => 
 
 test('bloods already entered, or answered, are not asked about', async () => {
     const { window, document, close } = await loadTool();
+    type(window, 'icuLos', '2');   // LOS answered, so its own question stays out of this test
     type(window, 'ptName', 'ABC');
     type(window, 'reviewerInitials', 'CB');
     click(window, 'input[name="reviewModeType"][value="physical"]');
@@ -3791,5 +3798,67 @@ test('status pill: on the official address with the same build, it shows a quiet
     assert.match(panel, /Not inside another website/);
     assert.match(panel, /Up to date/);
     assert.ok(!/Update available/.test(document.getElementById('statusPill').textContent));
+    close();
+});
+
+
+test('a blank ICU LOS is asked about once; blank is fine, and a number goes into the form', async () => {
+    const { window, document, close } = await loadTool();
+    type(window, 'ptName', 'ABC');
+    type(window, 'reviewerInitials', 'CB');
+    click(window, 'input[name="reviewModeType"][value="physical"]');
+    click(window, '#seg_bloods_status .seg-btn[data-value="nil_sig"]');
+    await tick(window);
+
+    // Only LOS is open, so the title asks it outright and Continue writes the note.
+    click(window, '#btn_generate_summary');
+    const row = document.getElementById('review_prompt_los');
+    assert.equal(document.getElementById('reviewMethodPrompt').style.display, 'flex');
+    assert.equal(document.getElementById('review_prompt_title').textContent, 'ICU length of stay');
+    assert.notEqual(row.style.display, 'none');
+    assert.match(row.textContent, /Leave blank if unknown/);
+
+    // Left blank: the note is written anyway, and the question is not asked again.
+    click(window, '#btn_prompt_continue');
+    await tick(window);
+    assert.match(document.getElementById('summary').value, /ALERT Nursing Review Category/);
+    assert.ok(!/ICU LOS/.test(document.getElementById('summary').value));
+    click(window, '#btn_generate_summary');
+    assert.notEqual(document.getElementById('reviewMethodPrompt').style.display, 'flex', 'once per patient');
+
+    // Next patient: asked again. A number typed there lands in the form and scores from it.
+    click(window, '#clearDataBtnTop');
+    click(window, '#confirmClearData');
+    await tick(window);
+    type(window, 'ptName', 'XYZ');
+    type(window, 'reviewerInitials', 'CB');
+    click(window, 'input[name="reviewModeType"][value="physical"]');
+    click(window, '#seg_bloods_status .seg-btn[data-value="nil_sig"]');
+    await tick(window);
+    click(window, '#btn_generate_summary');
+    assert.notEqual(document.getElementById('review_prompt_los').style.display, 'none', 'asked again for the next patient');
+    document.getElementById('promptIcuLos').value = '6';
+    click(window, '#btn_prompt_continue');
+    await tick(window, 800);
+    assert.equal(document.getElementById('icuLos').value, '6');
+    const note = document.getElementById('summary').value;
+    assert.match(note, /ICU LOS: 6 days/);
+    // Evaluated exactly as if typed on the form: a long stay with nothing else wrong is noted,
+    // not counted (rules.js) - the deconditioning line is there either way.
+    assert.match(note + document.getElementById('flagList').textContent, /6-day ICU stay/);
+    close();
+});
+
+test('ICU LOS already on the form is not asked about', async () => {
+    const { window, document, close } = await loadTool();
+    type(window, 'ptName', 'ABC');
+    type(window, 'reviewerInitials', 'CB');
+    type(window, 'icuLos', '3');
+    click(window, 'input[name="reviewModeType"][value="physical"]');
+    click(window, '#seg_bloods_status .seg-btn[data-value="nil_sig"]');
+    await tick(window);
+    click(window, '#btn_generate_summary');
+    assert.notEqual(document.getElementById('reviewMethodPrompt').style.display, 'flex');
+    assert.match(document.getElementById('summary').value, /ICU LOS: 3 days/);
     close();
 });

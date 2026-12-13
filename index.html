@@ -22,7 +22,7 @@
          along with version.json; the status pill compares the two to tell an open tab that a
          newer version has been published. Edit alert-version by hand at a release. -->
     <meta name="alert-version" content="A9.5">
-    <meta name="alert-build" content="42a8d58e07d0">
+    <meta name="alert-build" content="1a01be468718">
     <title>ALERT Nursing Risk Assessment Tool</title>
 
     <!-- The live tool and the pilot page are the same origin and are served the same bytes
@@ -41,7 +41,7 @@
          bar, which would put the clock on top of the sidebar. -->
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-    <link rel="stylesheet" href="src/css/style.css?v=c3cae11f31">
+    <link rel="stylesheet" href="src/css/style.css?v=3864f2e883">
     <script src="plugins/early.js?v=b95864b994"></script>
 </head>
 
@@ -2349,6 +2349,17 @@
                         <button type="button" class="prompt-bloods-status" data-value="no_comment">Not required</button>
                     </div>
                 </div>
+                <!-- Asked once per patient when ICU LOS is blank: it scores, and it is the box most
+                     often forgotten. Optional - left blank, the note is written as it is. A number
+                     typed here goes into the ICU LOS field on the form. -->
+                <div id="review_prompt_los" class="prompt-row">
+                    <span class="prompt-row-icon" aria-hidden="true">🏥</span>
+                    <label class="prompt-row-label" for="promptIcuLos">
+                        ICU LOS (days)<span class="prompt-row-hint">Leave blank if unknown</span>
+                    </label>
+                    <input id="promptIcuLos" class="prompt-row-initials" type="number" min="0" step="1"
+                        inputmode="numeric" autocomplete="off" />
+                </div>
                 <div id="review_prompt_method" class="prompt-row">
                     <span class="prompt-row-icon" aria-hidden="true">🩺</span>
                     <div id="review_prompt_method_label" class="prompt-row-label">
@@ -2366,7 +2377,7 @@
         </div>
     </div>
 
-    <script src="dist/bundle.js?v=88795afa5d"></script>
+    <script src="dist/bundle.js?v=ba43db3938"></script>
     <script src="plugins/redcap.js?v=9d05054b0a"></script>
     <script src="plugins/adds_calc.js?v=36951468a5"></script>
     <script src="plugins/importer.js?v=8588aa7628"></script>

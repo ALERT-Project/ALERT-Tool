@@ -20,6 +20,14 @@ reload to pick up A9.5 itself.
 * Each release now gives its files new addresses, so a browser can't mix old and new files in the minutes after a release.
 
 
+### 📝 Generating the DMR note
+
+* **ICU LOS is asked for if it's blank.** It's often missed, and it scores. When you press Generate, the prompt that asks for initials and bloods now has an **ICU LOS (days)** row if the box on the form is empty. It's optional: leave it blank if you don't know it. A number typed there goes into the ICU LOS box on the form and counts exactly as if entered there. It's asked once per patient; Clear Data or importing a note starts it fresh.
+
+### 📏 Shorter risk boxes
+
+* The Risk Assessment boxes no longer have empty space between the question and its buttons, so that section of the page is about 15% shorter.
+
 ### 🥄 Swallow has its own box
 
 * **New Swallow box in Risk Assessment**, next to Respiratory: **Not yet assessed / Concerns**. It used to be "Poor Swallow?" inside the respiratory drawer, which was only seen once a respiratory concern had been raised. Aspiration readmissions this year were in patients who looked fine from a respiratory point of view. There is no Cleared option: a cleared swallow is the default and needs nothing in the note.

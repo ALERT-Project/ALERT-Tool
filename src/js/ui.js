@@ -693,6 +693,8 @@ export function clearData() {
     // The DMR dialog asks about empty bloods once per patient; the next patient is asked afresh.
     const bloodsPrompt = $('review_prompt_bloods');
     if (bloodsPrompt) delete bloodsPrompt.dataset.asked;
+    const losPrompt = $('review_prompt_los');
+    if (losPrompt) delete losPrompt.dataset.asked;
     window.dismissedDischarge = false;
 
     const now = new Date();

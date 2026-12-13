@@ -153,8 +153,16 @@ function initialize() {
         return !Object.keys(s).some(k => k.startsWith('bl_') && String(s[k] ?? '').trim());
     };
 
+    // ICU LOS left blank. It scores, and it is the box most often missed, so the dialog offers
+    // it - once per patient, like the bloods, and blank is an answer: plenty of reviewers will
+    // not know it and should not have to go and find it. Clear Data and an import reset it.
+    const needsLos = () => {
+        if ($('review_prompt_los')?.dataset.asked === 'true') return false;
+        return !String($('icuLos')?.value ?? '').trim();
+    };
+
     // Shows only the parts still unanswered, and titles itself after whichever they are.
-    const openReviewPrompt = (askMethod, askInitials, askBloods = false) => {
+    const openReviewPrompt = (askMethod, askInitials, askBloods = false, askLos = false) => {
         const modal = $('reviewMethodPrompt');
         if (!modal) return;
         const continueActions = $('review_prompt_continue_actions');
@@ -164,8 +172,12 @@ function initialize() {
         const showRow = (id, on) => { const row = $(id); if (row) row.style.display = on ? '' : 'none'; };
         showRow('review_prompt_initials', askInitials);
         showRow('review_prompt_bloods', askBloods);
+        showRow('review_prompt_los', askLos);
         showRow('review_prompt_method', askMethod);
         if (askBloods) $('review_prompt_bloods').dataset.asked = 'true';
+        if (askLos) $('review_prompt_los').dataset.asked = 'true';
+        const losBox = $('promptIcuLos');
+        if (losBox) losBox.value = '';
         document.querySelectorAll('.prompt-bloods-status').forEach(b => b.classList.remove('active'));
         if (continueActions) continueActions.style.display = askMethod ? 'none' : 'flex';
 
@@ -175,17 +187,19 @@ function initialize() {
         // Never phrased as signing: nothing in this tool is recorded anywhere, and initials
         // that read as a signature imply a stored record that does not exist. They reach the
         // Excel handover line and nothing else, so that is what the wording says.
-        const several = [askMethod, askInitials, askBloods].filter(Boolean).length > 1;
+        const several = [askMethod, askInitials, askBloods, askLos].filter(Boolean).length > 1;
         if (title) {
             if (several) title.textContent = 'Helpful hints';
             else if (askMethod) title.textContent = 'How did you review this patient?';
             else if (askBloods) title.textContent = 'No bloods entered';
+            else if (askLos) title.textContent = 'ICU length of stay';
             else title.textContent = 'Initials for Excel handover';
         }
         const box = $('promptReviewerInitials');
         if (box) box.value = ($('reviewerInitials')?.value || '');
         modal.style.display = 'flex';
         if (askInitials) box?.focus();
+        else if (askLos) losBox?.focus();
     };
 
     // Resumes the generate that raised the dialog, and tells it not to ask again: the questions
@@ -200,8 +214,21 @@ function initialize() {
         if (btn && !btn.classList.contains('active')) btn.click();
     };
 
+    // A number typed in the dialog becomes the form's ICU LOS, entered through the field's own
+    // input event so it scores exactly as if it had been typed there. Blank or not a whole
+    // non-negative number changes nothing.
+    const commitPromptLos = () => {
+        const typed = String($('promptIcuLos')?.value ?? '').trim();
+        const field = $('icuLos');
+        if (!field || !/^\d+$/.test(typed)) return;
+        field.value = typed;
+        field.dispatchEvent(new Event('input', { bubbles: true }));
+        field.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+
     const resumeAfterPrompt = () => {
         commitPromptBloods();
+        commitPromptLos();
         hideReviewMethodPrompt();
         const resume = pendingAfterReviewMethod;
         pendingAfterReviewMethod = null;
@@ -225,6 +252,7 @@ function initialize() {
     // Initials typed meanwhile are kept; the method, if it was asked, is simply asked again.
     $('btn_prompt_bloods_enter')?.addEventListener('click', () => {
         commitPromptInitials();
+        commitPromptLos();
         hideReviewMethodPrompt();
         pendingAfterReviewMethod = null;
         openAccordion('panel_bloods', '[aria-controls="panel_bloods"]');
@@ -232,6 +260,13 @@ function initialize() {
         const section = $('section-bloods');
         section?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
         section?.querySelector('input')?.focus?.({ preventScroll: true });
+    });
+
+    $('promptIcuLos')?.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        const cont = $('review_prompt_continue_actions');
+        if (cont && cont.style.display !== 'none') $('btn_prompt_continue')?.click();
     });
 
     $('btn_method_physical')?.addEventListener('click', () => chooseReviewMethod('physical'));
@@ -250,9 +285,10 @@ function initialize() {
         const askMethod = !isPre && !getReviewMethod();
         const askInitials = !justAsked && needsInitials();
         const askBloods = !justAsked && needsBloods();
-        if (askMethod || askInitials || askBloods) {
+        const askLos = !justAsked && needsLos();
+        if (askMethod || askInitials || askBloods || askLos) {
             pendingAfterReviewMethod = () => triggerGenerate({ justAsked: true });
-            openReviewPrompt(askMethod, askInitials, askBloods);
+            openReviewPrompt(askMethod, askInitials, askBloods, askLos);
             return;
         }
 

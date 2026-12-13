@@ -405,7 +405,8 @@ header h1 .logo-em {
 .prompt-seg button:hover { background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
 .prompt-seg button.active { background: var(--accent); color: #fff; }
 /* The type selector is needed to outrank the global input[type="text"] width further down. */
-.prompt-row input.prompt-row-initials[type="text"] {
+.prompt-row input.prompt-row-initials[type="text"],
+.prompt-row input.prompt-row-initials[type="number"] {
   width: 4.5em;
   padding: 8px 10px;
   border: 1px solid var(--line);
@@ -2112,6 +2113,15 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
     min-height: 120px; /* Highly compact symmetrical baseline height to keep all trigger controls vertically aligned */
     width: 100%;
     box-sizing: border-box;
+}
+
+/* In the risk grid the box is only as tall as its question. The 120px floor above was set when
+   the grid was three wide and headings wrapped to two lines; at two wide they fit on one, and
+   the floor left a gap between every heading and its buttons - most of each box empty, and the
+   page far longer than it needed to be. A "(Prev: ...)" line still pushes the buttons down. */
+.risk-gates-grid .gate-trigger-area {
+    min-height: 0;
+    justify-content: flex-start;
 }
 
 .risk-gates-grid .question-label,
