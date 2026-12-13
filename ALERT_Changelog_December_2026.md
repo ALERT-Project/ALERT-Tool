@@ -33,6 +33,7 @@ reload to pick up A9.5 itself.
 ### 🔧 Lines & Wounds and 🗒️ Patient Background
 
 * **Lines, Drains & Wounds buttons are an even grid**, four to a row (two on a phone), in a fixed order: CVC, PICC, Other CVAD, PIVC; Arterial Line, Pacing Wire, Enteral Tube, IDC; Drain, Wound, Tracheostomy, Other Device. They read "+ CVC" rather than "+ Add CVC". Quick Review still shows the five common ones and More.
+* **PICS, Poor sleep and Psychological concerns** are now ordinary cards alongside Diet, Bowels and the rest, rather than in a separate box with its own heading.
 * **Patient Background looks like A-E:** the same cards and teal labels, two to a row (Goals of Care beside Allergies, Past Medical History beside Other), in about half the height. The "▶" headings, which looked like they opened something, are gone.
 
 ### 📏 Shorter risk boxes
