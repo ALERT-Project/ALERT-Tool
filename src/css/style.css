@@ -331,27 +331,17 @@ header h1 .logo-em {
    unsigned note is the one gap the tool can't fill in for the clinician. The "required"
    tag and the amber state clear the moment something is typed - see markReviewerState(). */
 .rs-field-reviewer { order: -1; }
-/* Sized between the two mistakes: a full-width box invited a full name, 7ch looked like a
-   stamp stuck on the form. It reads as a short code but still sits as a proper field beside
-   its neighbours, and maxlength is what actually enforces initials.
-   [type="text"] is needed to outrank the global input rule's width:100% - same specificity
-   otherwise, and the global one comes later in the file. */
+/* Full width, like every other control in the strip: a short box in a row of full-width ones
+   read as a gap, whether left in the corner or centred (both tried, 13 Dec 2026). The worry
+   that a wide box invites a full name is answered by maxlength="3" - typing stops at three.
+   [type="text"] is needed to outrank the global input rule - same specificity otherwise, and
+   the global one comes later in the file. */
 .rs-field-reviewer input[type="text"] {
   width: 100%;
-  max-width: 130px;
   font-weight: var(--fw-semibold);
   text-transform: uppercase;
   letter-spacing: 1px;
   text-align: center;
-}
-/* Label and box centred together in their column. Left-aligned, the short box sat in the
-   corner of a column whose neighbours fill theirs, and read as detached from the row. */
-.rs-field-reviewer { display: flex; flex-direction: column; align-items: center; }
-#section-patient .rs-field-reviewer > label { text-align: center; }
-/* Stacked one field per line on a narrow screen, it lines up with the fields below it instead. */
-@media (max-width: 600px) {
-  .rs-field-reviewer { align-items: flex-start; }
-  #section-patient .rs-field-reviewer > label { text-align: left; }
 }
 
 /* The initials half of the DMR prompt. Centred like everything else in this dialog, and sized
@@ -2187,6 +2177,77 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
     background: var(--accent); border-color: var(--accent); color: #fff; font-weight: var(--fw-semibold);
 }
 #panel_ae .quick-select-container { gap: 5px; }
+
+/* --- Chips attached to the box they fill ---------------------------------------------------
+   With the inner boxes gone, a loose row of chips no longer said which field it belonged to.
+   Each set is now a strip joined to the bottom of its box: one outline, the box's bottom
+   corners squared off, the chips touching each other with hairline dividers (the strip's own
+   background showing through a 1px gap). Long sets wrap into even rows inside the strip.
+   A-E, the patient factors and Patient Details; not the ADDS score row, which sets the score
+   rather than sitting under a box. */
+:is(#panel_ae, #section-patient) .quick-select-container {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 1px !important;
+  margin-top: 0 !important;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+}
+:is(#panel_ae, #section-patient) .quick-select-container > .btn.quick-select {
+  flex: 1 1 auto !important;
+  min-width: 52px;
+  margin: 0 !important;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #fff;
+  color: #334155;
+  font-size: var(--fs-xs) !important;
+  font-weight: var(--fw-medium);
+  box-shadow: none;
+}
+:is(#panel_ae, #section-patient) .quick-select-container > .btn.quick-select:hover {
+  background: color-mix(in srgb, var(--accent) 8%, #fff);
+  color: var(--ink);
+}
+:is(#panel_ae, #section-patient) .quick-select-container > .btn.quick-select.active {
+  background: var(--accent); color: #fff; font-weight: var(--fw-semibold);
+}
+/* The box above the strip loses its bottom corners - whether the strip follows the box itself,
+   or a row holding it (RR and HR with their trend arrows, UOP with its target). */
+:is(#panel_ae, #section-patient) :is(input, textarea):has(+ .quick-select-container),
+:is(#panel_ae, #section-patient) div:has(+ .quick-select-container) :is(input, textarea) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+/* RR, HR and NIBP: the trend arrows sit up on the label line, at its right-hand end, so the
+   box and its chip strip get the column's full width. Beside the box they took 80px of it -
+   in C's four-across row that left HR a stub of a box. */
+#panel_ae .input-with-trend { display: block; position: relative; }
+#panel_ae .input-with-trend .trend-buttons {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 3px);
+  margin-top: 0;
+}
+/* A strip that sits above its box instead (HR's Reg / Irr over the rhythm detail): joined to
+   the top of the box below it, a little apart from whatever is above. */
+:is(#panel_ae, #section-patient) .quick-select-container:has(+ input) {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  margin-top: 8px !important;
+}
+:is(#panel_ae, #section-patient) .quick-select-container + input {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  margin-top: 0 !important;
+}
 
 /* --- Unified Risk Gates Grid --- */
 /* Two wide since Swallow made it thirteen boxes: three wide left one alone on the last row,

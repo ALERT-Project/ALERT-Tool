@@ -28,7 +28,7 @@ reload to pick up A9.5 itself.
 
 * **Ward has room now.** The SpO2 target box is narrower (it reads just **≥94%** or **88-92%**), and Ward and Bed get the space, so the ward name shows instead of "Sel...".
 * **Ward and Bed labels match the others** in the row (so do Stepdown Date and Time), and in Quick Review Ward is highlighted along with Initials, URN and Bed.
-* **Reviewer is centred in its column** at the top of Patient Details, rather than sitting in the corner beside the full-width toggles (left-aligned on a phone).
+* **Reviewer fills its column** at the top of Patient Details, like the controls beside it, instead of a short box with a gap beside it. It still takes only three letters.
 * **Every box in the row lines up.** At 75 and over, "Frailty risk identified" now appears in the Age card under the box instead of in its label, where it wrapped and pushed Age out of line.
 
 ### ⚡ Quick Review
@@ -42,7 +42,8 @@ reload to pick up A9.5 itself.
 
 * **One level of boxes.** Each letter is still a card, but the fields inside it are no longer boxes of their own, and the lines between the letters are gone. The section is about a sixth shorter.
 * **Comments open on demand:** each letter has an "Add details" button, as the risk boxes do, instead of an empty comments box. One already written stays open.
-* **The quick-pick chips are proper buttons**, the same size and style as the ADDS calculator's, so they're easier to hit.
+* **Quick-pick chips are joined to the box they fill in:** each set is a strip of touching buttons attached to the bottom of its box, sharing its outline, so it's clear which box each set belongs to. Longer sets wrap into even rows. The same applies to the patient factors (Mobility, Diet, Bowels...) and Today / Yesterday under the dates.
+* **RR, HR and NIBP's trend arrows (↑ ↓ →) sit on the label line**, so their boxes get the full width.
 * **The letter headings are blue** with a line under them, so A, B, C, D and E stand out from the field labels.
 * Clear Data / Next Patient now closes any "Add details" box it empties.
 
