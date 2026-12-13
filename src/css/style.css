@@ -693,6 +693,18 @@ body.quick-review-active #adds_wrapper.qr-expanded {
 body.quick-review-active #adds_wrapper.qr-expanded > .gate-trigger-area,
 body.quick-review-active #adds_wrapper.qr-expanded > #addsCalculatorContainer { flex: none; }
 
+/* The add-buttons as an even grid: equal widths, four to a row, two on a phone - rows that
+   line up instead of buttons wrapping wherever they run out of room. */
+.device-add-group {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.device-add-group > .btn { width: 100%; justify-content: center; margin: 0; }
+@media (max-width: 600px) {
+  .device-add-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* Lines: only the five common add-buttons until "More" is expanded. */
 body.quick-review-active .device-add-group .btn[data-device-type]:not([data-common]) { display: none; }
 body.quick-review-active .device-add-group.show-all .btn[data-device-type] { display: inline-flex; }
@@ -1043,8 +1055,10 @@ body.quick-review-active #alert_actions_section { margin-top: 12px; padding-top:
 /* --- Inputs & Typography --- */
 label { display: block; font-size: var(--fs-sm); line-height: var(--lh-tight); color: var(--muted); margin-bottom: 6px; font-weight: var(--fw-medium); }
 
-/* A-E Assessment section labels should use teal accent color for consistency */
-#panel_ae label { color: var(--accent); font-weight: var(--fw-semibold); }
+/* A-E Assessment section labels should use teal accent color for consistency - and Patient
+   Background, which is laid out the same way. */
+#panel_ae label,
+#panel_context label { color: var(--accent); font-weight: var(--fw-semibold); }
 
 .sub-label { 
     display: block; 

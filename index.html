@@ -22,7 +22,7 @@
          along with version.json; the status pill compares the two to tell an open tab that a
          newer version has been published. Edit alert-version by hand at a release. -->
     <meta name="alert-version" content="A9.5">
-    <meta name="alert-build" content="b5f55707c1d4">
+    <meta name="alert-build" content="fb62b0089baa">
     <title>ALERT Nursing Risk Assessment Tool</title>
 
     <!-- The live tool and the pilot page are the same origin and are served the same bytes
@@ -41,7 +41,7 @@
          bar, which would put the clock on top of the sidebar. -->
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-    <link rel="stylesheet" href="src/css/style.css?v=91b01703eb">
+    <link rel="stylesheet" href="src/css/style.css?v=571f3962f7">
     <script src="plugins/early.js?v=b95864b994"></script>
 </head>
 
@@ -2009,20 +2009,23 @@
                 <div id="devices-container" style="width:100%; box-sizing:border-box;"></div>
 
                 <!-- data-common marks the five lines seen on nearly every review; Quick Review
-                     shows only those plus a "More" toggle for the rest. -->
-                <div class="button-group device-add-group" style="justify-content: flex-start; flex-wrap: wrap;">
-                    <button class="btn small" data-device-type="CVC" data-common="1">+ Add CVC</button>
-                    <button class="btn small" data-device-type="PICC" data-common="1">+ Add PICC</button>
-                    <button class="btn small" data-device-type="Other CVAD">+ Add Other CVAD</button>
-                    <button class="btn small" data-device-type="PIVC" data-common="1">+ Add PIVC</button>
-                    <button class="btn small" data-device-type="Arterial Line">+ Add Arterial Line</button>
-                    <button class="btn small" data-device-type="Enteral Tube">+ Add Enteral Tube</button>
-                    <button class="btn small" data-device-type="IDC" data-common="1">+ Add IDC</button>
-                    <button class="btn small" data-device-type="Pacing Wire">+ Add Pacing Wire</button>
-                    <button class="btn small" data-device-type="Drain" data-common="1">+ Add Drain</button>
-                    <button class="btn small" data-device-type="Wound">+ Add Wound</button>
-                    <button class="btn small" data-device-type="Tracheostomy">+ Add Tracheostomy</button>
-                    <button class="btn small" data-device-type="Other Device">+ Add Other Device</button>
+                     shows only those plus a "More" toggle for the rest.
+                     An even grid, four to a row (two on a phone), in a fixed order: vascular
+                     access first, then the other lines and tubes, then drains, wounds and the rest.
+                     Just "+ CVC": the section heading already says what they are for. -->
+                <div class="button-group device-add-group">
+                    <button class="btn small" data-device-type="CVC" data-common="1">+ CVC</button>
+                    <button class="btn small" data-device-type="PICC" data-common="1">+ PICC</button>
+                    <button class="btn small" data-device-type="Other CVAD">+ Other CVAD</button>
+                    <button class="btn small" data-device-type="PIVC" data-common="1">+ PIVC</button>
+                    <button class="btn small" data-device-type="Arterial Line">+ Arterial Line</button>
+                    <button class="btn small" data-device-type="Pacing Wire">+ Pacing Wire</button>
+                    <button class="btn small" data-device-type="Enteral Tube">+ Enteral Tube</button>
+                    <button class="btn small" data-device-type="IDC" data-common="1">+ IDC</button>
+                    <button class="btn small" data-device-type="Drain" data-common="1">+ Drain</button>
+                    <button class="btn small" data-device-type="Wound">+ Wound</button>
+                    <button class="btn small" data-device-type="Tracheostomy">+ Tracheostomy</button>
+                    <button class="btn small" data-device-type="Other Device">+ Other Device</button>
                     <button type="button" class="btn small device-more-toggle" id="btnDeviceMore"
                         aria-expanded="false">More ▾</button>
                 </div>
@@ -2033,34 +2036,21 @@
             <button type="button" class="accordion" aria-expanded="false" aria-controls="panel_context">📝 Patient Background <span
                     class="icon" aria-hidden="true"></span></button>
             <div class="panel" id="panel_context">
-                <div
-                    style="padding:12px; background:var(--bg); border:1px solid var(--line); border-radius:8px; margin-bottom:12px;">
-                    <div class="devices-subtitle">▶ Goals of Care (GOC)</div>
-                    <div class="devices-input-group">
-                        <textarea id="goc_note"></textarea>
+                <!-- The same cards and teal labels as A-E, two to a row. It used to be four stacked
+                     boxes headed "▶ ...", which looked like controls that expand and doubled the
+                     section's height. Field ids unchanged: the importer and the note read them. -->
+                <div class="grid">
+                    <div class="col-6">
+                        <div class="input-box"><label for="goc_note">Goals of Care (GOC)</label><textarea id="goc_note"></textarea></div>
                     </div>
-                </div>
-
-                <div
-                    style="padding:12px; background:var(--bg); border:1px solid var(--line); border-radius:8px; margin-bottom:12px;">
-                    <div class="devices-subtitle">▶ Allergies</div>
-                    <div class="devices-input-group">
-                        <textarea id="allergies_note"></textarea>
+                    <div class="col-6">
+                        <div class="input-box"><label for="allergies_note">Allergies</label><textarea id="allergies_note"></textarea></div>
                     </div>
-                </div>
-
-                <div
-                    style="padding:12px; background:var(--bg); border:1px solid var(--line); border-radius:8px; margin-bottom:12px;">
-                    <div class="devices-subtitle">▶ Past Medical History</div>
-                    <div class="devices-input-group">
-                        <textarea id="pmh_note"></textarea>
+                    <div class="col-6">
+                        <div class="input-box"><label for="pmh_note">Past Medical History</label><textarea id="pmh_note"></textarea></div>
                     </div>
-                </div>
-
-                <div style="padding:12px; background:var(--bg); border:1px solid var(--line); border-radius:8px;">
-                    <div class="devices-subtitle">▶ Other <span id="prev_other_context" class="prev-datum"></span></div>
-                    <div class="devices-input-group">
-                        <textarea id="context_other_note"></textarea>
+                    <div class="col-6">
+                        <div class="input-box"><label for="context_other_note">Other <span id="prev_other_context" class="prev-datum"></span></label><textarea id="context_other_note"></textarea></div>
                     </div>
                 </div>
             </div>

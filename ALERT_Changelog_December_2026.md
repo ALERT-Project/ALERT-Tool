@@ -30,6 +30,11 @@ reload to pick up A9.5 itself.
 * **Ward and Bed labels match the others** in the row (so do Stepdown Date and Time), and in Quick Review Ward is highlighted along with Initials, URN and Bed.
 * **Every box in the row lines up.** At 75 and over, "Frailty risk identified" now appears in the Age card under the box instead of in its label, where it wrapped and pushed Age out of line.
 
+### 🔧 Lines & Wounds and 🗒️ Patient Background
+
+* **Lines, Drains & Wounds buttons are an even grid**, four to a row (two on a phone), in a fixed order: CVC, PICC, Other CVAD, PIVC; Arterial Line, Pacing Wire, Enteral Tube, IDC; Drain, Wound, Tracheostomy, Other Device. They read "+ CVC" rather than "+ Add CVC". Quick Review still shows the five common ones and More.
+* **Patient Background looks like A-E:** the same cards and teal labels, two to a row (Goals of Care beside Allergies, Past Medical History beside Other), in about half the height. The "▶" headings, which looked like they opened something, are gone.
+
 ### 📏 Shorter risk boxes
 
 * **Risk Assessment is about a quarter shorter, and every row is a matching pair.** ADDS now has a row of its own across the top, with the score, Calc, 0-4 and Enter MODS on one line (they wrap on a narrow screen). Below it, in pairs: Respiratory and Swallow; Neurological and Renal; Electrolyte and Infection; HAC and After-hours; Immobility and Frailty; and Vasoactive with Comorbidities. The empty space between each question and its buttons is gone too.
