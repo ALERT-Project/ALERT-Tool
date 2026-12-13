@@ -2132,31 +2132,21 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
 .risk-gates-grid .adds-body { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; }
 .risk-gates-grid .adds-body > .adds-input-row { flex: 0 1 360px; min-width: 220px; }
 .risk-gates-grid .adds-body > .adds-chip-row { flex: 1 1 320px; }
-/* The calculator opens inside that full-width row. Two parameters to a row there, or every
-   field ran the width of the page with its score at the far end; one column again once the
-   screen is too narrow for two. */
-#addsCalculatorContainer .calc-grid { display: grid; grid-template-columns: 1fr; column-gap: 8px; }
-/* Two columns wherever it has the room: the full-width risk row, and Quick Review's floating
-   panel. Not the narrow Quick Review rail, and not a phone. */
-/* Two stacked columns rather than a grid: in a grid each row stretched to its taller box, so
-   SpO2 was padded out to Oxygen's height and Airway to RR's - half of each card empty. Each
-   card is now only as tall as its contents. A-B down the left (Airway, RR, SpO2, Oxygen) and
-   C-D-E down the right (BP, HR, Temp, Consciousness): the break after the fourth card. */
-@media (min-width: 760px) {
-  .risk-gates-grid #addsCalculatorContainer .calc-grid,
-  .qr-expanded #addsCalculatorContainer .calc-grid { display: block; columns: 2; column-gap: 8px; }
-  .risk-gates-grid #addsCalculatorContainer .calc-grid > .calc-box,
-  .qr-expanded #addsCalculatorContainer .calc-grid > .calc-box { break-inside: avoid; }
-  .risk-gates-grid #addsCalculatorContainer .calc-grid > .calc-box:nth-child(4),
-  .qr-expanded #addsCalculatorContainer .calc-grid > .calc-box:nth-child(4) { break-after: column; }
-}
+/* One column, kept to about the width it had when ADDS shared its row: at full width every
+   field ran across the page, and two columns (tried 13 Dec 2026) did not suit. Left-aligned
+   under the score, wherever it opens. */
+#addsCalculatorContainer { max-width: 560px; }
+/* Quick Review's pop-up is already about that width: there it fills the pop-up, rather than
+   leaving a strip of empty panel to its right. */
+.qr-expanded #addsCalculatorContainer { max-width: none; }
+#addsCalculatorContainer .calc-grid { display: grid; grid-template-columns: 1fr; }
+
 /* --- ADDS calculator: its own look, wherever it opens ----------------------------------------
    Its own look, so it reads as a tool laid over the form rather than more of the form: a white
    panel under a teal header that carries the running total, white parameter cards, and controls
    sized to be hit first time on a ward PC or a phone - 38px inputs, 32px chips. The scores are
-   coloured by value. The same in the full-width Risk Assessment row (two columns, see
-   .calc-grid above) and in Quick Review (one column). Overrides the calculator's injected
-   styles (plugins/adds_calc.js), hence the id and !important. */
+   coloured by value. The same in Full Review and in Quick Review. Overrides the calculator's
+   injected styles (plugins/adds_calc.js), hence the id and !important. */
 #addsCalculatorContainer {
   background: var(--card) !important;
   border: 2px solid var(--accent) !important;

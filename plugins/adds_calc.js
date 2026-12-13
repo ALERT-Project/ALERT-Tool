@@ -213,9 +213,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <button type="button" id="btnHideCalcTop" class="adds-calc-close" title="Close calculator">✕ Close</button>
             </div>
             
-            <!-- The parameters, in A-E order. One column wherever the calculator is narrow; in the
-                 full-width Risk Assessment row style.css lays them two to a row (.calc-grid), so
-                 no field stretches across the page away from its own score. -->
+            <!-- The parameters, in A-E order, one column. style.css keeps the calculator to a
+                 fixed width so no field stretches across the page away from its own score. -->
             <div class="calc-grid">
             <!-- Airway is not part of ADDS and scores nothing. It is here so the A line of the
                  DMR note can be filled from the same place as the obs below it. -->
