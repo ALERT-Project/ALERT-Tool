@@ -683,6 +683,12 @@ body.quick-review-active #adds_wrapper.qr-expanded {
   z-index: 300;
   box-shadow: 0 24px 64px rgba(15, 23, 42, 0.3);
 }
+/* The panel is a column capped at 86vh, and .gate-trigger-area's explicit min-height replaces
+   the auto minimum that would stop a flex item shrinking below its contents - so the score row
+   was squeezed and the calculator drew over the foot of the 0-4 / Enter MODS row. Neither part
+   shrinks now; the panel scrolls instead. */
+body.quick-review-active #adds_wrapper.qr-expanded > .gate-trigger-area,
+body.quick-review-active #adds_wrapper.qr-expanded > #addsCalculatorContainer { flex: none; }
 
 /* Lines: only the five common add-buttons until "More" is expanded. */
 body.quick-review-active .device-add-group .btn[data-device-type]:not([data-common]) { display: none; }
@@ -2129,10 +2135,112 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
 /* The calculator opens inside that full-width row. Two parameters to a row there, or every
    field ran the width of the page with its score at the far end; one column again once the
    screen is too narrow for two. */
-.risk-gates-grid #addsCalculatorContainer .calc-grid { display: grid; grid-template-columns: 1fr; column-gap: 8px; }
+#addsCalculatorContainer .calc-grid { display: grid; grid-template-columns: 1fr; column-gap: 8px; }
+/* Two columns wherever it has the room: the full-width risk row, and Quick Review's floating
+   panel. Not the narrow Quick Review rail, and not a phone. */
 @media (min-width: 760px) {
-  .risk-gates-grid #addsCalculatorContainer .calc-grid { grid-template-columns: 1fr 1fr; }
+  .risk-gates-grid #addsCalculatorContainer .calc-grid,
+  .qr-expanded #addsCalculatorContainer .calc-grid { grid-template-columns: 1fr 1fr; }
 }
+/* --- ADDS calculator: its own look, wherever it opens ----------------------------------------
+   Its own look, so it reads as a tool laid over the form rather than more of the form: a white
+   panel under a teal header that carries the running total, white parameter cards, and controls
+   sized to be hit first time on a ward PC or a phone - 38px inputs, 32px chips. The scores are
+   coloured by value. The same in the full-width Risk Assessment row (two columns, see
+   .calc-grid above) and in Quick Review (one column). Overrides the calculator's injected
+   styles (plugins/adds_calc.js), hence the id and !important. */
+#addsCalculatorContainer {
+  background: var(--card) !important;
+  border: 2px solid var(--accent) !important;
+  border-radius: 14px !important;
+  padding: 0 12px 12px !important;
+  box-shadow: 0 10px 28px rgba(15, 118, 110, 0.14) !important;
+  overflow: hidden;
+}
+#addsCalculatorContainer .adds-calc-header {
+  margin: 0 -12px 12px; padding: 10px 14px;
+  background: var(--accent); color: #fff;
+  font-size: var(--fs-base); letter-spacing: 0.4px;
+}
+#addsCalculatorContainer .calc-header-total {
+  margin-left: auto; margin-right: 8px; font-weight: var(--fw-bold); text-transform: none;
+}
+#addsCalculatorContainer #calc_total_header {
+  display: inline-block; min-width: 2.2em; padding: 2px 8px; margin-left: 4px; text-align: center;
+  background: #fff; color: var(--accent); border-radius: 999px;
+}
+#addsCalculatorContainer .adds-calc-header .adds-calc-close {
+  background: transparent; color: #fff; border-color: rgba(255,255,255,0.6);
+}
+#addsCalculatorContainer .adds-calc-header .adds-calc-close:hover { background: rgba(255,255,255,0.15); }
+
+#addsCalculatorContainer .calc-box {
+  background: #fff !important;
+  border: 1px solid #d5dee7 !important;
+  border-left: 4px solid #99d5cf !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  margin-bottom: 8px !important;
+}
+#addsCalculatorContainer .adds-calc-label {
+  color: var(--ink) !important; font-size: var(--fs-xs) !important; letter-spacing: 0.6px !important;
+  margin-bottom: 4px !important;
+}
+
+/* Inputs: tall enough to click without aiming, white so they stand out from the card. */
+#addsCalculatorContainer .adds-calc-input,
+#addsCalculatorContainer .bp-input-unified-container {
+  height: 38px !important;
+  background: #fff !important;
+  border: 1.5px solid #c3ceda !important;
+  border-radius: 8px !important;
+  font-size: var(--fs-base) !important;
+}
+#addsCalculatorContainer .bp-input-unified-field {
+  height: 35px !important; font-size: var(--fs-base) !important; width: 80px !important;
+}
+#addsCalculatorContainer .adds-calc-input:focus,
+#addsCalculatorContainer .bp-input-unified-container:focus-within {
+  border-color: var(--accent) !important; box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15) !important;
+}
+
+/* Chips: real buttons, not tags. */
+#addsCalculatorContainer .quick-chip-group { gap: 6px; margin-top: 6px; }
+#addsCalculatorContainer .quick-calc {
+  height: 32px !important;
+  padding: 0 12px !important;
+  font-size: var(--fs-sm) !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  border: 1.5px solid #c3ceda !important;
+  color: var(--ink) !important;
+}
+#addsCalculatorContainer .quick-calc:hover {
+  border-color: var(--accent) !important;
+  background: color-mix(in srgb, var(--accent) 8%, #fff) !important;
+}
+#addsCalculatorContainer .quick-calc.active {
+  background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important;
+}
+#addsCalculatorContainer #calc_avpu .select-btn {
+  height: 36px !important; padding: 0 16px !important; font-size: var(--fs-sm) !important; border-radius: 8px !important;
+}
+#addsCalculatorContainer .o2-mode-label { font-size: var(--fs-sm) !important; color: var(--ink) !important; gap: 6px !important; }
+#addsCalculatorContainer .o2-mode-label input { width: 16px !important; height: 16px !important; }
+
+/* Scores: a badge per parameter, coloured by value. */
+#addsCalculatorContainer .adds-calc-score-wrapper { width: 52px; }
+#addsCalculatorContainer .adds-calc-score-value {
+  width: 40px; height: 40px; border-radius: 10px; font-size: var(--fs-lg);
+  background: #f1f5f9; color: #94a3b8;
+}
+#addsCalculatorContainer .adds-calc-score-value[data-score="1"] { background: #fef3c7; color: #92400e; }
+#addsCalculatorContainer .adds-calc-score-value[data-score="2"] { background: #fed7aa; color: #9a3412; }
+#addsCalculatorContainer .adds-calc-score-value[data-score="3"] { background: #fecaca; color: #991b1b; }
+#addsCalculatorContainer .adds-calc-score-value[data-score="M"] { background: #dc2626; color: #fff; }
+
+#addsCalculatorContainer .adds-calc-close-bottom { background: var(--bg); }
+
 .risk-gates-grid .adds-body > #mScoreAlert,
 .risk-gates-grid .adds-body > #adds_override_box { flex-basis: 100%; }
 

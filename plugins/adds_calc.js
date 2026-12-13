@@ -209,6 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             <div class="adds-calc-header">
                 <span>ADDS Calculator</span>
+                <span class="calc-header-total">Total <span id="calc_total_header">0</span></span>
                 <button type="button" id="btnHideCalcTop" class="adds-calc-close" title="Close calculator">✕ Close</button>
             </div>
             
@@ -498,9 +499,24 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         const tot = document.getElementById('calc_total_display');
         if (tot) tot.textContent = '0';
+        paintScores();
         const mAlert = document.getElementById('mScoreAlert');
         if (mAlert) mAlert.style.display = 'none';
     });
+
+    // Each score carries its value as data-score, so the stylesheet can colour it: 0 quiet,
+    // 1 amber, 2 orange, 3 red, M solid red. Not the ADDS chart's own colour bands - just
+    // rising intensity, so a high-scoring parameter is seen at a glance. The header repeats
+    // the total so it is in view without scrolling to the foot of the calculator.
+    function paintScores() {
+        ['rr', 'spo2', 'o2', 'sbp', 'hr', 'temp', 'avpu'].forEach(k => {
+            const el = document.getElementById(`score_${k}`);
+            if (el) el.dataset.score = (el.textContent || '').trim();
+        });
+        const tot = document.getElementById('calc_total_display');
+        const head = document.getElementById('calc_total_header');
+        if (tot && head) head.textContent = tot.textContent;
+    }
 
     function parseVal(inputStr, type) {
         if (!inputStr) return NaN;
@@ -660,6 +676,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (rR.m || rSp.m || rBp.m || rHr.m || rAv.m) isM = true;
 
         document.getElementById('calc_total_display').innerText = total + (isM ? ' (M)' : '');
+        paintScores();
 
         // Don't touch the recorded score when the clinician has taken manual control of it
         // (e.g. the consultant modified the observation parameters).
