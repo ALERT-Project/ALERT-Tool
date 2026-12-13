@@ -2268,8 +2268,10 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
 }
 /* A set that sits above its box instead (HR's Reg / Irr over the rhythm detail): hangs onto the
    top-left of the box below it, a little apart from whatever is above. */
-:is(#panel_ae, #section-patient) .quick-select-container:has(+ input) { margin-top: 10px !important; }
-:is(#panel_ae, #section-patient) .quick-select-container + input {
+/* :not([type="hidden"]) - HR's chip set is followed by the rhythm value, now a hidden input, and
+   was being treated as sitting on top of a box: pushed 8px down from the HR box it hangs from. */
+:is(#panel_ae, #section-patient) .quick-select-container:has(+ input:not([type="hidden"])) { margin-top: 10px !important; }
+:is(#panel_ae, #section-patient) .quick-select-container + input:not([type="hidden"]) {
   border-top-left-radius: 0 !important;
   margin-top: -1px !important;
 }
@@ -2290,19 +2292,6 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
 .atoe-adds-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 #panel_ae #atoe_adds { width: 90px; flex: none; background: var(--bg); color: var(--ink); font-weight: var(--fw-semibold); cursor: default; }
 #panel_ae #atoe_adds:focus { box-shadow: none; border-color: var(--line); }
-/* A strip that sits above its box instead (HR's Reg / Irr over the rhythm detail): joined to
-   the top of the box below it, a little apart from whatever is above. */
-:is(#panel_ae, #section-patient) .quick-select-container:has(+ input) {
-  border-top: 1px solid var(--line);
-  border-bottom: 0;
-  border-radius: 12px 12px 0 0;
-  margin-top: 8px !important;
-}
-:is(#panel_ae, #section-patient) .quick-select-container + input {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-  margin-top: 0 !important;
-}
 
 /* --- Unified Risk Gates Grid --- */
 /* Two wide since Swallow made it thirteen boxes: three wide left one alone on the last row,
@@ -2451,6 +2440,8 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
   z-index: 1;
 }
 #addsCalculatorContainer .adds-calc-input:has(+ .quick-chip-group) { border-bottom-left-radius: 0 !important; }
+/* The calculator stacks each card's contents 4px apart; a chip set hangs straight off its box. */
+#addsCalculatorContainer .adds-calc-input + .quick-chip-group { margin-top: -4px !important; }
 #addsCalculatorContainer .quick-calc.chip-r-bl { border-bottom-left-radius: 7px !important; }
 #addsCalculatorContainer .quick-calc.chip-r-br { border-bottom-right-radius: 7px !important; }
 #addsCalculatorContainer .quick-calc.chip-r-tl { border-top-left-radius: 7px !important; }

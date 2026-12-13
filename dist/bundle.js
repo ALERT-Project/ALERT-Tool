@@ -5165,7 +5165,7 @@
       const lastRow = chips.filter((b) => b.offsetTop === tops[tops.length - 1]);
       const prev = strip.previousElementSibling;
       const hangsBelow = !!prev && (prev.matches("input, textarea") || !!prev.querySelector?.("input, textarea"));
-      const sitsAbove = !!strip.nextElementSibling?.matches?.("input");
+      const sitsAbove = !!strip.nextElementSibling?.matches?.('input:not([type="hidden"])');
       if (!sitsAbove) {
         lastRow[0].classList.add("chip-r-bl");
         lastRow[lastRow.length - 1].classList.add("chip-r-br");
