@@ -14,7 +14,7 @@ reload to pick up A9.5 itself.
   * **Not inside another website.**
   * **Content protection on**: the browser is enforcing the tool's security policy.
   * **Up to date**: no newer version has been published.
-* It turns **amber**: **↻** when a newer version is out, **!** when a check fails (the panel says which). It is not a guarantee against every threat, and it says so.
+* It turns **amber** and reads **↻ Update available, reload between patients** when a newer version is out, or shows **!** when a check fails (the panel says which).
 * **"A new version of the ALERT tool is available"**: when a release goes out, an open tab says so within about 10 minutes (sooner when you switch back to it). Reload when you're between patients. The notice sits below anything about the patient.
 * To do this, the tool reads one small file (`version.json`) from its own address. It sends nothing, and the browser blocks any connection to anywhere else. The Data Handling Statement is updated to say so.
 * Each release now gives its files new addresses, so a browser can't mix old and new files in the minutes after a release.

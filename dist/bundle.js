@@ -3231,7 +3231,7 @@
     const pilot = /alert-tool-testing/i.test(window.location.pathname) ? " pilot" : "";
     let mark, words;
     if (state.update === "available") {
-      mark = "\u21BB";
+      mark = null;
       words = "A newer version is available - tap for details";
     } else if (problem) {
       mark = "!";
@@ -3243,7 +3243,17 @@
       mark = "\u2026";
       words = "Checking - tap for details";
     }
-    pill.textContent = mark;
+    if (mark) {
+      pill.textContent = mark;
+    } else {
+      const long = document.createElement("span");
+      long.className = "status-words-long";
+      long.textContent = "Update available, reload between patients";
+      const short = document.createElement("span");
+      short.className = "status-words-short";
+      short.textContent = "Update";
+      pill.replaceChildren("\u21BB", long, short);
+    }
     pill.title = words;
     pill.setAttribute("aria-label", `ALERT tool status: ${words}`);
     pill.classList.toggle("status-ok", !problem && list.every((c) => c.ok));
@@ -3279,7 +3289,8 @@
     }
     const foot = document.createElement("p");
     foot.className = "status-foot";
-    foot.textContent = `These checks confirm this is the official, current copy of the tool. They are not a guarantee against every threat. Build ${meta("alert-build") || "unknown"}.`;
+    foot.textContent = "These checks confirm this is the official, current copy of the tool.";
+    panel.title = `Build ${meta("alert-build") || "unknown"}`;
     panel.appendChild(foot);
   }
   function reloadNow() {

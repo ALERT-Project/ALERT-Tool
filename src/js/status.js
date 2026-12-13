@@ -101,12 +101,26 @@ function render() {
     // One symbol in a small box - the header is no place for a version number. The words go
     // to the tooltip and to screen readers, and the version to the top of the panel.
     let mark, words;
-    if (state.update === 'available') { mark = '↻'; words = 'A newer version is available - tap for details'; }
+    // The one state that asks something of the user says so in words, in the header itself:
+    // an icon alone is easy to miss on a tool that stays open all shift.
+    if (state.update === 'available') { mark = null; words = 'A newer version is available - tap for details'; }
     else if (problem) { mark = '!'; words = 'A check needs attention - tap for details'; }
     else if (list.every(c => c.ok)) { mark = '✓'; words = 'Official copy, up to date - tap for details'; }
     else { mark = '…'; words = 'Checking - tap for details'; }
 
-    pill.textContent = mark;
+    if (mark) {
+        pill.textContent = mark;
+    } else {
+        // Full sentence on a wide screen; on a phone the header has no room for it, so just
+        // "Update" - the notice below the header carries the rest.
+        const long = document.createElement('span');
+        long.className = 'status-words-long';
+        long.textContent = 'Update available, reload between patients';
+        const short = document.createElement('span');
+        short.className = 'status-words-short';
+        short.textContent = 'Update';
+        pill.replaceChildren('↻', long, short);   // the gap is CSS: flex drops a bare space
+    }
     pill.title = words;
     pill.setAttribute('aria-label', `ALERT tool status: ${words}`);
     pill.classList.toggle('status-ok', !problem && list.every(c => c.ok));
@@ -145,8 +159,10 @@ function render() {
 
     const foot = document.createElement('p');
     foot.className = 'status-foot';
-    foot.textContent = `These checks confirm this is the official, current copy of the tool. ` +
-        `They are not a guarantee against every threat. Build ${meta('alert-build') || 'unknown'}.`;
+    // Says exactly what the checks cover and no more. The build id is for troubleshooting,
+    // so it sits in the tooltip rather than in front of every clinician.
+    foot.textContent = 'These checks confirm this is the official, current copy of the tool.';
+    panel.title = `Build ${meta('alert-build') || 'unknown'}`;
     panel.appendChild(foot);
 }
 

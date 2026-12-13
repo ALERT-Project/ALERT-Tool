@@ -3749,7 +3749,8 @@ test('status pill: names the version, and says plainly when this is not the offi
     assert.equal(panel.hidden, false);
     assert.match(panel.textContent, /ALERT Tool A9\.5/, 'the version is in the panel');
     assert.match(panel.textContent, /Not the official address/);
-    assert.match(panel.textContent, /not a guarantee against every threat/);
+    assert.match(panel.textContent, /official, current copy of the tool\.$/);
+    assert.ok(!/threat|guarantee|Build /.test(panel.textContent), 'no alarming small print');
     assert.ok(!/secure/i.test(pill.textContent + pill.title + pill.getAttribute('aria-label')), 'never claims to be secure');
     close();
 });
@@ -3770,7 +3771,7 @@ test('status pill: on the official address, a newer build raises the update noti
     assert.match(requests[0].url, /^version\.json\?nc=\d+$/);
     assert.equal(requests[0].opts.credentials, 'omit');
     assert.notEqual(mine, 'newer-build');
-    assert.equal(document.getElementById('statusPill').textContent, '↻');
+    assert.equal(document.querySelector('#statusPill .status-words-long').textContent, 'Update available, reload between patients');
     assert.match(document.getElementById('statusPill').title, /newer version/);
     assert.match(document.getElementById('noticeRegion').textContent, /new version of the ALERT tool/);
     assert.ok(document.getElementById('statusReloadBtn'));
@@ -3789,6 +3790,6 @@ test('status pill: on the official address with the same build, it shows a quiet
     assert.match(panel, /Official address/);
     assert.match(panel, /Not inside another website/);
     assert.match(panel, /Up to date/);
-    assert.notEqual(document.getElementById('statusPill').textContent, '↻');
+    assert.ok(!/Update available/.test(document.getElementById('statusPill').textContent));
     close();
 });
