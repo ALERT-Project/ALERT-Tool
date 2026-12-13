@@ -22,7 +22,7 @@
          along with version.json; the status pill compares the two to tell an open tab that a
          newer version has been published. Edit alert-version by hand at a release. -->
     <meta name="alert-version" content="A9.5">
-    <meta name="alert-build" content="1a01be468718">
+    <meta name="alert-build" content="3e568a99c5e8">
     <title>ALERT Nursing Risk Assessment Tool</title>
 
     <!-- The live tool and the pilot page are the same origin and are served the same bytes
@@ -41,7 +41,7 @@
          bar, which would put the clock on top of the sidebar. -->
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-    <link rel="stylesheet" href="src/css/style.css?v=3864f2e883">
+    <link rel="stylesheet" href="src/css/style.css?v=056e733481">
     <script src="plugins/early.js?v=b95864b994"></script>
 </head>
 
@@ -467,7 +467,10 @@
                             <div id="mScoreAlert"
                                 style="display:none; margin-bottom:8px; color:white; background:var(--red); padding:8px; border-radius:6px; font-weight:var(--fw-semibold); text-align:center; font-size:var(--fs-sm);">
                                 MET CALL CRITERIA</div>
-                            <div class="quick-select-container" style="gap:2px; margin-bottom:8px;">
+                            <!-- Chips and Enter MODS share a row, so the box is a line shorter. On a narrow
+                                 screen the row wraps and the button drops underneath, as before. -->
+                            <div class="adds-chip-row">
+                            <div class="quick-select-container" style="gap:2px;">
                                 <button type="button" class="btn small quick-select" data-target="adds" data-value="0"
                                     style="font-size:var(--fs-hint);">0</button>
                                 <button type="button" class="btn small quick-select" data-target="adds" data-value="1"
@@ -486,6 +489,7 @@
                                 <button type="button" id="btnAddsOverride" class="btn small adds-lock-btn"
                                     aria-pressed="false">Enter MODS</button>
                                 <span id="adds_calc_hint" class="adds-calc-hint"></span>
+                            </div>
                             </div>
                             <div id="adds_override_box" style="display:none;">
                                 <input type="hidden" id="addsManual" value="false">

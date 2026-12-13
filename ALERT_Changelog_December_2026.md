@@ -27,6 +27,7 @@ reload to pick up A9.5 itself.
 ### 📏 Shorter risk boxes
 
 * The Risk Assessment boxes no longer have empty space between the question and its buttons, so that section of the page is about 15% shorter.
+* **Enter MODS** now sits beside the ADDS 0-4 buttons instead of on its own line (it still drops underneath on a narrow screen).
 
 ### 🥄 Swallow has its own box
 

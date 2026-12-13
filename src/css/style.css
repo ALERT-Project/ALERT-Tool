@@ -733,7 +733,10 @@ body.quick-review-active .device-add-group { margin-bottom: 0; }
 .btn.cf-chip:hover { background: var(--bg); border-color: var(--accent); color: var(--accent); }
 
 /* ADDS manual-override control */
-.adds-lock-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.adds-chip-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.adds-chip-row > .quick-select-container { margin: 0; flex: none; }
+/* Takes the rest of the row beside the chips; below ~140px of room it wraps underneath. */
+.adds-lock-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0; flex: 1 1 140px; }
 .adds-lock-btn {
   flex: 1 1 auto;
   font-size: var(--fs-xs);
