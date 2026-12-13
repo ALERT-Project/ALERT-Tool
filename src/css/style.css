@@ -2254,15 +2254,17 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
 }
 /* The box loses only its bottom-left corner, where the chips hang from it - whether they follow
    the box itself, or a row holding it (RR and HR with their trend arrows, UOP with its target). */
+/* !important: Patient Details sets its own corner radius on dates and times later in the file,
+   at the same specificity, and left the Stepdown Date box curved above its Today chip. */
 :is(#panel_ae, #section-patient) :is(input, textarea):has(+ .quick-select-container),
 :is(#panel_ae, #section-patient) div:has(+ .quick-select-container) :is(input, textarea) {
-  border-bottom-left-radius: 0;
+  border-bottom-left-radius: 0 !important;
 }
 /* A set that sits above its box instead (HR's Reg / Irr over the rhythm detail): hangs onto the
    top-left of the box below it, a little apart from whatever is above. */
 :is(#panel_ae, #section-patient) .quick-select-container:has(+ input) { margin-top: 10px !important; }
 :is(#panel_ae, #section-patient) .quick-select-container + input {
-  border-top-left-radius: 0;
+  border-top-left-radius: 0 !important;
   margin-top: -1px !important;
 }
 /* RR, HR and NIBP: the trend arrows sit up on the label line, at its right-hand end, so the
