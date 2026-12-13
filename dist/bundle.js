@@ -3229,26 +3229,42 @@
     const problem = list.some((c) => !c.ok && !c.pending);
     const version = meta("alert-version") || "ALERT";
     const pilot = /alert-tool-testing/i.test(window.location.pathname) ? " pilot" : "";
-    let label;
-    if (state.update === "available") label = `${version}${pilot} - update available`;
-    else if (problem) label = `${version}${pilot} - check`;
-    else if (list.every((c) => c.ok)) label = `${version}${pilot} \u2713`;
-    else label = `${version}${pilot}`;
-    pill.textContent = label;
+    let mark, words;
+    if (state.update === "available") {
+      mark = "\u21BB";
+      words = "A newer version is available - tap for details";
+    } else if (problem) {
+      mark = "!";
+      words = "A check needs attention - tap for details";
+    } else if (list.every((c) => c.ok)) {
+      mark = "\u2713";
+      words = "Official copy, up to date - tap for details";
+    } else {
+      mark = "\u2026";
+      words = "Checking - tap for details";
+    }
+    pill.textContent = mark;
+    pill.title = words;
+    pill.setAttribute("aria-label", `ALERT tool status: ${words}`);
     pill.classList.toggle("status-ok", !problem && list.every((c) => c.ok));
     pill.classList.toggle("status-warn", problem);
+    pill.classList.toggle("status-update", state.update === "available");
     panel.replaceChildren();
+    const head = document.createElement("div");
+    head.className = "status-head";
+    head.textContent = `ALERT Tool ${version}${pilot}`;
+    panel.appendChild(head);
     const ul = document.createElement("ul");
     ul.className = "status-checks";
     list.forEach((c) => {
       const li = document.createElement("li");
       li.className = c.ok ? "ok" : c.pending ? "pending" : "warn";
-      const mark = document.createElement("span");
-      mark.className = "status-mark";
-      mark.textContent = c.ok ? "\u2713" : c.pending ? "\u2026" : "\u26A0";
+      const mark2 = document.createElement("span");
+      mark2.className = "status-mark";
+      mark2.textContent = c.ok ? "\u2713" : c.pending ? "\u2026" : "\u26A0";
       const text = document.createElement("span");
       text.textContent = c.ok ? c.yes : c.no;
-      li.append(mark, text);
+      li.append(mark2, text);
       ul.appendChild(li);
     });
     panel.appendChild(ul);

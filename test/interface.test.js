@@ -3741,14 +3741,16 @@ test('every script and stylesheet link carries the fingerprint of the file it po
 test('status pill: names the version, and says plainly when this is not the official copy', async () => {
     const { window, document, close } = await loadTool();   // http://localhost/ - not official
     const pill = document.getElementById('statusPill');
-    assert.match(pill.textContent, /^A9\.5/);
+    assert.equal(pill.textContent, '!');
     assert.ok(pill.classList.contains('status-warn'));
+    assert.match(pill.getAttribute('aria-label'), /needs attention/);
     click(window, pill);
     const panel = document.getElementById('statusPanel');
     assert.equal(panel.hidden, false);
+    assert.match(panel.textContent, /ALERT Tool A9\.5/, 'the version is in the panel');
     assert.match(panel.textContent, /Not the official address/);
     assert.match(panel.textContent, /not a guarantee against every threat/);
-    assert.ok(!/secure/i.test(pill.textContent), 'never claims to be secure');
+    assert.ok(!/secure/i.test(pill.textContent + pill.title + pill.getAttribute('aria-label')), 'never claims to be secure');
     close();
 });
 
@@ -3768,7 +3770,8 @@ test('status pill: on the official address, a newer build raises the update noti
     assert.match(requests[0].url, /^version\.json\?nc=\d+$/);
     assert.equal(requests[0].opts.credentials, 'omit');
     assert.notEqual(mine, 'newer-build');
-    assert.match(document.getElementById('statusPill').textContent, /update available/);
+    assert.equal(document.getElementById('statusPill').textContent, '↻');
+    assert.match(document.getElementById('statusPill').title, /newer version/);
     assert.match(document.getElementById('noticeRegion').textContent, /new version of the ALERT tool/);
     assert.ok(document.getElementById('statusReloadBtn'));
     close();
@@ -3786,6 +3789,6 @@ test('status pill: on the official address with the same build, it shows a quiet
     assert.match(panel, /Official address/);
     assert.match(panel, /Not inside another website/);
     assert.match(panel, /Up to date/);
-    assert.ok(!/update available/.test(document.getElementById('statusPill').textContent));
+    assert.notEqual(document.getElementById('statusPill').textContent, '↻');
     close();
 });

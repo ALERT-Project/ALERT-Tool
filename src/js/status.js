@@ -98,17 +98,26 @@ function render() {
     const version = meta('alert-version') || 'ALERT';
     const pilot = /alert-tool-testing/i.test(window.location.pathname) ? ' pilot' : '';
 
-    let label;
-    if (state.update === 'available') label = `${version}${pilot} - update available`;
-    else if (problem) label = `${version}${pilot} - check`;
-    else if (list.every(c => c.ok)) label = `${version}${pilot} ✓`;
-    else label = `${version}${pilot}`;
+    // One symbol in a small box - the header is no place for a version number. The words go
+    // to the tooltip and to screen readers, and the version to the top of the panel.
+    let mark, words;
+    if (state.update === 'available') { mark = '↻'; words = 'A newer version is available - tap for details'; }
+    else if (problem) { mark = '!'; words = 'A check needs attention - tap for details'; }
+    else if (list.every(c => c.ok)) { mark = '✓'; words = 'Official copy, up to date - tap for details'; }
+    else { mark = '…'; words = 'Checking - tap for details'; }
 
-    pill.textContent = label;
+    pill.textContent = mark;
+    pill.title = words;
+    pill.setAttribute('aria-label', `ALERT tool status: ${words}`);
     pill.classList.toggle('status-ok', !problem && list.every(c => c.ok));
     pill.classList.toggle('status-warn', problem);
+    pill.classList.toggle('status-update', state.update === 'available');
 
     panel.replaceChildren();
+    const head = document.createElement('div');
+    head.className = 'status-head';
+    head.textContent = `ALERT Tool ${version}${pilot}`;
+    panel.appendChild(head);
     const ul = document.createElement('ul');
     ul.className = 'status-checks';
     list.forEach(c => {
