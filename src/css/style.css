@@ -701,8 +701,11 @@ body.quick-review-active #adds_wrapper.qr-expanded > #addsCalculatorContainer { 
   gap: 8px;
 }
 .device-add-group > .btn { width: 100%; justify-content: center; margin: 0; }
+/* Quick Review's tile is narrow: three across, or the longer names wrap to two lines. */
+body.quick-review-active .device-add-group { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 600px) {
-  .device-add-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .device-add-group,
+  body.quick-review-active .device-add-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Lines: only the five common add-buttons until "More" is expanded. */
@@ -2108,6 +2111,58 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
 .ae-section-card textarea {
     font-size: var(--fs-sm);
 }
+
+/* --- A-E: one level of boxes, not two ------------------------------------------------------
+   Each letter is a card; the fields inside it are not cards of their own any more. Boxes
+   inside boxes, plus a rule between every letter on top of the cards, made the section read as
+   a stack of nested forms. The section cards are unchanged; the patient-factor cards below them
+   (Diet, Bowels...) keep their own boxes because they are not inside a section card. */
+#panel_ae .ae-section-card .input-box {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0 !important;
+    border-radius: 0;
+}
+#panel_ae .ae-section-card { background: #fff !important; padding: 14px 16px; }
+#panel_ae .ae-section-card .grid { row-gap: 16px; }
+#panel_ae > .grid > .col-12 { border-top: 0 !important; padding-top: 0 !important; }
+.ae-comment-toggle { margin-top: 10px; }
+/* The letter headings - "A: Airway", "B: Breathing" - set apart from the teal field labels
+   beneath them: blue (the palette's own), a step larger, with a pale blue hairline under, so each card reads as a section
+   and the eye can find C or E down a long page. */
+#panel_ae label.ae-section-heading {
+    color: var(--blue-hint);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #dbeafe;
+}
+
+/* A-E quick-pick chips: real buttons, sized and styled like the ADDS calculator's, so they are
+   easy to hit and look the same everywhere. Overrides the inline font sizes on some chips. */
+#panel_ae .btn.quick-select {
+    min-height: 27px;
+    height: 27px;
+    padding: 0 10px;
+    font-size: var(--fs-xs) !important;
+    font-weight: var(--fw-medium);
+    border-radius: 7px;
+    background: #fff;
+    border: 1px solid #c8d3de;
+    color: #334155;
+}
+#panel_ae .btn.quick-select:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 7%, #fff);
+    color: var(--ink);
+}
+#panel_ae .btn.quick-select.active {
+    background: var(--accent); border-color: var(--accent); color: #fff; font-weight: var(--fw-semibold);
+}
+#panel_ae .quick-select-container { gap: 5px; }
 
 /* --- Unified Risk Gates Grid --- */
 /* Two wide since Swallow made it thirteen boxes: three wide left one alone on the last row,

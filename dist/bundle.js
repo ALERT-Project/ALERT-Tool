@@ -2179,6 +2179,7 @@
     refreshAddsOverrideUI();
     updateAgeMitigationUI();
     updateLosMitigationUI();
+    window.refreshDetailToggleState?.();
     computeAll();
     showToast("Data cleared", 2e3);
   }
@@ -4152,6 +4153,7 @@
         setDetailToggleState(targetEl, hasVal);
       });
     }
+    window.refreshDetailToggleState = refreshDetailToggleState;
     document.querySelectorAll(".detail-toggle").forEach((btn) => {
       btn.addEventListener("click", () => {
         const targetEl = $(btn.dataset.target);

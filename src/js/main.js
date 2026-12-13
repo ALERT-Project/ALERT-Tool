@@ -506,6 +506,10 @@ function initialize() {
         });
     }
 
+    // Clear Data / Next Patient empties the fields; this closes the boxes they were in, so the
+    // next patient does not start with empty "details" boxes left open from the last one.
+    window.refreshDetailToggleState = refreshDetailToggleState;
+
     document.querySelectorAll('.detail-toggle').forEach(btn => {
         btn.addEventListener('click', () => {
             const targetEl = $(btn.dataset.target);

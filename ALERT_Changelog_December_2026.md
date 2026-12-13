@@ -30,9 +30,17 @@ reload to pick up A9.5 itself.
 * **Ward and Bed labels match the others** in the row (so do Stepdown Date and Time), and in Quick Review Ward is highlighted along with Initials, URN and Bed.
 * **Every box in the row lines up.** At 75 and over, "Frailty risk identified" now appears in the Age card under the box instead of in its label, where it wrapped and pushed Age out of line.
 
+### 📋 A-E Assessment
+
+* **One level of boxes.** Each letter is still a card, but the fields inside it are no longer boxes of their own, and the lines between the letters are gone. The section is about a sixth shorter.
+* **Comments open on demand:** each letter has an "Add details" button, as the risk boxes do, instead of an empty comments box. One already written stays open.
+* **The quick-pick chips are proper buttons**, the same size and style as the ADDS calculator's, so they're easier to hit.
+* **The letter headings are blue** with a line under them, so A, B, C, D and E stand out from the field labels.
+* Clear Data / Next Patient now closes any "Add details" box it empties.
+
 ### 🔧 Lines & Wounds and 🗒️ Patient Background
 
-* **Lines, Drains & Wounds buttons are an even grid**, four to a row (two on a phone), in a fixed order: CVC, PICC, Other CVAD, PIVC; Arterial Line, Pacing Wire, Enteral Tube, IDC; Drain, Wound, Tracheostomy, Other Device. They read "+ CVC" rather than "+ Add CVC". Quick Review still shows the five common ones and More.
+* **Lines, Drains & Wounds buttons are an even grid**, four to a row (two on a phone), in a fixed order: CVC, PICC, Other CVAD, PIVC; Arterial Line, Pacing Wire, Enteral Tube, IDC; Drain, Wound, Trache, Other Device. They read "+ CVC" rather than "+ Add CVC", and Tracheostomy is "+ Trache". Quick Review shows the five common ones and More, three to a row so every name fits.
 * **PICS, Poor sleep and Psychological concerns** are now ordinary cards alongside Diet, Bowels and the rest, rather than in a separate box with its own heading.
 * **Patient Background looks like A-E:** the same cards and teal labels, two to a row (Goals of Care beside Allergies, Past Medical History beside Other), in about half the height. The "▶" headings, which looked like they opened something, are gone.
 

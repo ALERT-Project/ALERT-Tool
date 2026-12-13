@@ -733,6 +733,8 @@ export function clearData() {
     // reason still in them.
     updateAgeMitigationUI();
     updateLosMitigationUI();
+    // Every "Add details" box closes again now its text is gone.
+    window.refreshDetailToggleState?.();
 
     computeAll();
     showToast("Data cleared", 2000);
