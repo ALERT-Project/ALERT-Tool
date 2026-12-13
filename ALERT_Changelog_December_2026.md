@@ -51,6 +51,10 @@ reload to pick up A9.5 itself.
 * **The Risk Assessment boxes are now two wide** instead of three, so each box and its drawer has more room.
 * A swallow concern in the last note comes back on the Swallow box, carried forward like the other concerns. The last reviewer's actions are not carried.
 
+### 🫁 Tracheostomy fix
+
+* **Adding a tracheostomy no longer makes three of them.** One press of "+ Tracheostomy" (or choosing Trache / Lary in the oxygen box) used to add three device rows, two with "Tracheostomy" typed in as the detail, so the note said it five times. It now adds one row, and the detail box holds only "New" for a new tracheostomy, or whatever you type.
+
 ### 🫁 Trache / Lary: what's attached
 
 * **New row under Trache / Lary: HF Trache Connector / Swedish Nose / Other.** Shown for laryngectomies too.

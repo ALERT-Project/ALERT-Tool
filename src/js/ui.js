@@ -347,17 +347,6 @@ export function createDeviceEntry(type, val = '', insertionDate = '') {
     // Device rows are built after load, so they miss the pass initialize() makes.
     disableAutofill(div);
 
-    if (type === 'Tracheostomy') {
-        const tracheBtn = document.querySelector('#oxMod .select-btn[data-value="Trache"]');
-        if (tracheBtn && !tracheBtn.classList.contains('active')) {
-            tracheBtn.click();
-        }
-        const tracheTypeBtn = document.querySelector('#tracheType .select-btn[data-value="Tracheostomy"]');
-        if (tracheTypeBtn && !tracheTypeBtn.classList.contains('active')) {
-            tracheTypeBtn.click();
-        }
-    }
-
     div.querySelector('.remove-entry').addEventListener('click', () => {
         const textarea = div.querySelector('.device-textarea');
         div.remove();
@@ -454,6 +443,20 @@ export function createDeviceEntry(type, val = '', insertionDate = '') {
         });
     }
     c.appendChild(div);
+
+    // Only now, with the row on the page, set Trache / Lary to match. Those clicks run the sync
+    // in main.js, which adds a Tracheostomy row if it cannot find one - and done before the
+    // append, it never found this one, so one press of "+ Tracheostomy" made three rows.
+    if (type === 'Tracheostomy') {
+        const tracheBtn = document.querySelector('#oxMod .select-btn[data-value="Trache"]');
+        if (tracheBtn && !tracheBtn.classList.contains('active')) {
+            tracheBtn.click();
+        }
+        const tracheTypeBtn = document.querySelector('#tracheType .select-btn[data-value="Tracheostomy"]');
+        if (tracheTypeBtn && !tracheTypeBtn.classList.contains('active')) {
+            tracheTypeBtn.click();
+        }
+    }
 }
 
 export function toggleOxyFields() {

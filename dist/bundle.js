@@ -1810,16 +1810,6 @@
     html += `</div>`;
     div.innerHTML = html;
     disableAutofill(div);
-    if (type === "Tracheostomy") {
-      const tracheBtn = document.querySelector('#oxMod .select-btn[data-value="Trache"]');
-      if (tracheBtn && !tracheBtn.classList.contains("active")) {
-        tracheBtn.click();
-      }
-      const tracheTypeBtn = document.querySelector('#tracheType .select-btn[data-value="Tracheostomy"]');
-      if (tracheTypeBtn && !tracheTypeBtn.classList.contains("active")) {
-        tracheTypeBtn.click();
-      }
-    }
     div.querySelector(".remove-entry").addEventListener("click", () => {
       const textarea2 = div.querySelector(".device-textarea");
       div.remove();
@@ -1923,6 +1913,16 @@
       });
     }
     c.appendChild(div);
+    if (type === "Tracheostomy") {
+      const tracheBtn = document.querySelector('#oxMod .select-btn[data-value="Trache"]');
+      if (tracheBtn && !tracheBtn.classList.contains("active")) {
+        tracheBtn.click();
+      }
+      const tracheTypeBtn = document.querySelector('#tracheType .select-btn[data-value="Tracheostomy"]');
+      if (tracheTypeBtn && !tracheTypeBtn.classList.contains("active")) {
+        tracheTypeBtn.click();
+      }
+    }
   }
   function toggleOxyFields() {
     const mod = $("oxMod")?.querySelector(".select-btn.active")?.dataset.value || "RA";
@@ -4678,13 +4678,15 @@
                   const tracheEntry = container.querySelector('.device-entry[data-type="Tracheostomy"]');
                   if (tracheEntry) tracheEntry.remove();
                 } else {
+                  const trDetails = status === "New" ? "New" : "";
+                  const AUTO = ["", "new", "tracheostomy", "tracheostomy (new)"];
                   const existingTrache = container.querySelector('.device-entry[data-type="Tracheostomy"]');
                   if (!existingTrache) {
-                    createDeviceEntry("Tracheostomy", details);
+                    createDeviceEntry("Tracheostomy", trDetails);
                   } else {
                     const area = existingTrache.querySelector(".device-textarea");
-                    if (area && !area.value.includes("-")) {
-                      area.value = details;
+                    if (area && AUTO.includes(area.value.trim().toLowerCase())) {
+                      area.value = trDetails;
                     }
                   }
                   const existingLary = Array.from(container.querySelectorAll('.device-entry[data-type="Other Device"]')).find((el) => el.querySelector(".device-textarea")?.value.toLowerCase().includes("lary"));

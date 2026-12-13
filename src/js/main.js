@@ -1078,13 +1078,20 @@ function initialize() {
                                 const tracheEntry = container.querySelector('.device-entry[data-type="Tracheostomy"]');
                                 if (tracheEntry) tracheEntry.remove();
                             } else {
+                                // A Tracheostomy row already says "Tracheostomy", so its details
+                                // carry only what the type does not: "New", or nothing. Writing the
+                                // type in as well printed "- Tracheostomy - Tracheostomy" in the note.
+                                // Only text this sync wrote itself is replaced; anything the
+                                // clinician typed ("size 8, cuffed") is left alone.
+                                const trDetails = status === 'New' ? 'New' : '';
+                                const AUTO = ['', 'new', 'tracheostomy', 'tracheostomy (new)'];
                                 const existingTrache = container.querySelector('.device-entry[data-type="Tracheostomy"]');
                                 if (!existingTrache) {
-                                    createDeviceEntry('Tracheostomy', details);
+                                    createDeviceEntry('Tracheostomy', trDetails);
                                 } else {
                                     const area = existingTrache.querySelector('.device-textarea');
-                                    if (area && !area.value.includes('-')) {
-                                        area.value = details;
+                                    if (area && AUTO.includes(area.value.trim().toLowerCase())) {
+                                        area.value = trDetails;
                                     }
                                 }
                                 const existingLary = Array.from(container.querySelectorAll('.device-entry[data-type="Other Device"]'))

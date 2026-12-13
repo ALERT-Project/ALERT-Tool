@@ -822,19 +822,20 @@ test('a carried line nobody has looked at raises one quiet nudge', async () => {
     close();
 });
 
-test('Psychosocial is formatted like the A-E sections it sits among', async () => {
+test('PICS, sleep and psych concerns are ordinary patient-factor cards, not a nested section', async () => {
     const { window, document, close } = await loadTool();
-    // It used to wear a bordered box of its own with a larger accent heading - the only
-    // section in the panel not built like the others, which made it read as bolted on.
+    // They were boxed under a "Psychosocial & Recovery" heading inside the panel - the only part
+    // two levels deep. Casey (13 Dec 2026): flatten them, no heading.
     const headings = [...document.querySelectorAll('.ae-section-heading')].map(h => h.textContent.trim());
-    assert.deepEqual(headings, ['A: Airway', 'B: Breathing', 'C: Circulation', 'D: Disability',
-        'E: Exposure', 'Psychosocial & Recovery'], 'one heading style for all six');
+    assert.deepEqual(headings, ['A: Airway', 'B: Breathing', 'C: Circulation', 'D: Disability', 'E: Exposure']);
+    // Same grid, same level as Nutrition.
+    const gridOf = id => document.getElementById(id).closest('.col-6').parentElement;
+    for (const id of ['seg_pics', 'seg_sleep_quality', 'seg_neuro_psych']) {
+        assert.equal(gridOf(id), gridOf('seg_nutrition_adequate'), `${id} sits beside the other patient factors`);
+        assert.equal(document.getElementById(id).closest('.ae-section-card'), null, `${id} is not boxed`);
+    }
 
-    const psych = [...document.querySelectorAll('.ae-section-heading')]
-        .find(h => /Psychosocial/.test(h.textContent));
-    assert.ok(psych.closest('.ae-section-card'), 'in the same card the others use');
-
-    // The controls inside it are untouched.
+    // The controls inside are untouched.
     click(window, '#seg_pics .seg-btn[data-value="positive"]');
     await tick(window);
     assert.equal(document.querySelector('#seg_pics .seg-btn.active').dataset.value, 'positive');
@@ -3860,5 +3861,56 @@ test('ICU LOS already on the form is not asked about', async () => {
     click(window, '#btn_generate_summary');
     assert.notEqual(document.getElementById('reviewMethodPrompt').style.display, 'flex');
     assert.match(document.getElementById('summary').value, /ICU LOS: 3 days/);
+    close();
+});
+
+
+// --- Tracheostomy: one row, said once ------------------------------------------------------
+// One press of "+ Tracheostomy" made three device rows, two of them with "Tracheostomy" typed
+// in as the detail, so the note said it five times. The row was built before it was on the
+// page, and the Trache / Lary sync it set off could not find it and made another.
+const deviceRows = (document) => [...document.querySelectorAll('#devices-container .device-entry')]
+    .map(e => [e.dataset.type, e.querySelector('.device-textarea')?.value || '']);
+
+test('"+ Tracheostomy" adds one row, and the note names it once as a device', async () => {
+    const { window, document, close } = await loadTool();
+    click(window, '[data-device-type="Tracheostomy"]');
+    await tick(window, 500);
+    assert.deepEqual(deviceRows(document), [['Tracheostomy', '']]);
+    assert.ok(document.querySelector('#oxMod .select-btn[data-value="Trache"]').classList.contains('active'));
+    generateNote(window);
+    await tick(window);
+    const note = document.getElementById('summary').value;
+    assert.equal((note.match(/^- Tracheostomy$/gm) || []).length, 1, note);
+    assert.ok(!/Tracheostomy - Tracheostomy/.test(note), note);
+    close();
+});
+
+test('Trache / Lary in the oxygen box adds one row; New writes "New", typed details survive', async () => {
+    const { window, document, close } = await loadTool();
+    click(window, '#oxMod .select-btn[data-value="Trache"]');
+    click(window, '#tracheType .select-btn[data-value="Tracheostomy"]');
+    await tick(window, 400);
+    assert.deepEqual(deviceRows(document), [['Tracheostomy', '']]);
+
+    click(window, '#tracheStatus .select-btn[data-value="New"]');
+    await tick(window, 300);
+    assert.deepEqual(deviceRows(document), [['Tracheostomy', 'New']]);
+
+    // A detail the clinician typed is theirs: changing the status does not overwrite it.
+    const area = document.querySelector('#devices-container .device-textarea');
+    area.value = 'size 8, cuffed';
+    area.dispatchEvent(new window.Event('input', { bubbles: true }));
+    click(window, '#tracheStatus .select-btn[data-value="Stable"]');
+    await tick(window, 300);
+    assert.deepEqual(deviceRows(document), [['Tracheostomy', 'size 8, cuffed']]);
+
+    // Laryngectomy swaps the row for one of its own, once.
+    click(window, '#tracheType .select-btn[data-value="Laryngectomy"]');
+    await tick(window, 300);
+    const rows = deviceRows(document);
+    assert.equal(rows.length, 1, JSON.stringify(rows));
+    assert.equal(rows[0][0], 'Other Device');
+    assert.match(rows[0][1], /Laryngectomy/);
     close();
 });
