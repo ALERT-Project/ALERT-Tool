@@ -1,7 +1,10 @@
 # ALERT Nursing Risk Assessment Tool — Data Handling Statement
 
-**Version:** 1.0
-**Date:** 1 August 2026
+**Version:** 1.1
+**Date:** 13 December 2026 (version 1.0: 1 August 2026)
+**Changes in 1.1:** §5 and §6 describe the version check added in A9.5. §7 now states how the
+tool is actually hosted (1.0 said the repository was private and distribution internal, which
+was not the case) and adds the security controls from the December 2026 audit.
 **Author / developer:** Casey Bond, ALERT Clinical Nurse Specialist
 **Prepared for:** ICT / Clinical Governance review
 **Clinical owner:** *to be nominated by the service — see §0*
@@ -188,7 +191,11 @@ This check is run before each release.
 | Clinical data visible on an unattended shared workstation | Workstation locking, per existing local policy and the same expectation that applies to the DMR, iCM and every other clinical system on the same screen. An idle screen overlay was trialled and removed: reviews are routinely started, paused to see the patient, and finished on return, and an overlay interrupting that workflow displaced a control staff are already required to apply |
 | Browser remembering entered values and offering them to the next user | `autocomplete="off"` on all patient data fields |
 | Work in progress lost if tab closed | Accepted. Session-only retention is a deliberate design choice — see §8 |
-| Tool loaded from an external host | Distribution moved to an internal location; repository private and used for source control only |
+| Tool served from public hosting, with public source | **This is how the tool is hosted.** It is served by GitHub Pages from a public repository (`alert-project.github.io/ALERT-Tool`), with a manually uploaded mirror on Cloudflare Pages (`alert-tool.pages.dev`) as a fallback. Neither host receives or stores any clinical data: the page is a static file, and everything entered stays in the browser tab (§4, §5). The source being public means anyone can read the code, as they can for any web page. HTTPS is enforced on both hosts. Moving distribution to an organisation-controlled location would remove the reliance on GitHub and Cloudflare; that is open for ICT to advise on |
+| A compromised publishing account used to change the tool for every user | One account can publish. It and the organisation require two-factor authentication (passkeys and an authenticator app; SMS disabled); `main` cannot be force-pushed or deleted; GitHub secret scanning and push protection are on. The Cloudflare account also has two-factor authentication. Each release is listed in the changelog |
+| Code hidden in a pasted DMR note, or typed into a field, running inside the tool | Found and fixed in the December 2026 audit (a crafted note could run script on import). All note and clinician text is escaped before display; a Content-Security-Policy lets the browser run only the tool's own script files and connect only to the tool's own address (§5); automated tests fail the build if unescaped text is written into the page or if markup typed into any field is rendered |
+| The tool embedded in another website to trick a clinician into clicking or pasting | The page refuses to run inside another site's frame |
+| An outdated or copied version in use: a tab left open across a release, a stale mirror, a saved file | From A9.5 an open tab is told within about ten minutes when a newer version is published. A status indicator flags a copy not opened from an official address. "Up to date" is checked against the address the page came from, so a stale mirror still reports itself current: the Cloudflare mirror must be re-uploaded at each release |
 | Review left on the clipboard after the tab is closed, reachable by other applications | Clipboard overwritten when the review is reset for the next patient. Skipped where the clinician copied from the reset dialog itself, so a note is never destroyed between copying and pasting |
 | Paper copy created accidentally | Printing suppressed by stylesheet; the printed page carries a notice instead of the review. Output reaches the DMR by clipboard, so no print path is needed |
 | Full name entering via an imported DMR note | Scraped names reduced to initials before assignment — `maxlength` restricts typing but not values set by script |
