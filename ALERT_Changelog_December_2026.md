@@ -26,8 +26,7 @@ reload to pick up A9.5 itself.
 
 ### 📏 Shorter risk boxes
 
-* The Risk Assessment boxes no longer have empty space between the question and its buttons, and **Infection and Vasoactive now follow Electrolyte**, so boxes of the same size share a row (Immobility now sits beside Frailty). The section is about a fifth shorter.
-* **Enter MODS** now sits beside the ADDS 0-4 buttons instead of on its own line (it still drops underneath on a narrow screen).
+* **Risk Assessment is about a quarter shorter, and every row is a matching pair.** ADDS now has a row of its own across the top, with the score, Calc, 0-4 and Enter MODS on one line (they wrap on a narrow screen). Below it, in pairs: Respiratory and Swallow; Neurological and Renal; Electrolyte and Infection; HAC and After-hours; Immobility and Frailty; and Comorbidities (still bottom left) with Vasoactive. The empty space between each question and its buttons is gone too.
 
 ### 🥄 Swallow has its own box
 

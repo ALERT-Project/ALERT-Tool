@@ -2118,6 +2118,17 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
     box-sizing: border-box;
 }
 
+/* ADDS is a score, not a yes/no question, so it takes a row of its own across both columns
+   and every box below it pairs with one of the same shape. With the width, the score field
+   and the 0-4 / Enter MODS row sit side by side; they wrap onto two lines when there is no
+   room. Scoped to the grid: in Quick Review this box moves to the rail and keeps its stack. */
+.risk-gates-grid #adds_wrapper { grid-column: 1 / -1; }
+.risk-gates-grid .adds-body { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; }
+.risk-gates-grid .adds-body > .adds-input-row { flex: 0 1 360px; min-width: 220px; }
+.risk-gates-grid .adds-body > .adds-chip-row { flex: 1 1 320px; }
+.risk-gates-grid .adds-body > #mScoreAlert,
+.risk-gates-grid .adds-body > #adds_override_box { flex-basis: 100%; }
+
 /* In the risk grid the box is only as tall as its question. The 120px floor above was set when
    the grid was three wide and headings wrapped to two lines; at two wide they fit on one, and
    the floor left a gap between every heading and its buttons - most of each box empty, and the
