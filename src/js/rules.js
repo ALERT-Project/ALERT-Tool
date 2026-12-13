@@ -324,12 +324,10 @@ export function evaluateRisks(s, ctx = {}) {
     if (airway.includes('noisy')) add(amber, 'Noisy breathing', 'airway_noisy', 'amber');
     if (airway.includes('partial')) add(amber, 'Partial airway obstruction', 'airway_partial', 'amber');
 
-    // Irregular on its own says nothing: a ward full of post-cardiac patients is a ward full of
-    // chronic AF, and flagging every one of them is how a flag stops being read. So the tool
-    // asks whether it is new, and only a Yes scores.
-    if (/irregular/i.test(rhythm) && s.c_hr_rhythm_new === true) {
-        add(amber, 'New irregular rhythm', 'c_hr_rhythm_new', 'amber');
-    }
+    // An irregular rhythm does not score on its own: a ward of post-cardiac patients is a ward
+    // of chronic AF. The "New?" follow-up that let a new one score amber was removed on
+    // 13 Dec 2026 (Casey: rarely used, took space) - a new arrhythmia goes in the details, and
+    // the category can be raised by hand. See ALERT_Risk_Rule_Decisions.md.
 
     // Temperature was being judged by two rules with two different thresholds, and neither
     // said so. 38.5 exactly fell through the febrile rule (it tested >) and came out amber via

@@ -44,6 +44,9 @@ reload to pick up A9.5 itself.
 * **Comments open on demand:** each letter has an "Add details" button, as the risk boxes do, instead of an empty comments box. One already written stays open.
 * **Quick-pick chips are joined to the box they fill in:** small touching buttons hanging from the bottom-left of their box, all one width unless a label needs more, with the outer corners rounded to match the box. No chip is left alone on a line: C and E are now two fields across like B and D, Oxygen Device is three by three (prongs, prongs, high flow), and on a phone larger sets go three to a row. "Sleeping at time of review" is shortened to "Asleep" on its button (the note still says it in full). The same applies to the patient factors (Mobility, Diet, Bowels...) and Today / Yesterday under the dates.
 * **RR, HR and NIBP's trend arrows (↑ ↓ →) sit on the label line**, so their boxes get the full width.
+* **HR's Reg / Irr are chips in HR's own set**, not a separate box; the rhythm still prints with the HR ("HR 96 (Irregular)"). **The "New?" question under an irregular rhythm is gone, and with it the amber "New irregular rhythm" flag** - an irregular rhythm no longer scores in any way. Record a new arrhythmia in Add details, and raise the category by hand if needed.
+* **ADDS in A-E is a reference only**: it shows the score entered in Risk Assessment, with a "Change in Risk Assessment" button to go up and change it.
+* Mobility, Diet and Bowels no longer have placeholder text.
 * **The letter headings are blue** with a line under them, so A, B, C, D and E stand out from the field labels.
 * Clear Data / Next Patient now closes any "Add details" box it empties.
 

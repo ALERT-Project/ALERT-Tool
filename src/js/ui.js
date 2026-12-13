@@ -158,17 +158,13 @@ export function updateIcuRoundingPrompt() {
     el.style.display = (team === 'ICU' && type === 'pre' && on) ? 'block' : 'none';
 }
 
-// The rhythm follow-up. Only asked while the rhythm actually reads irregular, and cleared when
-// it stops - otherwise a Yes recorded on an irregular rhythm would go on scoring after the
-// clinician corrected the field to regular, from a control no longer on screen to correct it in.
+// The Reg / Irr chips show the rhythm, whether it was pressed, restored or imported. (Named for
+// the "New?" follow-up it used to manage, removed 13 Dec 2026; still called from the same places.)
 export function updateRhythmNewVisibility() {
-    const wrapper = $('hr_rhythm_new_wrapper');
-    if (!wrapper) return;
-    const irregular = /irregular/i.test($('c_hr_rhythm')?.value || '');
-    wrapper.style.display = irregular ? 'block' : 'none';
-    if (!irregular) {
-        $('seg_c_hr_rhythm_new')?.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
-    }
+    const rhythm = ($('c_hr_rhythm')?.value || '').trim().toLowerCase();
+    document.querySelectorAll('.quick-select[data-target="c_hr_rhythm"]').forEach(b => {
+        b.classList.toggle('active', !!rhythm && b.dataset.value.toLowerCase() === rhythm);
+    });
 }
 
 export function updateWardOptions() {

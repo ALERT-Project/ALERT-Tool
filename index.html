@@ -22,7 +22,7 @@
          along with version.json; the status pill compares the two to tell an open tab that a
          newer version has been published. Edit alert-version by hand at a release. -->
     <meta name="alert-version" content="A9.5">
-    <meta name="alert-build" content="0eab3fccff44">
+    <meta name="alert-build" content="339cdd4c26a5">
     <title>ALERT Nursing Risk Assessment Tool</title>
 
     <!-- The live tool and the pilot page are the same origin and are served the same bytes
@@ -41,7 +41,7 @@
          bar, which would put the clock on top of the sidebar. -->
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-    <link rel="stylesheet" href="src/css/style.css?v=35cb5529d4">
+    <link rel="stylesheet" href="src/css/style.css?v=5077a8ebb4">
     <script src="plugins/early.js?v=b95864b994"></script>
 </head>
 
@@ -1258,8 +1258,15 @@
                             </div>
                         </div>
                     </div>
+                    <!-- ADDS is entered once, in Risk Assessment (or its calculator). Here it is a
+                         reference: the score as entered, and a way back up to change it - two boxes
+                         that both took input left people unsure which one counted. -->
                     <div class="col-12" id="adds_input_container">
-                        <div class="input-box"><label for="atoe_adds">ADDS</label><input id="atoe_adds" type="number" />
+                        <div class="input-box atoe-adds-ref"><label for="atoe_adds">ADDS</label>
+                            <div class="atoe-adds-row">
+                                <input id="atoe_adds" type="number" readonly tabindex="-1" aria-readonly="true" />
+                                <button type="button" class="btn small" id="btnGoToAdds">Change in Risk Assessment ↑</button>
+                            </div>
                         </div>
                     </div>
 
@@ -1394,7 +1401,10 @@
                                             <input id="c_hr" type="text" />
                                             <div class="trend-buttons" id="c_hr_trend"></div>
                                         </div>
-                                        <div class="quick-select-container" style="gap:2px;">
+                                        <!-- Reg / Irr belong to the HR, so they sit in its chip set (their own row) and
+                                             set the rhythm, which prints with it: "HR 96 (Irregular)". The rhythm is a
+                                             value the chips hold, not a box of its own. -->
+                                        <div class="quick-select-container" id="c_hr_chips" style="gap:2px;">
                                             <button type="button" class="btn small quick-select" data-target="c_hr"
                                                 data-value="60s" style="font-size:var(--fs-hint);">60s</button>
                                             <button type="button" class="btn small quick-select" data-target="c_hr"
@@ -1405,29 +1415,13 @@
                                                 data-value="90s" style="font-size:var(--fs-hint);">90s</button>
                                             <button type="button" class="btn small quick-select" data-target="c_hr"
                                                 data-value="100s" style="font-size:var(--fs-hint);">100s</button>
+                                            <span class="chip-break" aria-hidden="true"></span>
+                                            <button type="button" class="btn small quick-select rhythm-chip"
+                                                data-target="c_hr_rhythm" data-value="Regular">Reg</button>
+                                            <button type="button" class="btn small quick-select rhythm-chip"
+                                                data-target="c_hr_rhythm" data-value="Irregular">Irr</button>
                                         </div>
-                                        <div class="quick-select-container" style="gap:2px; margin-top:4px;">
-                                            <button type="button" class="btn small quick-select"
-                                                data-target="c_hr_rhythm" data-value="Regular"
-                                                style="flex:1; font-size:var(--fs-hint);">Reg</button>
-                                            <button type="button" class="btn small quick-select"
-                                                data-target="c_hr_rhythm" data-value="Irregular"
-                                                style="flex:1; font-size:var(--fs-hint);">Irr</button>
-                                        </div>
-                                        <input id="c_hr_rhythm" type="text" style="margin-top:2px;" />
-                                        <!-- Irregular on its own is not a finding: a ward of
-                                             post-cardiac patients is a ward of chronic AF, and
-                                             flagging every one of them is how a flag stops
-                                             being read. Only a Yes here scores. Shown only
-                                             while the rhythm reads irregular, and cleared when
-                                             it stops - see updateRhythmNewVisibility. -->
-                                        <div id="hr_rhythm_new_wrapper" style="display:none; margin-top:6px;">
-                                            <div class="question-label" style="font-size:var(--fs-hint) !important; color:var(--muted); margin-bottom:2px;">New?</div>
-                                            <div class="segmented-group" id="seg_c_hr_rhythm_new">
-                                                <button type="button" class="seg-btn" data-value="true" style="flex:1; font-size:var(--fs-hint);">Yes</button>
-                                                <button type="button" class="seg-btn" data-value="false" style="flex:1; font-size:var(--fs-hint);">No</button>
-                                            </div>
-                                        </div>
+                                        <input id="c_hr_rhythm" type="hidden" />
                                     </div>
                                 </div>
                                 <div class="col-3">
@@ -1622,7 +1616,7 @@
                     <div class="col-12">
                         <div class="input-box">
                             <label for="ae_mobility">Mobility/MSK</label>
-                            <input id="ae_mobility" type="text" placeholder="Current mobility level" />
+                            <input id="ae_mobility" type="text" />
                             <div class="quick-select-container">
                                 <button type="button" class="btn small quick-select" data-stack="true"
                                     data-target="ae_mobility" data-value="Independent">Independent</button>
@@ -1644,7 +1638,7 @@
                     <div class="col-6">
                         <div class="input-box">
                             <label for="ae_diet">Diet</label>
-                            <input id="ae_diet" type="text" placeholder="Current diet/fluids" />
+                            <input id="ae_diet" type="text" />
                             <div class="quick-select-container">
                                 <button type="button" class="btn small quick-select" data-stack="true"
                                     data-target="ae_diet" data-value="Normal">Normal</button>
@@ -1693,7 +1687,7 @@
                     <div class="col-6">
                         <div class="input-box">
                             <label for="ae_bowels">Bowels <span id="prev_bowels" class="prev-datum"></span></label>
-                            <input id="ae_bowels" type="text" placeholder="Note details..." />
+                            <input id="ae_bowels" type="text" />
                             <div class="quick-select-container">
                                 <button type="button" class="btn small quick-select" id="btn_bno">BNO</button>
                                 <button type="button" class="btn small quick-select" id="btn_bo">BO</button>
@@ -2381,7 +2375,7 @@
         </div>
     </div>
 
-    <script src="dist/bundle.js?v=3e67971676"></script>
+    <script src="dist/bundle.js?v=dca2985bdc"></script>
     <script src="plugins/redcap.js?v=9d05054b0a"></script>
     <script src="plugins/adds_calc.js?v=173607a73a"></script>
     <script src="plugins/importer.js?v=8588aa7628"></script>

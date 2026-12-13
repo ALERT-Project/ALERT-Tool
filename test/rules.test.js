@@ -463,22 +463,13 @@ test('perfusion, cap refill and airway findings are amber in their own right', (
     }
 });
 
-test('an irregular rhythm scores only once it is confirmed as new', () => {
-    const at = (extra) => evaluate(extra);
-
-    // A ward of post-cardiac patients is a ward of chronic AF. Flagging every one of them is
-    // how a flag stops being read, so the bare finding says nothing.
-    assert.equal(at({ c_hr_rhythm: 'Irregular' }).cat.id, 'green', 'irregular alone is not a finding');
-    assert.equal(at({ c_hr_rhythm: 'Irregular', c_hr_rhythm_new: false }).cat.id, 'green',
-        'and a known chronic AF stays quiet');
-
-    const isNew = at({ c_hr_rhythm: 'Irregular', c_hr_rhythm_new: true });
-    assert.equal(isNew.cat.id, 'amber');
-    assert.ok(isNew.amber.includes('New irregular rhythm'));
-
-    // The answer cannot outlive the finding it belongs to - a Yes recorded and then corrected
-    // to regular must stop scoring, not go on from a control that is no longer on screen.
-    assert.equal(at({ c_hr_rhythm: 'Regular', c_hr_rhythm_new: true }).cat.id, 'green');
+test('an irregular rhythm never scores on its own', () => {
+    // A ward of post-cardiac patients is a ward of chronic AF. The "New?" follow-up that let a new
+    // one score was removed on 13 Dec 2026 - a stale answer from an older session must not score.
+    assert.equal(evaluate({ c_hr_rhythm: 'Irregular' }).cat.id, 'green');
+    const old = evaluate({ c_hr_rhythm: 'Irregular', c_hr_rhythm_new: true });
+    assert.equal(old.cat.id, 'green');
+    assert.ok(!old.amber.some(t => /irregular/i.test(t)));
 });
 
 test('increased work of breathing is named inside the respiratory concern, not left bare', () => {

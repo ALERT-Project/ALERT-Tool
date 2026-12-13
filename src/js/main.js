@@ -544,6 +544,12 @@ function initialize() {
     }
 
     syncInputs('adds', 'atoe_adds');
+    // A-E shows the ADDS for reference; this takes the clinician to where it is entered.
+    $('btnGoToAdds')?.addEventListener('click', () => {
+        const box = $('adds_wrapper');
+        box?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+        $('adds')?.focus?.({ preventScroll: true });
+    });
     syncInputs('wcc', 'bl_wcc');
     syncInputs('crp', 'bl_crp');
     syncInputs('neut', 'bl_neut');
@@ -932,6 +938,20 @@ function initialize() {
                 return;
             }
             const targetId = btn.dataset.target;
+            // Reg / Irr: one or the other, or neither - pressing the chosen one again clears it.
+            // The rhythm has no box of its own any more, so the chip's state is the only place
+            // the answer shows on screen.
+            if (targetId === 'c_hr_rhythm') {
+                const target = $(targetId);
+                if (!target) return;
+                const wasActive = btn.classList.contains('active');
+                document.querySelectorAll('.quick-select[data-target="c_hr_rhythm"]').forEach(b => b.classList.remove('active'));
+                target.value = wasActive ? '' : btn.dataset.value;
+                if (!wasActive) btn.classList.add('active');
+                target.dispatchEvent(new Event('input'));
+                compute();
+                return;
+            }
             if (targetId) {
                 const target = $(targetId);
                 if (target) {

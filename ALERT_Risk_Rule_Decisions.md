@@ -75,6 +75,12 @@ The dead `adds >= 6` branch is collapsed into R-01 — there is no third ADDS ti
 **Rhythm wording (A-02, A-03):** where `c_hr_rhythm` is recorded, the flag reads
 `Tachycardia HR 118 (AF)`. Same trigger, more actionable text.
 
+**Irregular rhythm does not score (removed 13 Dec 2026):** an irregular rhythm never raises a
+flag on its own - post-cardiac wards carry a lot of chronic AF. A9.4 added a "New?" follow-up
+whose Yes scored amber ("New irregular rhythm"); it was removed in A9.5 at the clinical lead's
+request as rarely used and space-consuming. A new arrhythmia is recorded in the C details and
+the category raised manually where warranted. Reg / Irr are now chips on the HR.
+
 **Bleeding context:** where Hb is falling *and* (HR >110 or SBP <90), the existing vitals flag
 gains the Hb context — `Tachycardia HR 115 with falling Hb 118→94`. This is a wording change
 to an existing flag, not a new flag, and deliberately states no diagnosis.

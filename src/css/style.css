@@ -2235,6 +2235,12 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
 @media (min-width: 901px) {
   #panel_ae .ae-section-card:is(:has(#c_hr), :has(#e_temp)) .grid > .col-3 { grid-column: span 6; }
 }
+/* HR on a phone: five rates on one row, Reg / Irr on the next (the generic three-across grid
+   would leave one alone). */
+@media (max-width: 600px) {
+  #panel_ae #c_hr_chips { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #panel_ae #c_hr_chips > .chip-break { grid-column: 1 / -1; }
+}
 /* Forces the chips after it onto a new row (Oxygen Device: prongs, then high flow). */
 :is(#panel_ae, #section-patient) .quick-select-container > .chip-break { flex-basis: 100%; height: 0; }
 /* The oxygen set sits three by three on every screen: RA 1.5 1 / 2 3 4 / HFNP and its two
@@ -2267,16 +2273,23 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
   border-top-left-radius: 0 !important;
   margin-top: -1px !important;
 }
-/* RR, HR and NIBP: the trend arrows sit up on the label line, at its right-hand end, so the
-   box and its chip strip get the column's full width. Beside the box they took 80px of it -
-   in C's four-across row that left HR a stub of a box. */
+/* RR, HR and NIBP: the trend arrows sit inside the box, at its right-hand end, so they read as
+   part of the field. Beside it they took 80px of the column; floated above it they looked
+   detached. The box keeps room on the right so typing never runs under them. */
 #panel_ae .input-with-trend { display: block; position: relative; }
+#panel_ae .input-with-trend > input { padding-right: 96px; }
 #panel_ae .input-with-trend .trend-buttons {
   position: absolute;
-  right: 0;
-  bottom: calc(100% + 3px);
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
   margin-top: 0;
 }
+
+/* A-E's ADDS: a reference to the score entered in Risk Assessment, sized to the number. */
+.atoe-adds-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+#panel_ae #atoe_adds { width: 90px; flex: none; background: var(--bg); color: var(--ink); font-weight: var(--fw-semibold); cursor: default; }
+#panel_ae #atoe_adds:focus { box-shadow: none; border-color: var(--line); }
 /* A strip that sits above its box instead (HR's Reg / Irr over the rhythm detail): joined to
    the top of the box below it, a little apart from whatever is above. */
 :is(#panel_ae, #section-patient) .quick-select-container:has(+ input) {

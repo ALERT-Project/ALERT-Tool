@@ -410,9 +410,7 @@
     "swallow",
     "age_mitigated",
     "los_mitigated",
-    "frailty_known",
-    // Only asked when the rhythm reads irregular - see updateRhythmNewVisibility in ui.js.
-    "c_hr_rhythm_new"
+    "frailty_known"
   ];
   var toggleInputs = [
     "comorb_copd",
@@ -779,9 +777,6 @@
     if (airway.includes("stridor")) add(amber, "Stridor", "airway_stridor", "amber");
     if (airway.includes("noisy")) add(amber, "Noisy breathing", "airway_noisy", "amber");
     if (airway.includes("partial")) add(amber, "Partial airway obstruction", "airway_partial", "amber");
-    if (/irregular/i.test(rhythm) && s.c_hr_rhythm_new === true) {
-      add(amber, "New irregular rhythm", "c_hr_rhythm_new", "amber");
-    }
     const temp = num(s.e_temp);
     if (temp) {
       if (temp >= 38.5) addVital(red, `Febrile ${temp}`, "e_temp", "red", "temp");
@@ -1656,13 +1651,10 @@
     el.style.display = team === "ICU" && type === "pre" && on ? "block" : "none";
   }
   function updateRhythmNewVisibility() {
-    const wrapper = $("hr_rhythm_new_wrapper");
-    if (!wrapper) return;
-    const irregular = /irregular/i.test($("c_hr_rhythm")?.value || "");
-    wrapper.style.display = irregular ? "block" : "none";
-    if (!irregular) {
-      $("seg_c_hr_rhythm_new")?.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
-    }
+    const rhythm = ($("c_hr_rhythm")?.value || "").trim().toLowerCase();
+    document.querySelectorAll('.quick-select[data-target="c_hr_rhythm"]').forEach((b) => {
+      b.classList.toggle("active", !!rhythm && b.dataset.value.toLowerCase() === rhythm);
+    });
   }
   function updateWardOptions() {
     const type = document.querySelector('input[name="reviewType"]:checked')?.value || "post";
@@ -4191,6 +4183,11 @@
       });
     }
     syncInputs("adds", "atoe_adds");
+    $("btnGoToAdds")?.addEventListener("click", () => {
+      const box = $("adds_wrapper");
+      box?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+      $("adds")?.focus?.({ preventScroll: true });
+    });
     syncInputs("wcc", "bl_wcc");
     syncInputs("crp", "bl_crp");
     syncInputs("neut", "bl_neut");
@@ -4536,6 +4533,17 @@
           return;
         }
         const targetId = btn.dataset.target;
+        if (targetId === "c_hr_rhythm") {
+          const target = $(targetId);
+          if (!target) return;
+          const wasActive = btn.classList.contains("active");
+          document.querySelectorAll('.quick-select[data-target="c_hr_rhythm"]').forEach((b) => b.classList.remove("active"));
+          target.value = wasActive ? "" : btn.dataset.value;
+          if (!wasActive) btn.classList.add("active");
+          target.dispatchEvent(new Event("input"));
+          compute();
+          return;
+        }
         if (targetId) {
           const target = $(targetId);
           if (target) {

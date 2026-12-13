@@ -2489,28 +2489,12 @@ test('factors carried in from the last note are shown, not just printed', async 
     close();
 });
 
-test('the rhythm follow-up appears only for an irregular rhythm, and clears when it stops', async () => {
+test('choosing Irr asks nothing more and scores nothing', async () => {
     const { window, document, close } = await loadTool();
-    const wrapper = document.getElementById('hr_rhythm_new_wrapper');
-    type(window, 'ptName', 'ABC');
-    await tick(window);
-    assert.equal(wrapper.style.display, 'none', 'nothing asked about a rhythm nobody has described');
-
-    type(window, 'c_hr_rhythm', 'Irregular');
+    assert.equal(document.getElementById('hr_rhythm_new_wrapper'), null, 'no "New?" follow-up');
+    click(window, '#c_hr_chips [data-value="Irregular"]');
     await tick(window, 600);
-    assert.equal(wrapper.style.display, 'block');
-
-    click(window, '#seg_c_hr_rhythm_new .seg-btn[data-value="true"]');
-    await tick(window, 600);
-    assert.match(document.getElementById('amberFlagList').textContent, /New irregular rhythm/);
-
-    // Correcting the rhythm has to take the answer with it. Otherwise a Yes goes on scoring
-    // from a control that is no longer on screen to correct it in.
-    type(window, 'c_hr_rhythm', 'Regular');
-    await tick(window, 600);
-    assert.equal(wrapper.style.display, 'none');
-    assert.ok(!/New irregular rhythm/.test(document.getElementById('amberFlagList').textContent),
-        'and it stops counting');
+    assert.ok(!/irregular/i.test(document.getElementById('amberFlagList').textContent));
     close();
 });
 
@@ -3912,5 +3896,45 @@ test('Trache / Lary in the oxygen box adds one row; New writes "New", typed deta
     assert.equal(rows.length, 1, JSON.stringify(rows));
     assert.equal(rows[0][0], 'Other Device');
     assert.match(rows[0][1], /Laryngectomy/);
+    close();
+});
+
+// --- HR rhythm as chips; A-E's ADDS as a reference ---------------------------------------------
+test('Reg / Irr are chips in the HR set: one at a time, press again to clear, printed with the HR', async () => {
+    const { window, document, close } = await loadTool();
+    assert.equal(document.getElementById('c_hr_rhythm').type, 'hidden', 'no box of its own');
+    const reg = document.querySelector('#c_hr_chips [data-value="Regular"]');
+    const irr = document.querySelector('#c_hr_chips [data-value="Irregular"]');
+    assert.ok(reg && irr, 'in the same set as the rates');
+    type(window, 'c_hr', '96');
+    click(window, irr);
+    await tick(window);
+    assert.equal(document.getElementById('c_hr_rhythm').value, 'Irregular');
+    assert.ok(irr.classList.contains('active') && !reg.classList.contains('active'));
+    click(window, reg);
+    await tick(window);
+    assert.equal(document.getElementById('c_hr_rhythm').value, 'Regular');
+    assert.ok(reg.classList.contains('active') && !irr.classList.contains('active'));
+    generateNote(window);
+    await tick(window);
+    assert.match(document.getElementById('summary').value, /C: HR 96 \(Regular\)/);
+    click(window, reg);
+    await tick(window);
+    assert.equal(document.getElementById('c_hr_rhythm').value, '', 'pressed again, it clears');
+    assert.ok(!reg.classList.contains('active'));
+    close();
+});
+
+test("A-E's ADDS shows the Risk Assessment score and cannot be typed into", async () => {
+    const { window, document, close } = await loadTool();
+    const ref = document.getElementById('atoe_adds');
+    assert.ok(ref.readOnly);
+    type(window, 'adds', '4');
+    await tick(window);
+    assert.equal(ref.value, '4');
+    assert.ok(document.getElementById('btnGoToAdds'));
+    for (const id of ['ae_mobility', 'ae_diet', 'ae_bowels']) {
+        assert.equal(document.getElementById(id).getAttribute('placeholder'), null, `${id} has no placeholder`);
+    }
     close();
 });
