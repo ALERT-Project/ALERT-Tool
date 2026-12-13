@@ -2211,6 +2211,9 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
   font-weight: var(--fw-medium);
   box-shadow: none;
 }
+/* Forces the chips after it onto a new row of the strip (Oxygen Device: prongs, then high
+   flow). The negative margin cancels the extra 1px gap the zero-height line itself adds. */
+:is(#panel_ae, #section-patient) .quick-select-container > .chip-break { flex-basis: 100%; height: 0; margin-top: -1px; }
 :is(#panel_ae, #section-patient) .quick-select-container > .btn.quick-select:hover {
   background: color-mix(in srgb, var(--accent) 8%, #fff);
   color: var(--ink);
