@@ -22,7 +22,7 @@
          along with version.json; the status pill compares the two to tell an open tab that a
          newer version has been published. Edit alert-version by hand at a release. -->
     <meta name="alert-version" content="A9.5">
-    <meta name="alert-build" content="ae4fe07d2e31">
+    <meta name="alert-build" content="9763b7d9bd0a">
     <title>ALERT Nursing Risk Assessment Tool</title>
 
     <!-- The live tool and the pilot page are the same origin and are served the same bytes
@@ -41,7 +41,7 @@
          bar, which would put the clock on top of the sidebar. -->
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-    <link rel="stylesheet" href="src/css/style.css?v=0238c4419d">
+    <link rel="stylesheet" href="src/css/style.css?v=485466cfad">
     <script src="plugins/early.js?v=b95864b994"></script>
 </head>
 
@@ -1176,7 +1176,7 @@
              prompt; it is where the question actually gets answered. -->
 
         <div id="quick_notes_wrapper" class="card" style="margin-top:20px;">
-            <h2 class="card-title">Quick Notes</h2>
+            <h2 class="card-title"><span aria-hidden="true">🗒️</span> Quick Notes</h2>
             <div class="input-box" style="display:flex; flex-direction:column;">
                 <textarea id="quickNotes" style="width:100%; box-sizing:border-box; min-height:100px; flex:1;"></textarea>
             </div>
@@ -1197,7 +1197,7 @@
                  tabindex makes it reachable without a mouse, and by tap on a tablet - a hint
                  only hover can reach is no hint on the devices the ward actually carries. -->
             <h2 class="card-title" tabindex="0"
-                data-hint="How the patient is now: mobility, bowels, diet, PICS.">Patient Factors <span id="factors_count" class="issues-count"></span></h2>
+                data-hint="How the patient is now: mobility, bowels, diet, PICS."><span aria-hidden="true">🧍</span> Patient Factors <span id="factors_count" class="issues-count"></span></h2>
             <div id="patient_factors_list"></div>
             <div class="issue-add-row">
                 <input id="manualFactorInput" type="text" placeholder="Add a patient factor and press Enter…"
@@ -1211,7 +1211,7 @@
              something, and unconditionally in Quick Review. -->
         <div id="scraped_risks_wrapper" class="card" style="margin-top:20px;" hidden>
             <h2 class="card-title" tabindex="0"
-                data-hint="What could send this patient back to ICU.">Readmission Risks <span id="issues_count" class="issues-count"></span></h2>
+                data-hint="What could send this patient back to ICU."><span aria-hidden="true">⚠️</span> Readmission Risks <span id="issues_count" class="issues-count"></span></h2>
             <!-- The tool's own reading of today's numbers - a clotting result against its
                  documented target, a MODS parameter to confirm, an electrolyte low enough to
                  replace. Not a curated list, so no controls: they apply or they don't, and
@@ -1516,8 +1516,7 @@
                                             <button type="button" class="btn small quick-select" data-stack="true"
                                                 data-target="d_alert" data-value="AMT 4/4">AMT 4/4</button>
                                             <button type="button" class="btn small quick-select" data-stack="true"
-                                                data-target="d_alert" data-value="Sleeping at time of review">Sleeping
-                                                at time of review</button>
+                                                data-target="d_alert" data-value="Sleeping at time of review">Asleep</button>
                                         </div>
                                     </div>
                                 </div>
@@ -2382,7 +2381,7 @@
         </div>
     </div>
 
-    <script src="dist/bundle.js?v=9591c54ae2"></script>
+    <script src="dist/bundle.js?v=3e67971676"></script>
     <script src="plugins/redcap.js?v=9d05054b0a"></script>
     <script src="plugins/adds_calc.js?v=173607a73a"></script>
     <script src="plugins/importer.js?v=8588aa7628"></script>

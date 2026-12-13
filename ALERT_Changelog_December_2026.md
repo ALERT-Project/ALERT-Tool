@@ -33,7 +33,7 @@ reload to pick up A9.5 itself.
 
 ### ⚡ Quick Review
 
-* **One heading style for every tile** (ADDS, Bloods, Lines, Patient Factors, Readmission Risks, Quick Notes).
+* **One heading style for every tile** (ADDS, Bloods, Lines, Patient Factors, Readmission Risks, Quick Notes), and Patient Factors 🧍, Readmission Risks ⚠️ and Quick Notes 🗒️ have icons like the others.
 * **Readmission Risks is only as tall as its list**, and says "Nothing carried from the last note" when empty, instead of stretching into a tall blank card. **Quick Notes** is its own card beneath it, without a box inside a box.
 * **Bloods' four buttons are two by two**, so "Nil significant" and "Not required" fit.
 * **Switching into Quick Review no longer hides the notice** (e.g. "Not yet recorded") under the purple banner.
@@ -42,7 +42,7 @@ reload to pick up A9.5 itself.
 
 * **One level of boxes.** Each letter is still a card, but the fields inside it are no longer boxes of their own, and the lines between the letters are gone. The section is about a sixth shorter.
 * **Comments open on demand:** each letter has an "Add details" button, as the risk boxes do, instead of an empty comments box. One already written stays open.
-* **Quick-pick chips are joined to the box they fill in:** each set is a strip of touching buttons attached to the bottom of its box, sharing its outline, so it's clear which box each set belongs to. Longer sets wrap into even rows. The same applies to the patient factors (Mobility, Diet, Bowels...) and Today / Yesterday under the dates.
+* **Quick-pick chips are joined to the box they fill in:** small touching buttons hanging from the bottom-left of their box, all one width unless a label needs more, with the outer corners rounded to match the box. No chip is left alone on a line: C and E are now two fields across like B and D, Oxygen Device is three by three (prongs, prongs, high flow), and on a phone larger sets go three to a row. "Sleeping at time of review" is shortened to "Asleep" on its button (the note still says it in full). The same applies to the patient factors (Mobility, Diet, Bowels...) and Today / Yesterday under the dates.
 * **RR, HR and NIBP's trend arrows (↑ ↓ →) sit on the label line**, so their boxes get the full width.
 * **The letter headings are blue** with a line under them, so A, B, C, D and E stand out from the field labels.
 * Clear Data / Next Patient now closes any "Add details" box it empties.

@@ -5143,6 +5143,24 @@
     compute();
     checkBloodRanges();
     initStatus();
+    roundChipStrips();
+  }
+  function roundChipStrips() {
+    if (typeof window.ResizeObserver !== "function") return;
+    const CORNERS = ["chip-r-bl", "chip-r-br", "chip-r-tl", "chip-r-tr"];
+    const mark = (strip) => {
+      const chips = [...strip.querySelectorAll(":scope > .btn.quick-select")].filter((b) => b.offsetParent);
+      chips.forEach((b) => b.classList.remove(...CORNERS));
+      if (!chips.length) return;
+      const tops = [...new Set(chips.map((b) => b.offsetTop))].sort((a, b) => a - b);
+      const onTop = !!strip.nextElementSibling?.matches?.("input");
+      const rowTop = onTop ? tops[0] : tops[tops.length - 1];
+      const row = chips.filter((b) => b.offsetTop === rowTop);
+      row[0].classList.add(onTop ? "chip-r-tl" : "chip-r-bl");
+      row[row.length - 1].classList.add(onTop ? "chip-r-tr" : "chip-r-br");
+    };
+    const ro = new window.ResizeObserver((entries) => entries.forEach((e) => mark(e.target)));
+    document.querySelectorAll("#panel_ae .quick-select-container, #section-patient .quick-select-container").forEach((strip) => ro.observe(strip));
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initialize);

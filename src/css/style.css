@@ -2180,59 +2180,90 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
 
 /* --- Chips attached to the box they fill ---------------------------------------------------
    With the inner boxes gone, a loose row of chips no longer said which field it belonged to.
-   Each set is now a strip joined to the bottom of its box: one outline, the box's bottom
-   corners squared off, the chips touching each other with hairline dividers (the strip's own
-   background showing through a 1px gap). Long sets wrap into even rows inside the strip.
-   A-E, the patient factors and Patient Details; not the ADDS score row, which sets the score
-   rather than sitting under a box. */
+   Each set now hangs from the bottom-left of its box: chips touching each other and the box
+   (shared 1px borders), left-aligned, all one width unless a label needs more, wrapping when
+   the column runs out. Not stretched across the box - one chip across a whole field ("Patent")
+   looked silly. A-E, the patient factors and Patient Details; not the ADDS score row. */
 :is(#panel_ae, #section-patient) .quick-select-container {
   display: flex !important;
   flex-wrap: wrap !important;
-  gap: 1px !important;
+  gap: 0 !important;
   margin-top: 0 !important;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-top: 0;
-  border-radius: 0 0 12px 12px;
-  overflow: hidden;
+  padding-left: 1px;              /* room for the chips' -1px overlap */
+  width: fit-content;
+  max-width: 100%;
+  background: none;
+  border: 0;
 }
 :is(#panel_ae, #section-patient) .quick-select-container > .btn.quick-select {
-  flex: 1 1 auto !important;
-  min-width: 52px;
-  margin: 0 !important;
+  flex: 0 0 auto !important;
+  min-width: 80px;                    /* one width for nearly every label; long ones grow */
+  margin: -1px 0 0 -1px !important;  /* borders shared with the box above and the chip beside */
   height: 30px;
   min-height: 30px;
   padding: 0 10px;
-  border: 0 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 0 !important;
   background: #fff;
   color: #334155;
   font-size: var(--fs-xs) !important;
   font-weight: var(--fw-medium);
   box-shadow: none;
+  position: relative;
 }
-/* Forces the chips after it onto a new row of the strip (Oxygen Device: prongs, then high
-   flow). The negative margin cancels the extra 1px gap the zero-height line itself adds. */
-:is(#panel_ae, #section-patient) .quick-select-container > .chip-break { flex-basis: 100%; height: 0; margin-top: -1px; }
-/* On a phone the prongs row cannot hold six, and wrapped one chip onto a line of its own. There
-   the nine sit three by three: RA 1.5 1 / 2 3 4 / HFNP and its two settings. */
+/* A phone fits three 80px chips; four- and five-chip sets wrapped with one left over. */
 @media (max-width: 600px) {
-  #panel_ae #b_device + .quick-select-container { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #panel_ae #b_device + .quick-select-container > .chip-break { display: none; }
+  :is(#panel_ae, #section-patient) .quick-select-container > .btn.quick-select { min-width: 56px; padding: 0 8px; }
+  /* Sets of five or more go three to a row, equal widths, so five is 3+2, six 3+3, eight
+     3+3+2 - never one alone. A long name wraps inside its chip rather than widening it. */
+  :is(#panel_ae, #section-patient) .quick-select-container:has(> .btn.quick-select:nth-of-type(5)) {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  :is(#panel_ae, #section-patient) .quick-select-container:has(> .btn.quick-select:nth-of-type(5)) > .btn.quick-select {
+    min-width: 0; height: auto; min-height: 30px; white-space: normal; line-height: 1.2; padding: 4px 6px;
+  }
 }
+/* Outer corners rounded to match the box (12px corners) - marked by roundChipStrips() in main.js. */
+:is(#panel_ae, #section-patient) .quick-select-container > .btn.quick-select.chip-r-bl { border-bottom-left-radius: 10px !important; }
+:is(#panel_ae, #section-patient) .quick-select-container > .btn.quick-select.chip-r-br { border-bottom-right-radius: 10px !important; }
+:is(#panel_ae, #section-patient) .quick-select-container > .btn.quick-select.chip-r-tl { border-top-left-radius: 10px !important; }
+:is(#panel_ae, #section-patient) .quick-select-container > .btn.quick-select.chip-r-tr { border-top-right-radius: 10px !important; }
+/* C and E two fields across, like B and D. Four across left each field a quarter of the card -
+   too narrow for its chips, which wrapped with one left alone on a line ("6s", "100s"). */
+@media (min-width: 901px) {
+  #panel_ae .ae-section-card:is(:has(#c_hr), :has(#e_temp)) .grid > .col-3 { grid-column: span 6; }
+}
+/* Forces the chips after it onto a new row (Oxygen Device: prongs, then high flow). */
+:is(#panel_ae, #section-patient) .quick-select-container > .chip-break { flex-basis: 100%; height: 0; }
+/* The oxygen set sits three by three on every screen: RA 1.5 1 / 2 3 4 / HFNP and its two
+   settings. Left to wrap, six prongs at one width always left one alone on a line. */
+#panel_ae #b_device + .quick-select-container { display: grid !important; grid-template-columns: repeat(3, 80px); }
+#panel_ae #b_device + .quick-select-container > .chip-break { display: none; }
 :is(#panel_ae, #section-patient) .quick-select-container > .btn.quick-select:hover {
   background: color-mix(in srgb, var(--accent) 8%, #fff);
   color: var(--ink);
+  border-color: var(--accent) !important;
+  z-index: 1;
 }
 :is(#panel_ae, #section-patient) .quick-select-container > .btn.quick-select.active {
   background: var(--accent); color: #fff; font-weight: var(--fw-semibold);
+  border-color: var(--accent) !important;
+  z-index: 1;
 }
-/* The box above the strip loses its bottom corners - whether the strip follows the box itself,
-   or a row holding it (RR and HR with their trend arrows, UOP with its target). */
+/* The box loses only its bottom-left corner, where the chips hang from it - whether they follow
+   the box itself, or a row holding it (RR and HR with their trend arrows, UOP with its target). */
 :is(#panel_ae, #section-patient) :is(input, textarea):has(+ .quick-select-container),
 :is(#panel_ae, #section-patient) div:has(+ .quick-select-container) :is(input, textarea) {
   border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
+}
+/* A set that sits above its box instead (HR's Reg / Irr over the rhythm detail): hangs onto the
+   top-left of the box below it, a little apart from whatever is above. */
+:is(#panel_ae, #section-patient) .quick-select-container:has(+ input) { margin-top: 10px !important; }
+:is(#panel_ae, #section-patient) .quick-select-container + input {
+  border-top-left-radius: 0;
+  margin-top: -1px !important;
 }
 /* RR, HR and NIBP: the trend arrows sit up on the label line, at its right-hand end, so the
    box and its chip strip get the column's full width. Beside the box they took 80px of it -
