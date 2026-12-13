@@ -26,7 +26,7 @@ reload to pick up A9.5 itself.
 
 ### 📏 Shorter risk boxes
 
-* The Risk Assessment boxes no longer have empty space between the question and its buttons, so that section of the page is about 15% shorter.
+* The Risk Assessment boxes no longer have empty space between the question and its buttons, and **Infection and Vasoactive now follow Electrolyte**, so boxes of the same size share a row (Immobility now sits beside Frailty). The section is about a fifth shorter.
 * **Enter MODS** now sits beside the ADDS 0-4 buttons instead of on its own line (it still drops underneath on a narrow screen).
 
 ### 🥄 Swallow has its own box

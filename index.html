@@ -22,7 +22,7 @@
          along with version.json; the status pill compares the two to tell an open tab that a
          newer version has been published. Edit alert-version by hand at a release. -->
     <meta name="alert-version" content="A9.5">
-    <meta name="alert-build" content="3e568a99c5e8">
+    <meta name="alert-build" content="622a902f078e">
     <title>ALERT Nursing Risk Assessment Tool</title>
 
     <!-- The live tool and the pilot page are the same origin and are served the same bytes
@@ -868,77 +868,6 @@
                     </div>
                 </div>
 
-                <!-- HAC Trigger & Drawer -->
-                <div class="input-box" id="hac_wrapper">
-                    <div class="gate-trigger-area">
-                        <div>
-                            <div class="question-label bold-heading">🏥 Hospital Acquired Complication?</div>
-                            <div class="sub-label" style="font-size:var(--fs-hint); margin-top:2px; margin-bottom:0;">e.g. HAI, Sepsis, New Arrythmia, AKI</div>
-                        </div>
-                        <div class="segmented-group" id="seg_hac">
-                            <button type="button" class="seg-btn" data-value="true">Yes</button>
-                            <button type="button" class="seg-btn" data-value="false">No</button>
-                        </div>
-                    </div>
-
-                    <!-- HAC Gate Content (Nested inside the card) -->
-                    <div id="hac_content" class="risk-nested-panel" style="display:none;">
-                        <label style="font-weight:var(--fw-semibold); margin-bottom:6px; display:block;">HAC Details</label>
-                        <button type="button" class="btn small detail-toggle" data-target="hac_details_wrapper">Add details</button>
-                        <div id="hac_details_wrapper" class="detail-wrapper" style="display:none; margin-top:6px;">
-                            <textarea id="hac_note"></textarea>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- After Hours Trigger & Drawer -->
-                <div class="input-box" id="ah_wrapper">
-                    <div class="gate-trigger-area">
-                        <div>
-                            <div class="question-label bold-heading">🌙 Discharged after-hours? <span id="prev_risk_ah"
-                                    class="prev-datum"></span></div>
-                            <div class="sub-label" style="font-size:var(--fs-hint); color:var(--muted); margin-top:2px; margin-bottom:0;">After 16:00 weekdays or weekends only.</div>
-                        </div>
-                        <div class="segmented-group" id="seg_after_hours">
-                            <button type="button" class="seg-btn" data-value="true">Yes</button>
-                            <button type="button" class="seg-btn" data-value="false">No</button>
-                        </div>
-                    </div>
-
-                    <!-- After Hours Gate Content (Nested inside the card) -->
-                    <div id="after_hours_note_wrapper" class="risk-nested-panel" style="display:none;">
-                        <label style="font-weight:var(--fw-semibold); margin-bottom:6px; display:block;">After Hours Notes</label>
-                        <button type="button" class="btn small detail-toggle" data-target="after_hours_details_wrapper">Add details</button>
-                        <div id="after_hours_details_wrapper" class="detail-wrapper" style="display:none; margin-top:6px;">
-                            <textarea id="after_hours_note"></textarea>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Immobility Trigger & Drawer -->
-                <div class="input-box" id="immobility_wrapper">
-                    <div class="gate-trigger-area">
-                        <div>
-                            <div class="question-label bold-heading">🚶 Immobility Concern? <span id="prev_risk_immob"
-                                    class="prev-datum"></span></div>
-                            <div class="sub-label" style="font-size:var(--fs-hint); margin-top:2px; margin-bottom:0;">Cannot sit out in chair</div>
-                        </div>
-                        <div class="segmented-group" id="seg_immobility">
-                            <button type="button" class="seg-btn" data-value="true">Yes</button>
-                            <button type="button" class="seg-btn" data-value="false">No</button>
-                        </div>
-                    </div>
-
-                    <!-- Immobility Gate Content (Nested inside the card) -->
-                    <div id="immobility_note_wrapper" class="risk-nested-panel" style="display:none;">
-                        <label style="font-weight:var(--fw-semibold); margin-bottom:6px; display:block;">Immobility Notes</label>
-                        <button type="button" class="btn small detail-toggle" data-target="immobility_details_wrapper">Add details</button>
-                        <div id="immobility_details_wrapper" class="detail-wrapper" style="display:none; margin-top:6px;">
-                            <textarea id="immobility_note"></textarea>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Infection Trigger & Drawer -->
                 <div class="input-box" id="infection_wrapper">
                     <div class="gate-trigger-area">
@@ -991,28 +920,6 @@
                             <div id="infection_details_wrapper" class="detail-wrapper" style="display:none; margin-top:6px;">
                                 <textarea id="infection_note"></textarea>
                             </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Known Frailty Trigger -->
-                <div class="input-box" id="frailty_wrapper">
-                    <div class="gate-trigger-area">
-                        <div>
-                            <div class="question-label bold-heading">🧓 Known Frailty at Baseline?</div>
-                            <div class="sub-label" style="font-size:var(--fs-hint); margin-top:2px; margin-bottom:0;">Reduced reserve prior to admission</div>
-                        </div>
-                        <div class="segmented-group" id="seg_frailty_known">
-                            <button type="button" class="seg-btn" data-value="true">Yes</button>
-                            <button type="button" class="seg-btn" data-value="false">No</button>
-                        </div>
-                    </div>
-
-                    <!-- Frailty Gate Content (Nested inside the card) -->
-                    <div id="frailty_note_wrapper" class="risk-nested-panel" style="display:none; margin-top:12px;">
-                        <button type="button" class="btn small detail-toggle" data-target="frailty_details_wrapper">Add details</button>
-                        <div id="frailty_details_wrapper" class="detail-wrapper" style="display:none; margin-top:6px;">
-                            <textarea id="frailty_note"></textarea>
                         </div>
                     </div>
                 </div>
@@ -1096,6 +1003,99 @@
                             <div id="pressors_details_wrapper" class="detail-wrapper" style="display:none; margin-top:6px;">
                                 <textarea id="pressors_note"></textarea>
                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HAC Trigger & Drawer -->
+                <div class="input-box" id="hac_wrapper">
+                    <div class="gate-trigger-area">
+                        <div>
+                            <div class="question-label bold-heading">🏥 Hospital Acquired Complication?</div>
+                            <div class="sub-label" style="font-size:var(--fs-hint); margin-top:2px; margin-bottom:0;">e.g. HAI, Sepsis, New Arrythmia, AKI</div>
+                        </div>
+                        <div class="segmented-group" id="seg_hac">
+                            <button type="button" class="seg-btn" data-value="true">Yes</button>
+                            <button type="button" class="seg-btn" data-value="false">No</button>
+                        </div>
+                    </div>
+
+                    <!-- HAC Gate Content (Nested inside the card) -->
+                    <div id="hac_content" class="risk-nested-panel" style="display:none;">
+                        <label style="font-weight:var(--fw-semibold); margin-bottom:6px; display:block;">HAC Details</label>
+                        <button type="button" class="btn small detail-toggle" data-target="hac_details_wrapper">Add details</button>
+                        <div id="hac_details_wrapper" class="detail-wrapper" style="display:none; margin-top:6px;">
+                            <textarea id="hac_note"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- After Hours Trigger & Drawer -->
+                <div class="input-box" id="ah_wrapper">
+                    <div class="gate-trigger-area">
+                        <div>
+                            <div class="question-label bold-heading">🌙 Discharged after-hours? <span id="prev_risk_ah"
+                                    class="prev-datum"></span></div>
+                            <div class="sub-label" style="font-size:var(--fs-hint); color:var(--muted); margin-top:2px; margin-bottom:0;">After 16:00 weekdays or weekends only.</div>
+                        </div>
+                        <div class="segmented-group" id="seg_after_hours">
+                            <button type="button" class="seg-btn" data-value="true">Yes</button>
+                            <button type="button" class="seg-btn" data-value="false">No</button>
+                        </div>
+                    </div>
+
+                    <!-- After Hours Gate Content (Nested inside the card) -->
+                    <div id="after_hours_note_wrapper" class="risk-nested-panel" style="display:none;">
+                        <label style="font-weight:var(--fw-semibold); margin-bottom:6px; display:block;">After Hours Notes</label>
+                        <button type="button" class="btn small detail-toggle" data-target="after_hours_details_wrapper">Add details</button>
+                        <div id="after_hours_details_wrapper" class="detail-wrapper" style="display:none; margin-top:6px;">
+                            <textarea id="after_hours_note"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Immobility Trigger & Drawer -->
+                <div class="input-box" id="immobility_wrapper">
+                    <div class="gate-trigger-area">
+                        <div>
+                            <div class="question-label bold-heading">🚶 Immobility Concern? <span id="prev_risk_immob"
+                                    class="prev-datum"></span></div>
+                            <div class="sub-label" style="font-size:var(--fs-hint); margin-top:2px; margin-bottom:0;">Cannot sit out in chair</div>
+                        </div>
+                        <div class="segmented-group" id="seg_immobility">
+                            <button type="button" class="seg-btn" data-value="true">Yes</button>
+                            <button type="button" class="seg-btn" data-value="false">No</button>
+                        </div>
+                    </div>
+
+                    <!-- Immobility Gate Content (Nested inside the card) -->
+                    <div id="immobility_note_wrapper" class="risk-nested-panel" style="display:none;">
+                        <label style="font-weight:var(--fw-semibold); margin-bottom:6px; display:block;">Immobility Notes</label>
+                        <button type="button" class="btn small detail-toggle" data-target="immobility_details_wrapper">Add details</button>
+                        <div id="immobility_details_wrapper" class="detail-wrapper" style="display:none; margin-top:6px;">
+                            <textarea id="immobility_note"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Known Frailty Trigger -->
+                <div class="input-box" id="frailty_wrapper">
+                    <div class="gate-trigger-area">
+                        <div>
+                            <div class="question-label bold-heading">🧓 Known Frailty at Baseline?</div>
+                            <div class="sub-label" style="font-size:var(--fs-hint); margin-top:2px; margin-bottom:0;">Reduced reserve prior to admission</div>
+                        </div>
+                        <div class="segmented-group" id="seg_frailty_known">
+                            <button type="button" class="seg-btn" data-value="true">Yes</button>
+                            <button type="button" class="seg-btn" data-value="false">No</button>
+                        </div>
+                    </div>
+
+                    <!-- Frailty Gate Content (Nested inside the card) -->
+                    <div id="frailty_note_wrapper" class="risk-nested-panel" style="display:none; margin-top:12px;">
+                        <button type="button" class="btn small detail-toggle" data-target="frailty_details_wrapper">Add details</button>
+                        <div id="frailty_details_wrapper" class="detail-wrapper" style="display:none; margin-top:6px;">
+                            <textarea id="frailty_note"></textarea>
                         </div>
                     </div>
                 </div>
