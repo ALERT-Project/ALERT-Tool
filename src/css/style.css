@@ -438,6 +438,7 @@ header h1 .logo-em {
    themselves and must keep their selected-state colour. */
 #section-patient .grid > div > label,
 #section-patient .ward-bed-pair label,
+#section-patient #stepdown_date_wrapper > div > label,
 #section-patient .rs-field > label {
   font-size: var(--fs-hint);
   font-weight: var(--fw-semibold);
@@ -2387,6 +2388,20 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
     grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 0.75fr) minmax(0, 1.9fr);
 }
 #section-patient .pt-ident-row > [class*="col-"] { grid-column: auto; }
+/* One line across: every label and every box at the same height. Three things had them a pixel
+   or two apart - selects render a pixel taller than inputs, Ward/Bed aligned to their bottom
+   edge so the shorter Bed box pulled both down, and Age's column carries a transparent 1.5px
+   border (so the frailty card can appear without the field jumping) that pushed it down. */
+#section-patient .pt-ident-row input,
+#section-patient .pt-ident-row select { height: 36px; box-sizing: border-box; }
+#section-patient .pt-ident-row .ward-bed-pair { align-items: flex-start; }
+#section-patient .pt-ident-row .age-column-wrapper { margin-top: -1.5px; }
+.age-risk-note { font-size: var(--fs-hint); font-weight: var(--fw-semibold); color: #b45309; margin-bottom: 6px; }
+/* At 75 and over the Age column becomes a card. Its padding is taken back out of the margin, so
+   the label and box stay level with the row and the card's edge grows into the gaps around it
+   instead of pushing the field down. */
+#section-patient .pt-ident-row .age-column-wrapper.input-box { padding: 7px !important; margin: -8.5px -7px 0 -7px; }
+#section-patient .pt-ident-row .age-column-wrapper.input-box input#ptAge { height: 36px !important; min-height: 36px !important; flex: none; }
 @media (max-width: 900px) {
     #section-patient .pt-ident-row { grid-template-columns: minmax(0, 1fr); }
     #section-patient .pt-ident-row > [class*="col-"] { grid-column: 1 / -1; }

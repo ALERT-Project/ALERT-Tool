@@ -2626,6 +2626,8 @@
           ageLabel.innerHTML = "Age";
           ageLabel.style.color = "";
         }
+        const note = $("age_risk_note");
+        if (note) note.style.display = "none";
         ageInput.style.borderColor = "";
         ageInput.style.boxShadow = "";
         if (clickBox) {
@@ -2640,9 +2642,11 @@
           colWrapper.style.boxShadow = "0 0 0 1px var(--amber)";
         }
         if (ageLabel) {
-          ageLabel.innerHTML = 'Age <span style="color: var(--amber); font-weight: bold; font-size: 0.72rem;">- Frailty risk identified</span>';
+          ageLabel.innerHTML = "Age";
           ageLabel.style.color = "var(--amber)";
         }
+        const note = $("age_risk_note");
+        if (note) note.style.display = "";
         ageInput.style.borderColor = "";
         ageInput.style.boxShadow = "";
         if (clickBox) {

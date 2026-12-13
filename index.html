@@ -22,7 +22,7 @@
          along with version.json; the status pill compares the two to tell an open tab that a
          newer version has been published. Edit alert-version by hand at a release. -->
     <meta name="alert-version" content="A9.5">
-    <meta name="alert-build" content="7f9ce896e4b4">
+    <meta name="alert-build" content="b5f55707c1d4">
     <title>ALERT Nursing Risk Assessment Tool</title>
 
     <!-- The live tool and the pilot page are the same origin and are served the same bytes
@@ -41,7 +41,7 @@
          bar, which would put the clock on top of the sidebar. -->
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-    <link rel="stylesheet" href="src/css/style.css?v=b578f628fd">
+    <link rel="stylesheet" href="src/css/style.css?v=91b01703eb">
     <script src="plugins/early.js?v=b95864b994"></script>
 </head>
 
@@ -336,6 +336,9 @@
 
                     <!-- Compact Age risk mitigator — shown by JS when age >= 75 -->
                     <div id="age_risk_wrapper" style="display:none; margin-top: 6px;">
+                        <!-- Here rather than in the label: in the label it wrapped to two lines
+                             and dropped the Age box out of line with the rest of the row. -->
+                        <div id="age_risk_note" class="age-risk-note">Frailty risk identified</div>
                         <div id="btn_age_mitigated" class="age-mitigate-btn">
                             Older but good baseline?
                         </div>
@@ -2389,7 +2392,7 @@
         </div>
     </div>
 
-    <script src="dist/bundle.js?v=16714ea5b3"></script>
+    <script src="dist/bundle.js?v=712d6d626c"></script>
     <script src="plugins/redcap.js?v=9d05054b0a"></script>
     <script src="plugins/adds_calc.js?v=173607a73a"></script>
     <script src="plugins/importer.js?v=8588aa7628"></script>
