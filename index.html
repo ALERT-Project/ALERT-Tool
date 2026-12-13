@@ -22,7 +22,7 @@
          along with version.json; the status pill compares the two to tell an open tab that a
          newer version has been published. Edit alert-version by hand at a release. -->
     <meta name="alert-version" content="A9.5">
-    <meta name="alert-build" content="372ee456099f">
+    <meta name="alert-build" content="8de58eb5e7c4">
     <title>ALERT Nursing Risk Assessment Tool</title>
 
     <!-- The live tool and the pilot page are the same origin and are served the same bytes
@@ -41,7 +41,7 @@
          bar, which would put the clock on top of the sidebar. -->
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-    <link rel="stylesheet" href="src/css/style.css?v=b1188671ab">
+    <link rel="stylesheet" href="src/css/style.css?v=a2587bc53c">
     <script src="plugins/early.js?v=b95864b994"></script>
 </head>
 
@@ -2309,11 +2309,13 @@
         <div class="modal-content modal-confirm">
             <div class="modal-confirm-icon">🥄</div>
             <h3 class="modal-confirm-title">Any swallowing concerns?</h3>
-            <p class="modal-confirm-body">NBM is selected under Diet.</p>
+            <!-- Question, then its answers, then the reason: with the reason between them the
+                 buttons read as answering the reason. -->
             <div class="modal-confirm-actions">
                 <button id="btn_swallow_prompt_yes" class="btn small btn-confirm-yes">Yes</button>
                 <button id="btn_swallow_prompt_no" class="btn small">No</button>
             </div>
+            <p class="modal-confirm-body swallow-prompt-reason">(NBM was selected under Diet)</p>
         </div>
     </div>
 
@@ -2396,7 +2398,7 @@
         </div>
     </div>
 
-    <script src="dist/bundle.js?v=cb8d793005"></script>
+    <script src="dist/bundle.js?v=6b37d58ccf"></script>
     <script src="plugins/redcap.js?v=9d05054b0a"></script>
     <script src="plugins/adds_calc.js?v=173607a73a"></script>
     <script src="plugins/importer.js?v=ea8289c39d"></script>

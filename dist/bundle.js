@@ -666,7 +666,7 @@
     const modsText = s.chk_use_mods && s.mods_details ? s.mods_details.toLowerCase() : "";
     const isModified = (param) => modsText !== "" && MOD_PATTERNS[param].test(modsText);
     const addVital = (list, txt, id, type, param) => {
-      if (isModified(param)) addCheck(`${txt} - MODS in use (${s.mods_details.trim()}); confirm within modification`, `mod_${id}`);
+      if (isModified(param)) addCheck(`${txt} - MODS in use (${s.mods_details.trim()})`, `mod_${id}`);
       else add(list, txt, id, type);
     };
     const bloodsReviewed = !s.chk_bloods_nil_sig && !["nil_sig", "not_checked", "no_comment"].includes(s.bloods_status);
@@ -761,7 +761,7 @@
         if (spo2 < 92) addVital(amber, `SpO2 ${spo2}% below target 94%`, "b_spo2", "amber", "spo2");
         else if (spo2 < 94) addCheck(`SpO2 ${spo2}% - below target 94%`, "chk_spo2");
       } else if (spo2 > 92) {
-        addCheck(`SpO2 ${spo2}% - above target 88-92%, review oxygen`, "chk_spo2");
+        addCheck(`SpO2 ${spo2}% - above target 88-92%`, "chk_spo2");
       }
     }
     const perf = (s.c_perf || "").toLowerCase();
@@ -897,7 +897,6 @@
       const isRed = s.neuroConcern === "severe";
       add(isRed ? red : amber, sentenceCase(txt), "neuroConcern", isRed ? "red" : "amber", s.neuroType_note);
     }
-    const REPLACE_PROMPT = "replace if not already given, then repeat level";
     const k = num(s.bl_k);
     const na = num(s.bl_na);
     const mg = num(s.bl_mg);
@@ -910,7 +909,7 @@
       if (k !== null && k >= 3 && k < normalRanges.k.low) toReplace.push(`K+ ${k}`);
       if (mg !== null && mg >= normalRanges.mg.low && mg < 0.8) toReplace.push(`Mg ${mg}`);
       if (phos !== null && phos >= 0.32 && phos < 0.5) toReplace.push(`PO4 ${phos}`);
-      if (toReplace.length) addCheck(`${toReplace.join(", ")} - ${REPLACE_PROMPT}`, "chk_replace");
+      if (toReplace.length && !(s.elec_replace_note || "").trim()) addCheck(`${toReplace.join(", ")} - mildly low`, "chk_replace");
       if (na !== null && na >= 125 && na < normalRanges.na.low) {
         addCheck(`Na ${na} - hyponatraemia; correction directed by the treating team`, "chk_na");
       } else if (na !== null && na > normalRanges.na.high && na <= 155) {
@@ -2777,8 +2776,9 @@
   function getScoringListRisks() {
     return activeIssues.filter((i) => i.scoresAs && !i.resolved).map((i) => ({ text: i.text, severity: i.scoresAs, gateId: i.gateId }));
   }
+  var ELECTROLYTE_PROMPT_KEY = "chk_replace";
   function getChecksForNote() {
-    return getActiveChecks().map((i) => i.text);
+    return getActiveChecks().filter((i) => i.key !== ELECTROLYTE_PROMPT_KEY).map((i) => i.text);
   }
   function clearActiveIssues() {
     activeIssues = [];
@@ -4472,6 +4472,7 @@
       });
     });
     $("pressor_ceased_time")?.addEventListener("input", compute);
+    $("elec_replace_note")?.addEventListener("input", compute);
     $("pressor_recent_other_note")?.addEventListener("input", compute);
     $("pressor_current_other_note")?.addEventListener("input", compute);
     const fluidInput = $("e_fluid");

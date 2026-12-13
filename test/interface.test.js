@@ -1064,7 +1064,8 @@ test('saturation is read against the target the patient is managed to', async ()
 
     // Above it is the harm the lower target exists to avoid.
     const over = await read('88_92', 96);
-    assert.match(over.said, /above target 88-92%, review oxygen/);
+    assert.match(over.said, /above target 88-92%/);
+    assert.doesNotMatch(over.said, /review oxygen/, 'names the value, does not direct oxygen');
 });
 
 test('an SpO2 target is only written down when it was actually chosen', async () => {
@@ -1506,6 +1507,36 @@ test('the note states each finding once, in the place that belongs to it', async
     assert.match(note, /^Checks: .*INR 3\.2 - target not documented/m, 'checks get their own line');
     assert.ok(note.indexOf('Checks:') < risksAt, 'above the risk section');
     assert.ok(!/- INR 3\.2 - target not documented/.test(note), 'and not bulleted as a risk');
+    close();
+});
+
+test('a mildly low electrolyte is flagged on screen only, and a quick pick records what was done', async () => {
+    // The value is on the Bloods line and the nurse's plan sits under it. Repeating it under
+    // Checks as an instruction read as nurses directing treatment already actioned.
+    const { window, document, close } = await loadTool();
+    type(window, 'ptName', 'ABC');
+    type(window, 'adds', '1');
+    type(window, 'bl_mg', '0.76');
+    await tick(window);
+
+    const strip = () => document.getElementById('bloods_checks_strip').textContent.replace(/\s+/g, ' ');
+    assert.match(strip(), /Mg 0\.76 - mildly low/, 'flagged softly on screen');
+
+    generateNote(window);
+    await tick(window);
+    let note = document.getElementById('summary').value;
+    assert.match(note, /Bloods.*Mg 0\.76/, 'the value is on the bloods line');
+    assert.ok(!/mildly low|replace if not/.test(note), 'and not repeated under Checks');
+
+    click(window, '#elec_replace_chips .quick-select[data-value="Replaced, repeat level ordered"]');
+    await tick(window);
+    assert.equal(document.getElementById('elec_replace_note').value, 'Replaced, repeat level ordered');
+    assert.ok(!/mildly low/.test(strip()), 'the flag goes once a plan is written');
+
+    generateNote(window);
+    await tick(window);
+    note = document.getElementById('summary').value;
+    assert.match(note, /^Electrolyte Plan: Replaced, repeat level ordered$/m);
     close();
 });
 

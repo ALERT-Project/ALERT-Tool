@@ -1317,6 +1317,7 @@ textarea { min-height: 80px; resize: vertical; max-height: 240px; }
   min-width: 60px;
 }
 .seg-btn:first-child { border-right: 1px solid var(--line); }
+.swallow-prompt-reason { margin: 12px 0 0; font-size: var(--fs-sm); color: var(--muted); }
 .seg-btn[data-value="false"].active,
 .seg-btn[data-value="no"].active { background: var(--muted); opacity: 0.8; color: white; border-color: var(--muted); } /* "no": Swallow Concern? */
 .seg-btn[data-value="true"].active { background: var(--accent); }

@@ -88,15 +88,25 @@ test('dangerous electrolytes are red', () => {
 test('PO4 below 0.32 is amber, 0.32-0.5 is only a check', () => {
     assert.equal(catOf({ bl_phos: '0.28' }), 'CAT 2');
     assert.equal(catOf({ bl_phos: '0.40' }), 'CAT 3');
-    assert.ok(hasCheck({ bl_phos: '0.40' }, 'PO4 0.4 - replace if not already given, then repeat level'));
+    assert.ok(hasCheck({ bl_phos: '0.40' }, 'PO4 0.4 - mildly low'));
 });
 
-test('a low K prompts replacement only if not already given, and asks for the repeat level', () => {
-    // Often the team has already replaced it by the time ALERT reviews. "Consider replacement"
-    // told them to do it again; the follow-up they need is the repeat level.
+test('a mildly low K is named, not instructed on', () => {
+    // Often the team has already replaced it by the time ALERT reviews, and telling them to
+    // replace it read as nurses directing treatment. The flag names the value and stops there.
     assert.equal(catOf({ bl_k: '3.3' }), 'CAT 3');
-    assert.ok(hasCheck({ bl_k: '3.3' }, 'K+ 3.3 - replace if not already given, then repeat level'));
-    assert.ok(!hasCheck({ bl_k: '3.3' }, 'consider replacement'));
+    assert.ok(hasCheck({ bl_k: '3.3' }, 'K+ 3.3 - mildly low'));
+    assert.ok(!hasCheck({ bl_k: '3.3' }, 'replace'));
+});
+
+test('an electrolyte plan clears the mildly-low flag', () => {
+    // Once the nurse says what was done, the prompt has done its job.
+    for (const note of ['Already replaced', 'Replaced, repeat level ordered', 'KCl 20mmol given']) {
+        assert.ok(!evaluate({ bl_k: '3.3', bl_mg: '0.75', elec_replace_note: note }).issues
+            .some(i => i.key === 'chk_replace'), note);
+    }
+    assert.ok(evaluate({ bl_k: '3.3', elec_replace_note: '   ' }).issues.some(i => i.key === 'chk_replace'),
+        'whitespace is not a plan');
 });
 
 test('lactate above 4 is red, 2 to 4 is amber', () => {
@@ -125,19 +135,19 @@ test('recorded rhythm rides along in the wording', () => {
     assert.ok(hasFlag({ c_hr: '118', c_hr_rhythm: 'AF' }, 'Tachycardia HR 118 (AF)'));
 });
 
-test('magnesium flags below 0.7 and prompts replacement between 0.7 and 0.8', () => {
+test('magnesium flags below 0.7 and is named as mildly low between 0.7 and 0.8', () => {
     assert.equal(catOf({ bl_mg: '0.62' }), 'CAT 2');
     assert.equal(catOf({ bl_mg: '0.75' }), 'CAT 3');
-    assert.ok(hasCheck({ bl_mg: '0.75' }, 'Mg 0.75 - replace if not already given, then repeat level'));
+    assert.ok(hasCheck({ bl_mg: '0.75' }, 'Mg 0.75 - mildly low'));
 });
 
-test('several low electrolytes share one check, with the prompt said once', () => {
-    // As three checks the note's Checks line read "K+ 3.3 - replace if not already given, then
-    // repeat level; Mg 0.75 - replace if not ..." - the same instruction three times over.
+test('several low electrolytes share one check, with the wording said once', () => {
+    // As three checks the strip read "K+ 3.3 - mildly low; Mg 0.75 - mildly low; ..." -
+    // the same words three times over.
     const checks = evaluate({ bl_k: '3.3', bl_mg: '0.75', bl_phos: '0.40' }).issues
         .filter(i => i.list === 'checks');
     assert.deepEqual(checks.map(c => c.text),
-        ['K+ 3.3, Mg 0.75, PO4 0.4 - replace if not already given, then repeat level']);
+        ['K+ 3.3, Mg 0.75, PO4 0.4 - mildly low']);
 });
 
 test('a magnesium of 0.8 or above prompts nothing', () => {
@@ -250,8 +260,8 @@ test('falling Hb adds context to a tachycardia without naming a cause', () => {
 test('interpretive blood rules stand down when bloods were not checked', () => {
     assert.equal(catOf({ bl_wcc: '18', bloods_status: 'not_checked' }), 'CAT 3');
     assert.equal(catOf({ bl_wcc: '18', chk_bloods_nil_sig: true }), 'CAT 3');
-    assert.ok(hasCheck({ bl_mg: '0.75' }, 'Mg 0.75 - replace'), 'sanity: it fires when checked');
-    assert.ok(!hasCheck({ bl_mg: '0.75', bloods_status: 'not_checked' }, 'Mg 0.75 - replace'));
+    assert.ok(hasCheck({ bl_mg: '0.75' }, 'Mg 0.75 - mildly low'), 'sanity: it fires when checked');
+    assert.ok(!hasCheck({ bl_mg: '0.75', bloods_status: 'not_checked' }, 'Mg 0.75 - mildly low'));
 });
 
 test('life-threatening electrolytes fire regardless of the bloods status', () => {
