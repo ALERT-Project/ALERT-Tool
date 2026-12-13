@@ -176,7 +176,7 @@ export function updateWardOptions() {
     const sel = $('ptWard');
     if (!sel) return;
     const currentVal = sel.value;
-    sel.innerHTML = '<option value="" selected disabled>Select Ward...</option>';
+    sel.innerHTML = '<option value="" selected disabled>Select ward</option>';
     const opts = (type === 'pre')
         ? ['ICU Pod 1', 'ICU Pod 2', 'ICU Pod 3', 'ICU Pod 4']
         : ['3A', '3B', '3C', '3D', '4A', '4B', '4C', '4D', '5A', '5B', '5C', '5D', '6A', '6B', '6C', '6D', '7A', '7B', '7C', '7D', 'SRS2A', 'SRS1A', 'SRSA', 'SRSB', 'Medihotel 5', 'Medihotel 6', 'Medihotel 7', 'Medihotel 8', 'Short Stay', 'Transit Lounge', 'Mental Health', 'CCU'];

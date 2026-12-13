@@ -22,7 +22,7 @@
          along with version.json; the status pill compares the two to tell an open tab that a
          newer version has been published. Edit alert-version by hand at a release. -->
     <meta name="alert-version" content="A9.5">
-    <meta name="alert-build" content="c499121ccc6c">
+    <meta name="alert-build" content="7f9ce896e4b4">
     <title>ALERT Nursing Risk Assessment Tool</title>
 
     <!-- The live tool and the pilot page are the same origin and are served the same bytes
@@ -41,7 +41,7 @@
          bar, which would put the clock on top of the sidebar. -->
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-    <link rel="stylesheet" href="src/css/style.css?v=24bc1113d8">
+    <link rel="stylesheet" href="src/css/style.css?v=b578f628fd">
     <script src="plugins/early.js?v=b95864b994"></script>
 </head>
 
@@ -318,6 +318,10 @@
             <div id="prevRisksBox" style="display:none;"></div>
 
             <div class="grid">
+                <!-- The six identifying fields have a row of their own, so each gets the width it needs: the
+                     SpO2 target only holds "≥94%" or "88-92%", and Ward was squeezed to "Sel..." beside
+                     Bed. See .pt-ident-row in style.css. -->
+                <div class="col-12 grid pt-ident-row">
                 <div class="col-2">
                     <label for="ptName">Initials</label>
                     <input id="ptName" type="text" autocomplete="off" maxlength="3" pattern="[A-Z]{3}" style="text-transform:uppercase" />
@@ -366,7 +370,7 @@
                 <div class="col-2" id="spo2TargetWrapper">
                     <label for="spo2_target">SpO2 target</label>
                     <select id="spo2_target">
-                        <option value="">Default: &ge;94%</option>
+                        <option value="">&ge;94%</option>
                         <option value="88_92">88-92%</option>
                     </select>
                 </div>
@@ -377,7 +381,7 @@
                     <div class="wb-ward">
                         <label for="ptWard">Ward</label>
                         <select id="ptWard">
-                            <option value="" selected disabled>Select Ward...</option>
+                            <option value="" selected disabled>Select ward</option>
                         </select>
                     </div>
                     <div class="wb-bed">
@@ -387,6 +391,7 @@
                              scraped rooms never appeared and couldn't be typed back in. -->
                         <input id="ptBed" type="text" maxlength="6" autocomplete="off" />
                     </div>
+                </div>
                 </div>
 
                 <div class="col-6" id="ptWardOtherWrapper" style="display:none;">
@@ -2384,7 +2389,7 @@
         </div>
     </div>
 
-    <script src="dist/bundle.js?v=ba43db3938"></script>
+    <script src="dist/bundle.js?v=16714ea5b3"></script>
     <script src="plugins/redcap.js?v=9d05054b0a"></script>
     <script src="plugins/adds_calc.js?v=173607a73a"></script>
     <script src="plugins/importer.js?v=8588aa7628"></script>

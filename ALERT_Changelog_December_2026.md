@@ -24,6 +24,11 @@ reload to pick up A9.5 itself.
 
 * **ICU LOS is asked for if it's blank.** It's often missed, and it scores. When you press Generate, the prompt that asks for initials and bloods now has an **ICU LOS (days)** row if the box on the form is empty. It's optional: leave it blank if you don't know it. A number typed there goes into the ICU LOS box on the form and counts exactly as if entered there. It's asked once per patient; Clear Data or importing a note starts it fresh.
 
+### 👤 Patient details row
+
+* **Ward has room now.** The SpO2 target box is narrower (it reads just **≥94%** or **88-92%**), and Ward and Bed get the space, so the ward name shows instead of "Sel...".
+* **Ward and Bed labels match the others** in the row, and in Quick Review Ward is highlighted along with Initials, URN and Bed.
+
 ### 📏 Shorter risk boxes
 
 * **Risk Assessment is about a quarter shorter, and every row is a matching pair.** ADDS now has a row of its own across the top, with the score, Calc, 0-4 and Enter MODS on one line (they wrap on a narrow screen). Below it, in pairs: Respiratory and Swallow; Neurological and Renal; Electrolyte and Infection; HAC and After-hours; Immobility and Frailty; and Vasoactive with Comorbidities. The empty space between each question and its buttons is gone too.

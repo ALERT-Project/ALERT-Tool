@@ -437,6 +437,7 @@ header h1 .logo-em {
    Scoped to the field's own label - the labels *inside* a segmented group are the options
    themselves and must keep their selected-state colour. */
 #section-patient .grid > div > label,
+#section-patient .ward-bed-pair label,
 #section-patient .rs-field > label {
   font-size: var(--fs-hint);
   font-weight: var(--fw-semibold);
@@ -525,6 +526,7 @@ body.quick-review-active #quickGrid {
    outlines itself until it's filled, and the completeness notice names what's missing. */
 #quickGrid #section-patient label[for="ptName"],
 #quickGrid #section-patient label[for="ptMrn"],
+#quickGrid #section-patient label[for="ptWard"],
 #quickGrid #section-patient label[for="ptBed"] { color: var(--ink); }
 
 /* --- Notice region -------------------------------------------------------------------
@@ -2375,6 +2377,19 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
 #section-patient .grid {
     row-gap: 10px;
     column-gap: 10px;
+}
+
+/* The identifying fields, sized to what they hold rather than six equal slots. The SpO2
+   target only ever reads "≥94%" or "88-92%", and most patients are on the default, so it is
+   the narrowest; Ward and Bed share the widest, so a ward name shows instead of "Sel...".
+   One field per line on a narrow screen, as before. */
+#section-patient .pt-ident-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 0.75fr) minmax(0, 1.9fr);
+}
+#section-patient .pt-ident-row > [class*="col-"] { grid-column: auto; }
+@media (max-width: 900px) {
+    #section-patient .pt-ident-row { grid-template-columns: minmax(0, 1fr); }
+    #section-patient .pt-ident-row > [class*="col-"] { grid-column: 1 / -1; }
 }
 
 #section-patient label {
