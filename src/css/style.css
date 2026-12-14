@@ -2711,6 +2711,19 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
    closing, and depends on someone remembering the confidential waste bin. The
    tool has no reason to be printed - its output goes to the DMR by clipboard -
    so an accidental Ctrl+P produces a notice rather than a patient's review. */
+/* The pilot's test banner - copied from the roster tool's .testbar, same stripes, same type. */
+.testbar {
+  margin: 0;
+  padding: 6px 14px;
+  text-align: center;
+  font-size: .85rem;
+  font-weight: 600;
+  color: #3b2a00;
+  background: repeating-linear-gradient(135deg, #ffd54a 0 14px, #ffe48a 14px 28px);
+}
+.testbar[hidden] { display: none; }
+.testbar a { color: #3b2a00; text-decoration: underline; font-weight: 700; }
+
 @media print {
     body * { visibility: hidden; }
     body::before {

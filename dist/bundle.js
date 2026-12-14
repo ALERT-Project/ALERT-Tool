@@ -1544,6 +1544,8 @@
     $("metaThemeColor")?.setAttribute("content", "#f59e0b");
     $("metaAppTitle")?.setAttribute("content", "A! Test");
     document.title = "ALERT Tool - PILOT";
+    const banner = $("pilotBanner");
+    if (banner) banner.hidden = false;
   }
   function checkBloodRanges() {
     for (const [key, range] of Object.entries(normalRanges)) {

@@ -3989,3 +3989,16 @@ test("A-E's ADDS shows the Risk Assessment score and cannot be typed into", asyn
     }
     close();
 });
+
+test('the pilot shows the test banner linking to the live tool; the live tool does not', async () => {
+    const pilot = await loadTool({ url: 'https://alert-project.github.io/alert-tool-testing/' });
+    const banner = pilot.document.getElementById('pilotBanner');
+    assert.equal(banner.hidden, false);
+    assert.match(banner.textContent, /looking for the live version of the tool\?/);
+    assert.equal(banner.querySelector('a').getAttribute('href'), 'https://alert-project.github.io/ALERT-Tool/');
+    pilot.close();
+
+    const live = await loadTool({ url: 'https://alert-project.github.io/ALERT-Tool/' });
+    assert.equal(live.document.getElementById('pilotBanner').hidden, true);
+    live.close();
+});

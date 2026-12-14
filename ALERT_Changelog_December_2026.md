@@ -9,6 +9,7 @@ reload to pick up A9.5 itself.
 
 ### ✓ Version and update checks (new in A9.5)
 
+* **The pilot page has a yellow striped banner** across the top, like the roster tool's test copy: "Test version - looking for the live version of the tool? Click here", linking to the live tool. The live tool doesn't show it.
 * **A small ✓ box in the top right**, beside Clear Data. Tap it to see the version and what it checks:
   * **Official address**: the tool was opened from its real link, not an old copy, a saved file or a lookalike.
   * **Not inside another website.**

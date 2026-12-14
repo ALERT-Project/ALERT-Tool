@@ -34,6 +34,10 @@ export function applyAppIcons() {
     // Standalone mode hides the URL bar, so the tab title is one of the few remaining
     // places the pilot can say what it is.
     document.title = 'ALERT Tool - PILOT';
+
+    // And across the top of the page, with the way to the live tool.
+    const banner = $('pilotBanner');
+    if (banner) banner.hidden = false;
 }
 
 export function checkBloodRanges() {

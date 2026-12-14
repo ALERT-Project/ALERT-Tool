@@ -22,7 +22,7 @@
          along with version.json; the status pill compares the two to tell an open tab that a
          newer version has been published. Edit alert-version by hand at a release. -->
     <meta name="alert-version" content="A9.5">
-    <meta name="alert-build" content="8de58eb5e7c4">
+    <meta name="alert-build" content="5ea78a8f8b16">
     <title>ALERT Nursing Risk Assessment Tool</title>
 
     <!-- The live tool and the pilot page are the same origin and are served the same bytes
@@ -41,11 +41,19 @@
          bar, which would put the clock on top of the sidebar. -->
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-    <link rel="stylesheet" href="src/css/style.css?v=a2587bc53c">
+    <link rel="stylesheet" href="src/css/style.css?v=6d865a7a0a">
     <script src="plugins/early.js?v=b95864b994"></script>
 </head>
 
 <body>
+
+    <!-- Pilot only: the same striped bar as the roster tool's test copy. Shown by applyAppIcons()
+         in ui.js when the page is served from the pilot address; hidden everywhere else, and not
+         printed (nothing on this page prints). -->
+    <div id="pilotBanner" class="testbar" role="status" hidden>
+        Test version - looking for the live version of the tool?
+        <a href="https://alert-project.github.io/ALERT-Tool/">Click here</a>
+    </div>
 
     <nav class="sidebar">
         <div class="sidebar-logo" id="sidebarLogo">!
@@ -2398,7 +2406,7 @@
         </div>
     </div>
 
-    <script src="dist/bundle.js?v=6b37d58ccf"></script>
+    <script src="dist/bundle.js?v=868e7cecd3"></script>
     <script src="plugins/redcap.js?v=9d05054b0a"></script>
     <script src="plugins/adds_calc.js?v=173607a73a"></script>
     <script src="plugins/importer.js?v=ea8289c39d"></script>
