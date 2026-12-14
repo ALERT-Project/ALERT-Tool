@@ -1,25 +1,24 @@
-# ALERT Tool Changelog: A9.5 (13 December 2026)
+# ALERT Tool Changelog: A9.6 (14 December 2026)
 
-Everything since A9.4: the Swallow box and trache interfaces (live from 10-12 December), the
-security hardening (live from 13 December), and this release's version and update checks.
+Everything since A9.5 (13 December). Mostly layout and ease of use, plus a few changes to how
+things score - listed first. An open tab will say "Update available, reload between patients";
+no hard refresh needed.
 
-**From this version on, nobody needs to hard-refresh after a release.** An open tab notices
-a newer version within about 10 minutes and offers to reload. Everyone does need **one** last
-reload to pick up A9.5 itself.
+### ⚠️ Read this first: scoring and wording changes
 
-### ✓ Version and update checks (new in A9.5)
+* **A new irregular rhythm no longer scores.** The "New?" question under an irregular HR, whose Yes raised the amber "New irregular rhythm" flag, is gone. An irregular rhythm doesn't score at all now; record a new arrhythmia in C's Add details and raise the category by hand if needed.
+* **Swallow is now "Swallow Concern?" Yes / No.** Yes scores amber and opens the actions (SP referred, NBM, upright...), written on the risk line as before. No, or blank, writes nothing. "Not yet assessed" is gone, along with its Patient Factors line.
+* **A mildly low K, Mg or PO4 is named, not instructed on.** The check reads e.g. "K+ 3.3 - mildly low" instead of "replace if not already given, then repeat level". It shows on screen only - the value is already on the note's Bloods line - and disappears once anything is written in the Electrolyte Plan box. Two quick picks fill that box: "Already replaced" and "Replaced, repeat level ordered".
+* Two other checks are shorter: "SpO2 96% - above target 88-92%" (no "review oxygen") and the MODS check no longer adds "confirm within modification".
 
-* **The pilot page has a yellow striped banner** across the top, like the roster tool's test copy: "Test version - click here for live version", linking to the live tool. The live tool doesn't show it.
-* **A small ✓ box in the top right**, beside Clear Data. Tap it to see the version and what it checks:
-  * **Official address**: the tool was opened from its real link, not an old copy, a saved file or a lookalike.
-  * **Not inside another website.**
-  * **Content protection on**: the browser is enforcing the tool's security policy.
-  * **Up to date**: no newer version has been published.
-* It turns **amber** and reads **↻ Update available, reload between patients** when a newer version is out, or shows **!** when a check fails (the panel says which).
-* **"A new version of the ALERT tool is available"**: when a release goes out, an open tab says so within about 10 minutes (sooner when you switch back to it). Reload when you're between patients. The notice sits below anything about the patient.
-* To do this, the tool reads one small file (`version.json`) from its own address. It sends nothing, and the browser blocks any connection to anywhere else. The Data Handling Statement is updated to say so.
-* Each release now gives its files new addresses, so a browser can't mix old and new files in the minutes after a release.
+### 🫁 Tracheostomy fix
 
+* **Adding a tracheostomy no longer makes three of them.** One press of the tracheostomy button (or choosing Trache / Lary in the oxygen box) used to add three device rows, two with "Tracheostomy" typed in as the detail, so the note said it five times. It now adds one row, and the detail box holds only "New" for a new tracheostomy, or whatever you type.
+
+### 🥄 Swallow Concern? and NBM
+
+* **"Swallow Concern?" Yes / No**, like the other Risk Assessment boxes (see above).
+* **Pressing NBM under Diet asks "Any swallowing concerns?"** if Swallow hasn't been answered: Yes sets Swallow to Yes and takes you to it; No sets it to No.
 
 ### 📝 Generating the DMR note
 
@@ -44,8 +43,8 @@ reload to pick up A9.5 itself.
 * **One level of boxes.** Each letter is still a card, but the fields inside it are no longer boxes of their own, and the lines between the letters are gone. The section is about a sixth shorter.
 * **Comments open on demand:** each letter has an "Add details" button, as the risk boxes do, instead of an empty comments box. One already written stays open.
 * **Quick-pick chips are joined to the box they fill in:** small touching buttons hanging from the bottom-left of their box, all one width unless a label needs more, with the outer corners rounded to match the box. No chip is left alone on a line: C and E are now two fields across like B and D, Oxygen Device is three by three (prongs, prongs, high flow), and on a phone larger sets go three to a row. "Sleeping at time of review" is shortened to "Asleep" on its button (the note still says it in full). The same applies to the patient factors (Mobility, Diet, Bowels...) and Today / Yesterday under the dates.
-* **RR, HR and NIBP's trend arrows (↑ ↓ →) sit on the label line**, so their boxes get the full width.
-* **HR's Reg / Irr are chips in HR's own set**, not a separate box; the rhythm still prints with the HR ("HR 96 (Irregular)"). **The "New?" question under an irregular rhythm is gone, and with it the amber "New irregular rhythm" flag** - an irregular rhythm no longer scores in any way. Record a new arrhythmia in Add details, and raise the category by hand if needed.
+* **RR, HR and NIBP's trend arrows (↑ ↓ →) sit inside the box**, at its right-hand end, so the boxes get the column's full width.
+* **HR's Reg / Irr are chips in HR's own set**, not a separate box; press again to clear. The rhythm still prints with the HR ("HR 96 (irregular)"). No "New?" question follows (see Read this first).
 * **ADDS in A-E is a reference only**: it shows the score entered in Risk Assessment, with a "Change in Risk Assessment" button to go up and change it.
 * Mobility, Diet and Bowels no longer have placeholder text.
 * **Better grammar in A-E.** Chips added after a comma start lower case ("Cool, poorly perfused, thready pulses"), and in the note each A-E line starts with a capital and runs on in lower case ("C: HR 70s, NIBP 120/64, cool, poorly perfused", "E: Temp afebrile"); abbreviations like GCS, SpO2 and NBM keep their capitals. The C line no longer says "Perf", which could be misread.
@@ -64,17 +63,41 @@ reload to pick up A9.5 itself.
 * **The ADDS calculator's chips work like the rest of the tool's**: attached under each box, touching, rounded at the outer corners, the eight oxygen chips still on one line; its cards no longer have a teal edge. On a phone, Alert / Voice / Pain / Unresp sit in one row.
 * **The ADDS calculator has a new look.** A teal header that shows the running total, white cards, bigger boxes and buttons that are easy to hit, and each score in a coloured badge (grey 0, amber 1, orange 2, red 3, solid red for MET). It keeps its familiar single column and width, sitting under the ADDS score. Blood pressure is two small boxes at the left, written the usual way: SBP / DBP.
 
+### 🧪 Pilot page
+
+* **The pilot page has a yellow striped banner** across the top, like the roster tool's test copy: "Test version - click here for live version", linking to the live tool. The live tool doesn't show it.
+
+# ALERT Tool Changelog: A9.5 (13 December 2026)
+
+Everything since A9.4: the Swallow box and trache interfaces (live from 10-12 December), the
+security hardening (live from 13 December), and this release's version and update checks.
+
+**From this version on, nobody needs to hard-refresh after a release.** An open tab notices
+a newer version within about 10 minutes and offers to reload. Everyone does need **one** last
+reload to pick up A9.5 itself.
+
+### ✓ Version and update checks (new in A9.5)
+
+* **A small ✓ box in the top right**, beside Clear Data. Tap it to see the version and what it checks:
+  * **Official address**: the tool was opened from its real link, not an old copy, a saved file or a lookalike.
+  * **Not inside another website.**
+  * **Content protection on**: the browser is enforcing the tool's security policy.
+  * **Up to date**: no newer version has been published.
+* It turns **amber** and reads **↻ Update available, reload between patients** when a newer version is out, or shows **!** when a check fails (the panel says which).
+* **"A new version of the ALERT tool is available"**: when a release goes out, an open tab says so within about 10 minutes (sooner when you switch back to it). Reload when you're between patients. The notice sits below anything about the patient.
+* To do this, the tool reads one small file (`version.json`) from its own address. It sends nothing, and the browser blocks any connection to anywhere else. The Data Handling Statement is updated to say so.
+* Each release now gives its files new addresses, so a browser can't mix old and new files in the minutes after a release.
+
+
 ### 🥄 Swallow has its own box
 
-* **New "Swallow Concern?" box in Risk Assessment**, beside Respiratory, answered Yes / No like the other boxes. It used to be "Poor Swallow?" inside the respiratory drawer, which was only seen once a respiratory concern had been raised. Aspiration readmissions this year were in patients who looked fine from a respiratory point of view.
-* **Yes scores amber** (the same weight the old toggle had) and opens optional actions: SP referred, NBM, modified diet/fluids, upright for intake, supervised meals, oral intake only when alert, plus a details box. It's written as a risk with the actions in brackets, e.g. `Swallow concern - aspiration risk (SP referred, upright for intake)`.
-* **No, or left blank, writes nothing** about swallow.
-* **Pressing NBM under Diet asks "Any swallowing concerns?"** if Swallow hasn't been answered: Yes sets Swallow to Yes and takes you to it; No sets it to No.
+* **New Swallow box in Risk Assessment**, next to Respiratory: **Not yet assessed / Concerns**. It used to be "Poor Swallow?" inside the respiratory drawer, which was only seen once a respiratory concern had been raised. Aspiration readmissions this year were in patients who looked fine from a respiratory point of view. There is no Cleared option: a cleared swallow is the default and needs nothing in the note.
+* **Only Concerns scores** (amber, the same weight the old toggle had). It is written as a risk, with the actions pressed and any details in brackets, e.g. `Swallow concern - aspiration risk (SP referred, upright for intake)`.
+* **Not yet assessed never scores and is never written as such**, because it can't be told apart from an oversight. Actions pressed under it go under **Patient Factors**, e.g. `Swallow: NBM, upright for intake`. If nothing is pressed, or the box is left blank, nothing about swallow goes in the note.
+* **Swallow is no longer written under A-E.**
+* **Optional actions** appear for Not yet assessed or Concerns: SP referred (Concerns only), NBM, modified diet/fluids, upright for intake, supervised meals, oral intake only when alert, plus a free-text details box.
+* **The Risk Assessment boxes are now two wide** instead of three, so each box and its drawer has more room.
 * A swallow concern in the last note comes back on the Swallow box, carried forward like the other concerns. The last reviewer's actions are not carried.
-
-### 🫁 Tracheostomy fix
-
-* **Adding a tracheostomy no longer makes three of them.** One press of "+ Tracheostomy" (or choosing Trache / Lary in the oxygen box) used to add three device rows, two with "Tracheostomy" typed in as the detail, so the note said it five times. It now adds one row, and the detail box holds only "New" for a new tracheostomy, or whatever you type.
 
 ### 🫁 Trache / Lary: what's attached
 

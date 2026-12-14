@@ -3790,7 +3790,8 @@ test('status pill: names the version, and says plainly when this is not the offi
     click(window, pill);
     const panel = document.getElementById('statusPanel');
     assert.equal(panel.hidden, false);
-    assert.match(panel.textContent, /ALERT Tool A9\.5/, 'the version is in the panel');
+    const version = document.querySelector('meta[name="alert-version"]').content;
+    assert.ok(panel.textContent.includes(`ALERT Tool ${version}`), 'the version is in the panel');
     assert.match(panel.textContent, /Not the official address/);
     assert.match(panel.textContent, /official, current copy of the tool\.$/);
     assert.ok(!/threat|guarantee|Build /.test(panel.textContent), 'no alarming small print');
