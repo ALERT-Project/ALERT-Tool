@@ -21,7 +21,7 @@
          along with version.json; the status pill compares the two to tell an open tab that a
          newer version has been published. Edit alert-version by hand at a release. -->
     <meta name="alert-version" content="A9.6">
-    <meta name="alert-build" content="7be309656dfa">
+    <meta name="alert-build" content="cdd726501c89">
     <title>ALERT Nursing Risk Assessment Tool</title>
 
     <!-- The live tool and the pilot page are the same origin and are served the same bytes
@@ -40,7 +40,7 @@
          bar, which would put the clock on top of the sidebar. -->
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-    <link rel="stylesheet" href="src/css/style.css?v=88b7e39c52">
+    <link rel="stylesheet" href="src/css/style.css?v=a2d1347e47">
     <script src="plugins/early.js?v=b95864b994"></script>
 </head>
 
@@ -1271,7 +1271,9 @@
                         <div class="input-box atoe-adds-ref"><label for="atoe_adds">ADDS</label>
                             <div class="atoe-adds-row">
                                 <input id="atoe_adds" type="number" readonly tabindex="-1" aria-readonly="true" />
-                                <button type="button" class="btn small" id="btnGoToAdds">Change in Risk Assessment ↑</button>
+                                <!-- A note, not a button: nothing here needs doing, and a button read as an
+                                     instruction to go and change the score. The link is there if wanted. -->
+                                <span class="atoe-adds-note">← copied from <button type="button" class="link-btn" id="btnGoToAdds">Risk Assessment above</button></span>
                             </div>
                         </div>
                     </div>

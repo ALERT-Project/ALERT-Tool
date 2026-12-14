@@ -2293,6 +2293,9 @@ hr { border: none; height: 1px; background-color: var(--line); margin: 24px 0 18
 .atoe-adds-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 #panel_ae #atoe_adds { width: 90px; flex: none; background: var(--bg); color: var(--ink); font-weight: var(--fw-semibold); cursor: default; }
 #panel_ae #atoe_adds:focus { box-shadow: none; border-color: var(--line); }
+.atoe-adds-note { font-size: var(--fs-sm); color: var(--muted); }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
+.link-btn:hover { color: var(--ink); }
 
 /* --- Unified Risk Gates Grid --- */
 /* Two wide since Swallow made it thirteen boxes: three wide left one alone on the last row,
