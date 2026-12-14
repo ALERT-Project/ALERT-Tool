@@ -21,7 +21,7 @@
          along with version.json; the status pill compares the two to tell an open tab that a
          newer version has been published. Edit alert-version by hand at a release. -->
     <meta name="alert-version" content="A9.6">
-    <meta name="alert-build" content="9fbec3d9a247">
+    <meta name="alert-build" content="63e0f5289ff2">
     <title>ALERT Nursing Risk Assessment Tool</title>
 
     <!-- The live tool and the pilot page are the same origin and are served the same bytes
@@ -125,10 +125,10 @@
 
     <div
         style="background:var(--bg); border-bottom:1px solid var(--line); padding:6px 20px; font-size:var(--fs-xs); color:var(--muted); line-height:1.4; text-align:center;">
-        <strong style="color:var(--ink);">Tool info:</strong> • <strong style="color:var(--ink);">Privacy:</strong> 🔒
-        Enter initials + last 3 URN digits only (no PHI) • <strong style="color:var(--ink);">Purpose:</strong> 📊 QI /
-        clinical decision support tool • <strong style="color:var(--ink);">Data:</strong> 💾 Local session only, data
-        not transmitted or saved, auto-deletes on close
+        <!-- "No patient data", not "nothing": the REDCap button sends the score and ward codes,
+             never anything that identifies the patient. -->
+        🔒 Initials + last 3 URN digits only • 💾 No patient data saved or sent, cleared when the tab closes
+        • 📊 Clinical decision support
     </div>
 
     <main class="container" role="main">
@@ -2354,7 +2354,7 @@
                 <div id="review_prompt_initials" class="prompt-row prompt-row-inline">
                     <span class="prompt-row-icon" aria-hidden="true">✍️</span>
                     <label id="review_prompt_initials_label" class="prompt-row-label" for="promptReviewerInitials">
-                        Initials<span class="prompt-row-hint">(This is for Excel handover line only)</span>
+                        Reviewer initials<span class="prompt-row-hint">(Not saved, for Excel handover line only)</span>
                     </label>
                     <input id="promptReviewerInitials" class="prompt-row-initials" type="text" maxlength="3"
                         autocomplete="off" style="text-transform:uppercase" />
