@@ -3968,7 +3968,7 @@ test('Reg / Irr are chips in the HR set: one at a time, press again to clear, pr
     assert.ok(reg.classList.contains('active') && !irr.classList.contains('active'));
     generateNote(window);
     await tick(window);
-    assert.match(document.getElementById('summary').value, /C: HR 96 \(Regular\)/);
+    assert.match(document.getElementById('summary').value, /C: HR 96 \(regular\)/);
     click(window, reg);
     await tick(window);
     assert.equal(document.getElementById('c_hr_rhythm').value, '', 'pressed again, it clears');
@@ -3994,11 +3994,49 @@ test('the pilot shows the test banner linking to the live tool; the live tool do
     const pilot = await loadTool({ url: 'https://alert-project.github.io/alert-tool-testing/' });
     const banner = pilot.document.getElementById('pilotBanner');
     assert.equal(banner.hidden, false);
-    assert.match(banner.textContent.replace(/\s+/g, ' '), /Test version - click here for Live version/);
+    assert.match(banner.textContent.replace(/\s+/g, ' '), /Test version - click here for live version/);
     assert.equal(banner.querySelector('a').getAttribute('href'), 'https://alert-project.github.io/ALERT-Tool/');
     pilot.close();
 
     const live = await loadTool({ url: 'https://alert-project.github.io/ALERT-Tool/' });
     assert.equal(live.document.getElementById('pilotBanner').hidden, true);
     live.close();
+});
+
+
+// --- A-E grammar: one sentence per line ---------------------------------------------------------
+test('chips added after a comma start lower case; abbreviations keep their capitals', async () => {
+    const { window, document, close } = await loadTool();
+    for (const v of ['Cool, poorly perfused', 'Thready pulses', 'Normal colour']) {
+        click(window, `.quick-select[data-target="c_perf"][data-value="${v}"]`);
+    }
+    assert.equal(document.getElementById('c_perf').value, 'Cool, poorly perfused, thready pulses, normal colour');
+    click(window, '.quick-select[data-target="d_alert"][data-value="Alert"]');
+    click(window, '.quick-select[data-target="d_alert"][data-value="GCS 15"]');
+    assert.equal(document.getElementById('d_alert').value, 'Alert, GCS 15', 'GCS keeps its capitals');
+    close();
+});
+
+test('each A-E line in the note: capital to start, lower case after commas, no "Perf" label', async () => {
+    const { window, document, close } = await loadTool();
+    type(window, 'c_hr', '70s');
+    type(window, 'c_nibp', '120/64');
+    type(window, 'c_perf', 'Cool, poorly perfused, Thready pulses, Normal colour');
+    type(window, 'e_temp', 'Afebrile');
+    type(window, 'b_rr', '15-20');
+    type(window, 'b_spo2', '>94%');
+    type(window, 'b_device', 'RA');
+    type(window, 'b_wob', 'Normal');
+    type(window, 'd_alert', 'Alert');
+    type(window, 'd_pain', 'No pain');
+    await tick(window);
+    generateNote(window);
+    await tick(window);
+    const note = document.getElementById('summary').value;
+    assert.match(note, /^C: HR 70s, NIBP 120\/64, cool, poorly perfused, thready pulses, normal colour$/m);
+    assert.ok(!/Perf /.test(note), 'no "Perf" label');
+    assert.match(note, /^B: RR 15-20, SpO2 >94%, RA, WOB: normal$/m, 'abbreviations keep their capitals');
+    assert.match(note, /^D: Alert, no pain$/m);
+    assert.match(note, /^E: Temp afebrile$/m);
+    close();
 });

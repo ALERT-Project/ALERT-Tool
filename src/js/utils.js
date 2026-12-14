@@ -154,6 +154,31 @@ export function escapeHtml(value) {
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+// A word that keeps its capitals: an abbreviation or a value, not ordinary prose - two or more
+// capitals (GCS, NBM, SpO2 has a digit too, NG Feed's "NG"), any digit, or a leading symbol
+// (>94%, <3s). Everything else is an ordinary word and can take a lower-case first letter.
+function keepsCapitals(word) {
+    return /[A-Z].*[A-Z]/.test(word) || /\d/.test(word) || /^[^A-Za-z]/.test(word);
+}
+
+// "Normal colour" -> "normal colour", "GCS 15" stays. For a chip added after a comma, and for a
+// value following its label ("Temp afebrile"), where a capital mid-sentence is bad grammar.
+export function lowerFirstWord(text) {
+    const s = String(text ?? '');
+    const word = (s.match(/^\S+/) || [''])[0];
+    if (!word || keepsCapitals(word)) return s;
+    return s.charAt(0).toLowerCase() + s.slice(1);
+}
+
+// One A-E line of the note: a capital to start, then lower case after every comma - "C: HR 70s,
+// NIBP 120/64, cool, poorly perfused, thready pulses, normal colour". Abbreviations keep theirs.
+export function tidyListLine(body) {
+    const parts = String(body ?? '').split(', ');
+    const tidied = parts.map((p, i) => (i === 0 ? p : lowerFirstWord(p)));
+    const line = tidied.join(', ');
+    return line.charAt(0).toUpperCase() + line.slice(1);
+}
+
 export function showToast(msg, timeout = 2500) {
     const t = $('toast');
     if (t) {

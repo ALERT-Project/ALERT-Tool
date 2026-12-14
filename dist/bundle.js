@@ -114,6 +114,21 @@
   function escapeHtml(value) {
     return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
+  function keepsCapitals(word) {
+    return /[A-Z].*[A-Z]/.test(word) || /\d/.test(word) || /^[^A-Za-z]/.test(word);
+  }
+  function lowerFirstWord(text) {
+    const s = String(text ?? "");
+    const word = (s.match(/^\S+/) || [""])[0];
+    if (!word || keepsCapitals(word)) return s;
+    return s.charAt(0).toLowerCase() + s.slice(1);
+  }
+  function tidyListLine(body) {
+    const parts = String(body ?? "").split(", ");
+    const tidied = parts.map((p, i) => i === 0 ? p : lowerFirstWord(p));
+    const line = tidied.join(", ");
+    return line.charAt(0).toUpperCase() + line.slice(1);
+  }
   function showToast(msg, timeout = 2500) {
     const t = $("toast");
     if (t) {
@@ -3466,24 +3481,24 @@
       if (s.mods_score) addLine(`MODS: ${s.mods_score}${s.mods_details ? ` (${s.mods_details})` : ""}`);
     } else if (s.adds) addLine(`ADDS: ${s.adds}`);
     const aeDetailAt = lines.length;
-    if (s.airway_a) addLine(`A: ${s.airway_a}`);
+    if (s.airway_a) addLine(`A: ${tidyListLine(s.airway_a)}`);
     else if (s.a_comment) addLine(`A:`);
     if (s.a_comment) addLine(`  - ${s.a_comment}`);
     let b = [];
     if (s.b_rr) b.push(`RR ${s.b_rr}`);
     if (s.b_spo2) b.push(`SpO2 ${s.b_spo2}`);
     if (s.b_device) b.push(s.b_device);
-    if (s.b_wob) b.push(`WOB: ${s.b_wob}`);
-    if (s.b_cough) b.push(`Cough: ${s.b_cough}`);
-    if (b.length) addLine(`B: ${b.join(", ")}`);
+    if (s.b_wob) b.push(`WOB: ${lowerFirstWord(s.b_wob)}`);
+    if (s.b_cough) b.push(`Cough: ${lowerFirstWord(s.b_cough)}`);
+    if (b.length) addLine(`B: ${tidyListLine(b.join(", "))}`);
     else if (s.b_comment) addLine(`B:`);
     if (s.b_comment) addLine(`  - ${s.b_comment}`);
     let c = [];
-    if (s.c_hr) c.push(`HR ${s.c_hr}${s.c_hr_rhythm ? ` (${s.c_hr_rhythm})` : ""}`);
+    if (s.c_hr) c.push(`HR ${s.c_hr}${s.c_hr_rhythm ? ` (${lowerFirstWord(s.c_hr_rhythm)})` : ""}`);
     if (s.c_nibp) c.push(`NIBP ${s.c_nibp}`);
     if (s.c_cr) c.push(`CR ${s.c_cr}`);
-    if (s.c_perf) c.push(`Perf ${s.c_perf}`);
-    if (c.length) addLine(`C: ${c.join(", ")}`);
+    if (s.c_perf) c.push(s.c_perf);
+    if (c.length) addLine(`C: ${tidyListLine(c.join(", "))}`);
     else if (s.c_comment) addLine(`C:`);
     if (s.c_comment) addLine(`  - ${s.c_comment}`);
     let d = [];
@@ -3492,17 +3507,17 @@
       if (s.d_pain.toLowerCase() === "no pain") {
         d.push("No pain");
       } else {
-        d.push(`Pain: ${s.d_pain}`);
+        d.push(`Pain: ${lowerFirstWord(s.d_pain)}`);
       }
     }
-    if (d.length) addLine(`D: ${d.join(", ")}`);
+    if (d.length) addLine(`D: ${tidyListLine(d.join(", "))}`);
     else if (s.d_comment) addLine(`D:`);
     if (s.d_comment) addLine(`  - ${s.d_comment}`);
     let e = [];
-    if (s.e_temp) e.push(`Temp ${s.e_temp}`);
-    if (s.e_uop) e.push(`UOP ${s.e_uop}`);
+    if (s.e_temp) e.push(`Temp ${lowerFirstWord(s.e_temp)}`);
+    if (s.e_uop) e.push(`UOP ${lowerFirstWord(s.e_uop)}`);
     if (s.e_bsl) e.push(`BSL ${s.e_bsl}`);
-    if (e.length) addLine(`E: ${e.join(", ")}`);
+    if (e.length) addLine(`E: ${tidyListLine(e.join(", "))}`);
     else if (s.e_comment) addLine(`E:`);
     if (s.e_comment) addLine(`  - ${s.e_comment}`);
     if (lines.length === aeHeaderAt + 1) lines.length = aeHeaderAt;
@@ -4523,7 +4538,7 @@
           if (target) {
             if (btn.dataset.stack === "true") {
               const current = target.value;
-              if (!alreadyStacked(current, btn.dataset.value)) target.value = current ? `${current}, ${btn.dataset.value}` : btn.dataset.value;
+              if (!alreadyStacked(current, btn.dataset.value)) target.value = current ? `${current}, ${lowerFirstWord(btn.dataset.value)}` : btn.dataset.value;
             } else {
               target.value = btn.dataset.value;
             }
@@ -4548,7 +4563,7 @@
           if (target) {
             const val = btn.dataset.value;
             if (btn.dataset.stack === "true") {
-              if (!alreadyStacked(target.value, val)) target.value = target.value ? `${target.value}, ${val}` : val;
+              if (!alreadyStacked(target.value, val)) target.value = target.value ? `${target.value}, ${lowerFirstWord(val)}` : val;
             } else {
               target.value = val;
             }

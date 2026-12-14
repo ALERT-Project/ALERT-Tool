@@ -9,7 +9,7 @@ reload to pick up A9.5 itself.
 
 ### ✓ Version and update checks (new in A9.5)
 
-* **The pilot page has a yellow striped banner** across the top, like the roster tool's test copy: "Test version - click here for Live version", linking to the live tool. The live tool doesn't show it.
+* **The pilot page has a yellow striped banner** across the top, like the roster tool's test copy: "Test version - click here for live version", linking to the live tool. The live tool doesn't show it.
 * **A small ✓ box in the top right**, beside Clear Data. Tap it to see the version and what it checks:
   * **Official address**: the tool was opened from its real link, not an old copy, a saved file or a lookalike.
   * **Not inside another website.**
@@ -48,6 +48,7 @@ reload to pick up A9.5 itself.
 * **HR's Reg / Irr are chips in HR's own set**, not a separate box; the rhythm still prints with the HR ("HR 96 (Irregular)"). **The "New?" question under an irregular rhythm is gone, and with it the amber "New irregular rhythm" flag** - an irregular rhythm no longer scores in any way. Record a new arrhythmia in Add details, and raise the category by hand if needed.
 * **ADDS in A-E is a reference only**: it shows the score entered in Risk Assessment, with a "Change in Risk Assessment" button to go up and change it.
 * Mobility, Diet and Bowels no longer have placeholder text.
+* **Better grammar in A-E.** Chips added after a comma start lower case ("Cool, poorly perfused, thready pulses"), and in the note each A-E line starts with a capital and runs on in lower case ("C: HR 70s, NIBP 120/64, cool, poorly perfused", "E: Temp afebrile"); abbreviations like GCS, SpO2 and NBM keep their capitals. The C line no longer says "Perf", which could be misread.
 * **The letter headings are blue** with a line under them, so A, B, C, D and E stand out from the field labels.
 * Clear Data / Next Patient now closes any "Add details" box it empties.
 

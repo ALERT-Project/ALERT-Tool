@@ -5,7 +5,7 @@
    MIT License - https://opensource.org/licenses/MIT
    ========================================= */
 
-import { $, debounce, showToast, disableAutofill, timeHHMM, escapeHtml } from './utils.js';
+import { $, debounce, showToast, disableAutofill, timeHHMM, escapeHtml, lowerFirstWord } from './utils.js';
 import { setNotice, clearNotice, NOTICE_PRIORITY } from './notices.js';
 import { ACCORDION_KEY, staticInputs, segmentedInputs, toggleInputs, SELF_DERIVED_RISK, NUMBER_DERIVED_RISK, FIELD_BACKED_FACTOR, VITAL_SIGN_RISK} from './config.js';
 import {
@@ -944,7 +944,8 @@ function initialize() {
                 if (target) {
                     if (btn.dataset.stack === "true") {
                         const current = target.value;
-                        if (!alreadyStacked(current, btn.dataset.value)) target.value = current ? `${current}, ${btn.dataset.value}` : btn.dataset.value;
+                        // A chip added after a comma starts lower case ("Cool, thready pulses").
+                        if (!alreadyStacked(current, btn.dataset.value)) target.value = current ? `${current}, ${lowerFirstWord(btn.dataset.value)}` : btn.dataset.value;
                     } else { target.value = btn.dataset.value; }
                     target.dispatchEvent(new Event('input'));
                 }
@@ -970,7 +971,8 @@ function initialize() {
                 if (target) {
                     const val = btn.dataset.value;
                     if (btn.dataset.stack === "true") {
-                        if (!alreadyStacked(target.value, val)) target.value = target.value ? `${target.value}, ${val}` : val;
+                        // A chip added after a comma starts lower case ("Cool, thready pulses").
+                        if (!alreadyStacked(target.value, val)) target.value = target.value ? `${target.value}, ${lowerFirstWord(val)}` : val;
                     } else { target.value = val; }
                     target.dispatchEvent(new Event('input'));
                     if (targetId === 'lactate_trend') {

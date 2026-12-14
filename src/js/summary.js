@@ -5,7 +5,7 @@
    MIT License - https://opensource.org/licenses/MIT
    ========================================= */
 
-import { $, nowTimeStr, todayDateStr, formatDateDDMMYYYY, num, toDmrSafeText, wardLabel } from './utils.js';
+import { $, nowTimeStr, todayDateStr, formatDateDDMMYYYY, num, toDmrSafeText, wardLabel, lowerFirstWord, tidyListLine } from './utils.js';
 import { comorbMap, NOTE_BLOOD_LABELS, SWALLOW_ACTIONS } from './config.js';
 
 // What a risk line is about: the label before the first bracket, colon or " - ". Used to tell
@@ -165,7 +165,10 @@ export function generateSummary(s, cat, wardTimeTxt, red, amber, suppressed, act
     // Where the A-E lines start, so a note carrying only a score can drop the heading below.
     const aeDetailAt = lines.length;
 
-    if (s.airway_a) addLine(`A: ${s.airway_a}`);
+    // Each line reads as one sentence: a capital to start, lower case after the commas, and a
+    // value after its label in lower case too ("Temp afebrile", "WOB: normal") - see
+    // tidyListLine in utils.js. Abbreviations (GCS, SpO2, NBM...) keep their capitals.
+    if (s.airway_a) addLine(`A: ${tidyListLine(s.airway_a)}`);
     else if (s.a_comment) addLine(`A:`);
     if (s.a_comment) addLine(`  - ${s.a_comment}`);
 
@@ -173,18 +176,20 @@ export function generateSummary(s, cat, wardTimeTxt, red, amber, suppressed, act
     if (s.b_rr) b.push(`RR ${s.b_rr}`);
     if (s.b_spo2) b.push(`SpO2 ${s.b_spo2}`);
     if (s.b_device) b.push(s.b_device);
-    if (s.b_wob) b.push(`WOB: ${s.b_wob}`);
-    if (s.b_cough) b.push(`Cough: ${s.b_cough}`);
-    if (b.length) addLine(`B: ${b.join(', ')}`);
+    if (s.b_wob) b.push(`WOB: ${lowerFirstWord(s.b_wob)}`);
+    if (s.b_cough) b.push(`Cough: ${lowerFirstWord(s.b_cough)}`);
+    if (b.length) addLine(`B: ${tidyListLine(b.join(', '))}`);
     else if (s.b_comment) addLine(`B:`);
     if (s.b_comment) addLine(`  - ${s.b_comment}`);
 
     let c = [];
-    if (s.c_hr) c.push(`HR ${s.c_hr}${s.c_hr_rhythm ? ` (${s.c_hr_rhythm})` : ''}`);
+    if (s.c_hr) c.push(`HR ${s.c_hr}${s.c_hr_rhythm ? ` (${lowerFirstWord(s.c_hr_rhythm)})` : ''}`);
     if (s.c_nibp) c.push(`NIBP ${s.c_nibp}`);
     if (s.c_cr) c.push(`CR ${s.c_cr}`);
-    if (s.c_perf) c.push(`Perf ${s.c_perf}`);
-    if (c.length) addLine(`C: ${c.join(', ')}`);
+    // No "Perf" label: it could be misread (perforation), and "cool, poorly perfused, thready
+    // pulses" says what it is.
+    if (s.c_perf) c.push(s.c_perf);
+    if (c.length) addLine(`C: ${tidyListLine(c.join(', '))}`);
     else if (s.c_comment) addLine(`C:`);
     if (s.c_comment) addLine(`  - ${s.c_comment}`);
 
@@ -194,18 +199,18 @@ export function generateSummary(s, cat, wardTimeTxt, red, amber, suppressed, act
         if (s.d_pain.toLowerCase() === 'no pain') {
             d.push('No pain');
         } else {
-            d.push(`Pain: ${s.d_pain}`);
+            d.push(`Pain: ${lowerFirstWord(s.d_pain)}`);
         }
     }
-    if (d.length) addLine(`D: ${d.join(', ')}`);
+    if (d.length) addLine(`D: ${tidyListLine(d.join(', '))}`);
     else if (s.d_comment) addLine(`D:`);
     if (s.d_comment) addLine(`  - ${s.d_comment}`);
 
     let e = [];
-    if (s.e_temp) e.push(`Temp ${s.e_temp}`);
-    if (s.e_uop) e.push(`UOP ${s.e_uop}`);
+    if (s.e_temp) e.push(`Temp ${lowerFirstWord(s.e_temp)}`);
+    if (s.e_uop) e.push(`UOP ${lowerFirstWord(s.e_uop)}`);
     if (s.e_bsl) e.push(`BSL ${s.e_bsl}`);
-    if (e.length) addLine(`E: ${e.join(', ')}`);
+    if (e.length) addLine(`E: ${tidyListLine(e.join(', '))}`);
     else if (s.e_comment) addLine(`E:`);
     if (s.e_comment) addLine(`  - ${s.e_comment}`);
 
