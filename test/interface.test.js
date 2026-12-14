@@ -3994,7 +3994,7 @@ test('the pilot shows the test banner linking to the live tool; the live tool do
     const pilot = await loadTool({ url: 'https://alert-project.github.io/alert-tool-testing/' });
     const banner = pilot.document.getElementById('pilotBanner');
     assert.equal(banner.hidden, false);
-    assert.match(banner.textContent, /looking for the live version of the tool\?/);
+    assert.match(banner.textContent.replace(/\s+/g, ' '), /Test version - click here for Live version/);
     assert.equal(banner.querySelector('a').getAttribute('href'), 'https://alert-project.github.io/ALERT-Tool/');
     pilot.close();
 
