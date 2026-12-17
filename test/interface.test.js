@@ -1682,6 +1682,20 @@ test('mobility levels read as prose, and a scraped one is not stacked twice', as
     close();
 });
 
+test('diet chips stack in sentence case, and fluid restriction opens its amount box wherever it lands', async () => {
+    const { window, document, close } = await loadTool();
+    const diet = (v) => click(window, `.quick-select[data-target="ae_diet"][data-value="${v}"]`);
+    diet('Normal');
+    diet('Clear fluids');
+    diet('Fluid restriction');
+    diet('NG feed');
+    await tick(window);
+    assert.equal(document.getElementById('ae_diet').value, 'Normal, clear fluids, fluid restriction, NG feed');
+    assert.equal(document.getElementById('fluid_restriction_wrapper').style.display, 'block',
+        'the amount box opens even when fluid restriction is not the first chip');
+    close();
+});
+
 test('a score with no A-E findings prints as a bare score, not under a heading', async () => {
     const { window, document, close } = await loadTool();
     type(window, 'ptName', 'ABC');

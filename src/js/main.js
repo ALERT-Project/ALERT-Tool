@@ -992,7 +992,7 @@ function initialize() {
                     if (btn.id === 'btn_fluid_restrict') {
                         const frWrapper = $('fluid_restriction_wrapper');
                         if (frWrapper) {
-                            frWrapper.style.display = target.value.includes('Fluid Restriction') ? 'block' : 'none';
+                            frWrapper.style.display = /fluid restriction/i.test(target.value) ? 'block' : 'none';
                         }
                     }
                     compute();
