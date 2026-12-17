@@ -2,7 +2,7 @@
    ALERT Nursing Risk Assessment Tool
    Configuration: field registries, reference ranges, display labels
    Copyright © 2025-2026 Casey Bond
-   MIT License - https://opensource.org/licenses/MIT
+   All rights reserved. See LICENSE.
    ========================================= */
 
 export const STORAGE_KEY = 'alertToolData_v7_7';

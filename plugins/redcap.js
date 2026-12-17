@@ -2,7 +2,7 @@
    ALERT Tool Plugin: REDCap Accelerator
    Copyright © 2025-2026 Casey Bond
    Part of ALERT Nursing Risk Assessment Tool
-   MIT License - https://opensource.org/licenses/MIT
+   All rights reserved. See LICENSE.
    ========================================= */
 
 document.addEventListener('DOMContentLoaded', () => {

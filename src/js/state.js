@@ -2,7 +2,7 @@
    ALERT Nursing Risk Assessment Tool
    Session state: save, restore, and the Review List model
    Copyright © 2025-2026 Casey Bond
-   MIT License - https://opensource.org/licenses/MIT
+   All rights reserved. See LICENSE.
    ========================================= */
 
 import { STORAGE_KEY, UNDO_KEY, ACCORDION_KEY, staticInputs, segmentedInputs, toggleInputs, selectInputs, deviceTypes } from './config.js';

@@ -2,7 +2,7 @@
    ALERT Tool: runs first, in <head>
    Copyright © 2025-2026 Casey Bond
    Part of ALERT Nursing Risk Assessment Tool
-   MIT License - https://opensource.org/licenses/MIT
+   All rights reserved. See LICENSE.
    ========================================= */
 
 // A file rather than an inline <script>, so the Content-Security-Policy in index.html can

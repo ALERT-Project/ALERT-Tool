@@ -2,7 +2,7 @@
    ALERT Nursing Risk Assessment Tool
    Output: DMR note and Excel handover line
    Copyright © 2025-2026 Casey Bond
-   MIT License - https://opensource.org/licenses/MIT
+   All rights reserved. See LICENSE.
    ========================================= */
 
 import { $, nowTimeStr, todayDateStr, formatDateDDMMYYYY, num, toDmrSafeText, wardLabel, lowerFirstWord, tidyListLine } from './utils.js';

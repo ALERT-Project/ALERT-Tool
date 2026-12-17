@@ -2,7 +2,7 @@
    ALERT Tool: status indicator and update check
    Copyright © 2025-2026 Casey Bond
    Part of ALERT Nursing Risk Assessment Tool
-   MIT License - https://opensource.org/licenses/MIT
+   All rights reserved. See LICENSE.
    ========================================= */
 
 // The pill in the top right says which copy of the tool this is and whether it is current.
