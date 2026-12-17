@@ -9,7 +9,8 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "UNLICENSED",
+  "private": true,
   "description": "",
   "devDependencies": {
     "esbuild": "^0.27.3",
