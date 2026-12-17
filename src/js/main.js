@@ -2,7 +2,7 @@
    ALERT Nursing Risk Assessment Tool
    Entry point: initialisation and event wiring
    Copyright © 2025-2026 Casey Bond
-   MIT License - https://opensource.org/licenses/MIT
+   All rights reserved. See LICENSE.
    ========================================= */
 
 import { $, debounce, showToast, disableAutofill, timeHHMM, escapeHtml, lowerFirstWord } from './utils.js';

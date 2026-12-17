@@ -2,7 +2,7 @@
    ALERT Nursing Risk Assessment Tool
    Blood trend deltas and arrow thresholds
    Copyright © 2025-2026 Casey Bond
-   MIT License - https://opensource.org/licenses/MIT
+   All rights reserved. See LICENSE.
    ========================================= */
 
 import { num } from './utils.js';

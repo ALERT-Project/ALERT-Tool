@@ -2,7 +2,7 @@
    ALERT Nursing Risk Assessment Tool
    Clinical rule engine (pure — no DOM, no clock, no side effects)
    Copyright © 2025-2026 Casey Bond
-   MIT License - https://opensource.org/licenses/MIT
+   All rights reserved. See LICENSE.
    ========================================= */
 
 import { num, sentenceCase, joinGrammatically } from './utils.js';

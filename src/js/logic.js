@@ -2,7 +2,7 @@
    ALERT Nursing Risk Assessment Tool
    Interface layer: reads the form, runs the rules, paints the result
    Copyright © 2025-2026 Casey Bond
-   MIT License - https://opensource.org/licenses/MIT
+   All rights reserved. See LICENSE.
    ========================================= */
 
 import { $, num, wardLabel, escapeHtml } from './utils.js';

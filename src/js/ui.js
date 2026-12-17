@@ -2,7 +2,7 @@
    ALERT Nursing Risk Assessment Tool
    Interface helpers: panels, gates, modes, reset
    Copyright © 2025-2026 Casey Bond
-   MIT License - https://opensource.org/licenses/MIT
+   All rights reserved. See LICENSE.
    ========================================= */
 
 import { $, debounce, showToast, disableAutofill, iconSetForPath, timeHHMM, escapeHtml } from './utils.js';
