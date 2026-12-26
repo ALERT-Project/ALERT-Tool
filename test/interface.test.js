@@ -1761,7 +1761,7 @@ test('the pilot swaps to the amber TEST icon and says so in the title', async ()
     assert.equal(document.getElementById('linkManifest').getAttribute('href'), 'manifest-test.json');
     assert.match(document.getElementById('linkAppleIcon').getAttribute('href'), /test-180\.png$/);
     assert.match(document.getElementById('linkFavicon').getAttribute('href'), /test\.svg$/);
-    assert.equal(document.getElementById('metaThemeColor').getAttribute('content'), '#f59e0b');
+    assert.equal(document.getElementById('metaThemeColor').getAttribute('content'), '#6d28d9');
     assert.equal(document.getElementById('metaAppTitle').getAttribute('content'), 'A! Test',
         'the label sitting under the icon on a home screen');
     assert.match(document.title, /PILOT/, 'standalone mode hides the URL bar, so the title has to say it');

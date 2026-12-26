@@ -1556,7 +1556,7 @@
     $("linkFavicon")?.setAttribute("href", "assets/icons/test.svg");
     $("linkAppleIcon")?.setAttribute("href", "assets/icons/test-180.png");
     $("linkManifest")?.setAttribute("href", "manifest-test.json");
-    $("metaThemeColor")?.setAttribute("content", "#f59e0b");
+    $("metaThemeColor")?.setAttribute("content", "#6d28d9");
     $("metaAppTitle")?.setAttribute("content", "A! Test");
     document.title = "ALERT Tool - PILOT";
     const banner = $("pilotBanner");
