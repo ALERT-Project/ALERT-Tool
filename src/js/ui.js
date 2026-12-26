@@ -28,7 +28,7 @@ export function applyAppIcons() {
     $('linkFavicon')?.setAttribute('href', 'assets/icons/test.svg');
     $('linkAppleIcon')?.setAttribute('href', 'assets/icons/test-180.png');
     $('linkManifest')?.setAttribute('href', 'manifest-test.json');
-    $('metaThemeColor')?.setAttribute('content', '#f59e0b');
+    $('metaThemeColor')?.setAttribute('content', '#6d28d9');
     $('metaAppTitle')?.setAttribute('content', 'A! Test');
 
     // Standalone mode hides the URL bar, so the tab title is one of the few remaining
